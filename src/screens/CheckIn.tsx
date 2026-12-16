@@ -3,6 +3,7 @@ import { BackButton, GoButton } from '../components/ActionBar'
 import { LineBullet } from '../components/LineBullet'
 import { Mosaic } from '../components/Mosaic'
 import { SelfieCamera } from '../components/SelfieCamera'
+import { SwipeBar } from '../components/SwipeBar'
 import { nameTablet } from '../lib/tablet'
 import type { FareCard, Tile } from '../data/types'
 import { progress, todayISO, useApp } from '../lib/store'
@@ -100,7 +101,7 @@ export function CheckIn() {
             <Mosaic data={selfie} label={`Your check-in at ${station.name}, in tiles`} />
           </div>
         ) : (
-          <button type="button" className="station-card__wall" onClick={() => (step === 'ready' ? setStep('camera') : undefined)} aria-label="Take a check-in selfie">
+          <button type="button" className="station-card__wall" onClick={() => (step === 'ready' ? setStep('camera') : undefined)} aria-label="Open the camera to check in">
             <Mosaic tile="bare-wall" animate={false} />
           </button>
         )}
@@ -136,7 +137,7 @@ export function CheckIn() {
 
       {step !== 'camera' && (
         <footer className="action-bar">
-          {step === 'done' ? <GoButton to="/collection">See your collection</GoButton> : <GoButton onClick={() => setStep('camera')}>Take a check-in selfie</GoButton>}
+          {step === 'done' ? <GoButton to="/collection">See your collection</GoButton> : <SwipeBar label="Swipe to check in" onComplete={() => setStep('camera')} />}
         </footer>
       )}
 

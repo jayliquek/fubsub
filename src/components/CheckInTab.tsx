@@ -13,7 +13,10 @@ export function CheckInTab() {
               <path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="square" />
             </svg>
           </span>
-          <span className="dest-pill__label">Check in at {station.name}</span>
+          <span className="dest-pill__label">
+            <span className="is-wide">Check in at {station.name}</span>
+            <span className="is-narrow">Check in here</span>
+          </span>
         </Link>
         <Link to="/collection" className="round-button glass" aria-label="Your collection">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">

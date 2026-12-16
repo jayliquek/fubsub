@@ -55,11 +55,11 @@
   --text-sm: 15px;
   --text-md: 17px;
   --text-lg: 22px;
-  --text-xl: 32px;
-  --text-card: 26px; /* fact card line: dataset lines run longer than the mockup copy */
-  --text-2xl: 44px;
-  --text-3xl: 52px;
-  --text-station: 44px;
+  --text-xl: clamp(24px, 7.2vw, 28px);
+  --text-card: clamp(21px, 6vw, 24px); /* fact card line: dataset lines run longer than the mockup copy */
+  --text-2xl: clamp(34px, 11vw, 44px);
+  --text-3xl: clamp(40px, 13vw, 52px);
+  --text-station: clamp(30px, 9.4vw, 38px);
   --weight-regular: 400;
   --weight-bold: 700;
   --leading-tight: 1.02;
@@ -73,6 +73,8 @@
   --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
+  /* screen edge padding: grows with the phone, 20px on an SE up to 26px on a Pro Max */
+  --gutter: clamp(20px, 6vw, 26px);
 
   /* Shape */
   --radius-sm: 10px;
