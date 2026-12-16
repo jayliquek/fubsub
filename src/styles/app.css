@@ -508,7 +508,7 @@ p {
 .screen--home .carousel {
   flex: none;
   /* screen minus top bar, tabs and the floating check-in tab */
-  height: max(320px, calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--bar-h) - 156px));
+  height: max(320px, calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--bar-h) - 168px));
 }
 .screen--home {
   /* room for the floating tab */
@@ -538,11 +538,6 @@ p {
   line-clamp: 4;
   overflow: hidden;
   min-height: calc(4 * 1.12em);
-}
-.fact-card__chev {
-  flex: none;
-  margin-top: 2px;
-  transition: transform var(--motion-base) var(--ease-out);
 }
 .fact-card__detail {
   /* fills the open card; "Found it" and the source sit at the bottom */
