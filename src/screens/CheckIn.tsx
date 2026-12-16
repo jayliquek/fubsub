@@ -4,7 +4,7 @@ import { BackButton, GoButton } from '../components/ActionBar'
 import { LineBullet } from '../components/LineBullet'
 import { Mosaic } from '../components/Mosaic'
 import type { FareCard } from '../data/types'
-import { progress, stationById, todayISO, useApp } from '../lib/store'
+import { progress, todayISO, useApp } from '../lib/store'
 
 const COLS = 16
 
@@ -43,8 +43,7 @@ function LedSign({ lines }: { lines: string[] }) {
 }
 
 export function CheckIn() {
-  const { active, station: here, addFind, finds } = useApp()
-  const station = (active && stationById(active.ride.toId)) || here
+  const { station, addFind, finds } = useApp()
   const stopId = station.stopIds[0]
   const [now, setNow] = useState(() => new Date())
   const [collected, setCollected] = useState(false)
@@ -72,7 +71,7 @@ export function CheckIn() {
   return (
     <main className="screen screen--checkin">
       <header className="top-bar">
-        <BackButton to="/ride" />
+        <BackButton />
         <h1 className="top-bar__title">Check in</h1>
       </header>
 

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { DestinationTab } from '../components/DestinationTab'
+import { CheckInTab } from '../components/CheckInTab'
 import { FactCarousel } from '../components/FactCarousel'
 import { FlipText } from '../components/FlipText'
 import { Icon } from '../components/Icon'
@@ -37,7 +36,6 @@ const minsUntil = (at: number, now: number) => Math.max(0, Math.round((at - now)
 
 export function Home() {
   const { station, mode, setMode, locationStatus, locate } = useApp()
-  const navigate = useNavigate()
   const [picking, setPicking] = useState<null | 'here'>(null)
   const [allTrains, setAllTrains] = useState(false)
   const live = useLiveTrains(station.lines)
@@ -158,10 +156,7 @@ export function Home() {
 
       <ModeSwitch
         value={mode}
-        onChange={(m) => {
-          if (m === 'riding') navigate('/riding')
-          setMode(m)
-        }}
+        onChange={setMode}
       />
 
       {mode === 'walking' ? (
@@ -172,9 +167,9 @@ export function Home() {
         <FactCarousel key={station.id} facts={facts} />
       )}
 
-      <DestinationTab />
+      <CheckInTab />
 
-      {picking && <StationPicker purpose={picking} onClose={() => setPicking(null)} />}
+      {picking && <StationPicker onClose={() => setPicking(null)} />}
     </main>
   )
 }

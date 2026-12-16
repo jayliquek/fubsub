@@ -4,8 +4,6 @@ import { AppProvider } from './lib/store'
 import { CheckIn } from './screens/CheckIn'
 import { Collection } from './screens/Collection'
 import { Home } from './screens/Home'
-import { Ride } from './screens/Ride'
-import { Riding } from './screens/Riding'
 
 // Hash routing for hosts that can't rewrite every path to index.html
 // (e.g. a static preview). Build with VITE_ROUTER=hash to use it.
@@ -18,8 +16,6 @@ export default function App() {
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/ride" element={<Ride />} />
-          <Route path="/riding" element={<Riding />} />
           <Route path="/check-in" element={<CheckIn />} />
           <Route path="/collection" element={<Collection />} />
           <Route path="*" element={<Home />} />

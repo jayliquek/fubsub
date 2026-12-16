@@ -6,7 +6,7 @@ import factBank2019 from '../data/fact-bank-2019.json'
 import setsData from '../data/sets.json'
 import cardsData from '../data/cards.json'
 import type { FactSet, FareCard, Fact, Find, LineId, Mode, Station } from '../data/types'
-import { distance, indexStations, planRide, rideStops, type Ride, type RideProgress } from './transit'
+import { distance, indexStations } from './transit'
 
 /**
  * Stations: the MTA station list (424 stations from 475 stops), plus any
@@ -184,11 +184,6 @@ export function nearestStation(lat: number, lon: number) {
 /** Closer than this to a station counts as being there. */
 const AT_STATION_M = 450
 
-export interface ActiveRide {
-  ride: Ride
-  prog: RideProgress
-}
-
 interface AppState {
   station: Station
   setStationId: (id: string) => void
@@ -199,12 +194,6 @@ interface AppState {
   locationStatus: LocationStatus
   /** Ask for location (shows the browser prompt the first time). */
   locate: () => void
-  /** The ride in progress, if any. */
-  active: ActiveRide | null
-  /** Plans a ride from your station; false if no train gets there with one change or fewer. */
-  setDestination: (toId: string) => boolean
-  updateProgress: (p: Partial<RideProgress>) => void
-  endRide: () => void
   finds: Find[]
   addFind: (f: Omit<Find, 'date'>) => void
   hasFound: (id: string) => boolean
@@ -212,7 +201,6 @@ interface AppState {
 
 const Ctx = createContext<AppState | null>(null)
 
-const RIDE_KEY = 'funsub.ride.v1'
 const STATION_KEY = 'funsub.station.v1'
 const LOC_KEY = 'funsub.location.v1'
 
@@ -239,11 +227,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [finds, setFinds] = useState<Find[]>(loadFinds)
   const [fix, setFix] = useState<Fix | null>(null)
   const [locationStatus, setLocationStatus] = useState<LocationStatus>(() => (load(LOC_KEY, false) ? 'on' : 'unknown'))
-  const [active, setActive] = useState<ActiveRide | null>(() => {
-    const a = load<ActiveRide | null>(RIDE_KEY, null)
-    // A ride left open for over 3 hours is over.
-    return a && Date.now() / 1000 - a.prog.startedAt < 3 * 3600 ? a : null
-  })
   // Once the rider picks a station by hand, location stops overriding it for a while.
   const pickedAt = useRef(0)
 
@@ -295,50 +278,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // While riding, watch location: above ground (and at stations with signal)
-  // a fix near a stop on the ride pins you to it.
-  useEffect(() => {
-    if (!active || locationStatus !== 'on') return
-    const stops = rideStops(active.ride)
-    const id = navigator.geolocation.watchPosition(
-      (pos) => {
-        const f = { lat: pos.coords.latitude, lon: pos.coords.longitude, accuracy: pos.coords.accuracy, at: Date.now() / 1000 }
-        setFix(f)
-        if (f.accuracy > 150) return
-        let best = -1
-        let bestD = Infinity
-        stops.forEach((s, i) => {
-          const st = stationById(s.stationId)
-          if (st?.lat == null || st.lon == null) return
-          const d = distance(f, { lat: st.lat, lon: st.lon })
-          if (d < bestD) [best, bestD] = [i, d]
-        })
-        if (best >= 0 && bestD < 200) setActive((a) => (a ? { ...a, prog: { ...a.prog, fix: { index: best, at: f.at } } } : a))
-      },
-      () => {},
-      { enableHighAccuracy: true, maximumAge: 10_000 },
-    )
-    return () => navigator.geolocation.clearWatch(id)
-  }, [active?.ride, locationStatus]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
-    save(RIDE_KEY, active)
-  }, [active])
-
   const station = stationById(stationId) ?? stations[0]
-
-  const setDestination = useCallback(
-    (toId: string) => {
-      const to = stationById(toId)
-      const ride = to ? planRide(station, to) : null
-      if (!ride) return false
-      setActive({ ride, prog: { startedAt: Date.now() / 1000, tripIds: ride.legs.map(() => null) } })
-      return true
-    },
-    [station],
-  )
-  const updateProgress = useCallback((p: Partial<RideProgress>) => setActive((a) => (a ? { ...a, prog: { ...a.prog, ...p } } : a)), [])
-  const endRide = useCallback(() => setActive(null), [])
 
   const addFind = useCallback((f: Omit<Find, 'date'>) => {
     setFinds((prev) => {
@@ -360,15 +300,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
       fix,
       locationStatus,
       locate,
-      active,
-      setDestination,
-      updateProgress,
-      endRide,
       finds,
       addFind,
       hasFound: (id: string) => finds.some((f) => f.id === id),
     }),
-    [station, setStationId, mode, fix, locationStatus, locate, active, setDestination, updateProgress, endRide, finds, addFind],
+    [station, setStationId, mode, fix, locationStatus, locate, finds, addFind],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
