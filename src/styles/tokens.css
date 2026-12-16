@@ -86,8 +86,8 @@
   --motion-fast: 120ms;
   --motion-base: 220ms;
   --motion-slow: 420ms;
-  --motion-deal: 520ms; /* collection cards dealing in */
-  --motion-deal-step: 70ms;
+  --motion-deal: 700ms; /* collection stack fanning out */
+  --motion-deal-step: 40ms;
   --motion-tile-step: 18ms; /* per-tile delay when a photo fills in like a mosaic */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }

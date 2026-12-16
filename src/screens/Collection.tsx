@@ -82,7 +82,7 @@ export function Collection() {
                 onClick={() => setOpen(c)}
                 aria-label={c.name}
               >
-                <Mosaic tile={c.tile} />
+                <Mosaic tile={c.tile} animate={false} />
               </button>
             )
           })}

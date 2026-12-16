@@ -763,14 +763,14 @@ p {
   transform: translate(calc(var(--depth) * 13%), calc(var(--depth) * -32px)) rotateY(-24deg) rotateZ(-8deg) skewY(4deg);
   transform-origin: left bottom;
   transition: transform var(--motion-base) var(--ease-out);
-  /* Deal the cards in from the bottom right, back card first. */
-  animation: card-in var(--motion-deal) var(--ease-out) both;
-  animation-delay: calc((8 - var(--depth)) * var(--motion-deal-step));
+  /* The stack fans out from the front card's spot: every card starts piled
+     on the newest one and slides back to its place. Only the cards move. */
+  animation: card-fan var(--motion-deal) var(--ease-out) both;
+  animation-delay: calc(var(--depth) * var(--motion-deal-step));
 }
-@keyframes card-in {
+@keyframes card-fan {
   from {
-    opacity: 0;
-    transform: translate(calc(var(--depth) * 13% + 60%), calc(var(--depth) * -32px + 120px)) rotateY(-24deg) rotateZ(4deg) skewY(4deg);
+    transform: translate(0, 0) rotateY(-24deg) rotateZ(-8deg) skewY(4deg);
   }
 }
 .cascade__card .mosaic {
