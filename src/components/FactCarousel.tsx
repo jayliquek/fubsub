@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import type { Fact } from '../data/types'
 import { markSeen, setOf, useApp } from '../lib/store'
 import { Mosaic } from './Mosaic'
+import { factArt } from '../lib/factArt'
 
 const host = (u: string) => {
   try {
@@ -60,7 +61,7 @@ export function FactCarousel({ facts, tall = false }: { facts: Fact[]; tall?: bo
                   markSeen(f.id)
                   toggle(e.currentTarget.closest('.fact-card') as HTMLElement, f.id)
                 }} aria-expanded={expanded}>
-                <Mosaic tile={f.tile ?? 'bare-wall'} className="fact-card__art" />
+                <Mosaic data={factArt(f)} className="fact-card__art" />
                 <div className="fact-card__body">
                   <p className="fact-card__text">{f.text}</p>
                   <svg className="fact-card__chev" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">

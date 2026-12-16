@@ -3,6 +3,7 @@ import { BackButton } from '../components/ActionBar'
 import { Mosaic } from '../components/Mosaic'
 import type { Fact, FareCard, Tile } from '../data/types'
 import { selfieTile, type Selfie } from '../lib/selfie'
+import { factArt } from '../lib/factArt'
 import tilesJson from '../data/tiles.json'
 
 const tileData = (id: string) => (tilesJson as Record<string, Tile>)[id]
@@ -80,7 +81,7 @@ function DaySheet({ date, day, onClose, onCard }: { date: string; day: Day; onCl
         {day.facts.map((f) => (
           <div key={f.id} className="day-row">
             <span className="day-row__art">
-              <Mosaic tile={f.tile ?? 'bare-wall'} animate={false} />
+              <Mosaic data={factArt(f)} animate={false} />
             </span>
             <span className="day-row__text">
               <strong>{f.text}</strong>
@@ -237,7 +238,7 @@ export function Collection() {
                   ? [
                       ...day.selfies.slice().reverse().sort((a, b) => (a.kind === 'tablet' ? 1 : 0) - (b.kind === 'tablet' ? 1 : 0)).map(selfieTile),
                       ...day.cards.map((c) => tileData(c.tile)),
-                      ...day.facts.map((f) => tileData(f.tile ?? 'bare-wall')),
+                      ...day.facts.map((f) => factArt(f)),
                     ].filter((t): t is Tile => !!t)
                   : []
                 if (day && found.length) {
