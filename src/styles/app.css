@@ -491,6 +491,16 @@ p {
   font-weight: var(--weight-bold);
   line-height: 1.12;
 }
+/* Closed cards always hold exactly 4 lines, so every mosaic cover is the
+   same height; longer facts end in an ellipsis and read in full when opened. */
+.fact-card:not(.is-open) .fact-card__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  min-height: calc(4 * 1.12em);
+}
 .fact-card__chev {
   flex: none;
   margin-top: 2px;
