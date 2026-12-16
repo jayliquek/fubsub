@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { Fact } from '../data/types'
 import { markSeen, setOf, useApp } from '../lib/store'
 import { Mosaic } from './Mosaic'
@@ -16,6 +16,36 @@ export function FactCarousel({ facts, tall = false }: { facts: Fact[]; tall?: bo
   const { addFind, hasFound } = useApp()
   const [open, setOpen] = useState<string | null>(null)
 
+  // FLIP: remember where the art, text and arrow were, then after the card
+  // opens (or closes) glide them from there, so the mosaic shrinks into the
+  // top-left corner instead of vanishing.
+  const flip = useRef<{ card: HTMLElement; rects: Map<Element, DOMRect> } | null>(null)
+  const parts = (card: HTMLElement) => [...card.querySelectorAll('.fact-card__art, .fact-card__text, .fact-card__chev')]
+  const toggle = (card: HTMLElement, id: string) => {
+    flip.current = { card, rects: new Map(parts(card).map((el) => [el, el.getBoundingClientRect()])) }
+    setOpen((o) => (o === id ? null : id))
+  }
+  useLayoutEffect(() => {
+    const f = flip.current
+    flip.current = null
+    if (!f || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    for (const el of parts(f.card)) {
+      const a = f.rects.get(el)
+      const b = el.getBoundingClientRect()
+      if (!a || !b.width || !b.height) continue
+      const sx = a.width / b.width
+      const sy = a.height / b.height
+      const art = el.classList.contains('fact-card__art')
+      el.animate(
+        [
+          { transformOrigin: 'top left', transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)${art ? ` scale(${sx}, ${sy})` : ''}` },
+          { transformOrigin: 'top left', transform: 'none' },
+        ],
+        { duration: 380, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+      )
+    }
+  }, [open])
+
   return (
     <div className={`carousel ${tall ? 'carousel--tall' : ''}`} aria-roledescription="carousel">
       {facts.map((f, i) => {
@@ -26,9 +56,9 @@ export function FactCarousel({ facts, tall = false }: { facts: Fact[]; tall?: bo
         return (
           <article key={f.id} className={`fact-card ${expanded ? 'is-open' : ''}`} aria-label={`Fact ${i + 1} of ${facts.length}`}>
             <div className="fact-card__inner">
-              <button type="button" className="fact-card__button" onClick={() => {
+              <button type="button" className="fact-card__button" onClick={(e) => {
                   markSeen(f.id)
-                  setOpen(expanded ? null : f.id)
+                  toggle(e.currentTarget.closest('.fact-card') as HTMLElement, f.id)
                 }} aria-expanded={expanded}>
                 <Mosaic tile={f.tile ?? 'bare-wall'} className="fact-card__art" />
                 <div className="fact-card__body">

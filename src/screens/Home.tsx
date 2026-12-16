@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { GoButton, GridButton } from '../components/ActionBar'
+import { DestinationTab } from '../components/DestinationTab'
 import { FactCarousel } from '../components/FactCarousel'
 import { Icon } from '../components/Icon'
 import { LineBullet } from '../components/LineBullet'
@@ -37,7 +37,7 @@ const minsUntil = (at: number, now: number) => Math.max(0, Math.round((at - now)
 export function Home() {
   const { station, mode, setMode, locationStatus, locate } = useApp()
   const navigate = useNavigate()
-  const [picking, setPicking] = useState<null | 'here' | 'to'>(null)
+  const [picking, setPicking] = useState<null | 'here'>(null)
   const [allTrains, setAllTrains] = useState(false)
   const live = useLiveTrains(station.lines)
   const now = useNow(5000)
@@ -132,10 +132,7 @@ export function Home() {
         <FactCarousel key={station.id} facts={facts} />
       )}
 
-      <footer className="action-bar">
-        <GoButton onClick={() => setPicking('to')}>Where to?</GoButton>
-        <GridButton />
-      </footer>
+      <DestinationTab />
 
       {picking && <StationPicker purpose={picking} onClose={() => setPicking(null)} />}
     </main>
