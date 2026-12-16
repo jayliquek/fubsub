@@ -55,9 +55,6 @@ function DaySheet({ date, day, onClose, onCard }: { date: string; day: Day; onCl
           <h2>
             {MONTHS[m - 1]} {d}, {y}
           </h2>
-          <button type="button" className="text-link" onClick={onClose}>
-            Done
-          </button>
         </div>
         {day.selfies.length > 0 && (
           <div className="day-selfies">
