@@ -54,8 +54,25 @@ export function Home() {
     return () => io.disconnect()
   }, [])
 
-  const arrivals = live.trips ? arrivalsAt(station, live.trips, now) : []
-  const shown = allTrains ? arrivals : arrivals.slice(0, 3)
+  // Keep trains in the order they first appeared, so columns don't swap
+  // places every time the times refresh. New trains join at the end.
+  const order = useRef<{ station: string; keys: string[] }>({ station: '', keys: [] })
+  const fresh = live.trips ? arrivalsAt(station, live.trips, now) : []
+  if (order.current.station !== station.id) order.current = { station: station.id, keys: [] }
+  const keyOf = (a: (typeof fresh)[number]) => `${a.line}-${a.dir}`
+  const liveKeys = new Set(fresh.map(keyOf))
+  order.current.keys = [...order.current.keys.filter((k) => liveKeys.has(k)), ...fresh.map(keyOf).filter((k) => !order.current.keys.includes(k))]
+  const arrivals = [...fresh].sort((a, b) => order.current.keys.indexOf(keyOf(a)) - order.current.keys.indexOf(keyOf(b)))
+  const renderArrival = (a: (typeof arrivals)[number]) => (
+    <div key={`${a.line}-${a.dir}`} className="arrival">
+      <div className="arrival__top">
+        <LineBullet line={a.line} />
+        <DirArrow dir={arrowFor(a.line, a.dir)} />
+      </div>
+      <div className="arrival__min">{minsUntil(a.at, now) === 0 ? 'Now' : `${minsUntil(a.at, now)} min`}</div>
+      <div className="arrival__to">{a.headsign}</div>
+    </div>
+  )
   const next = arrivals[0]
   const facts = factsFor(station, mode)
 
@@ -97,17 +114,13 @@ export function Home() {
         {locationStatus === 'asking' && <p className="locate-note">Finding your station…</p>}
 
         {arrivals.length > 0 ? (
-          <button type="button" className={`arrivals__grid ${allTrains ? 'is-all' : ''}`} onClick={() => setAllTrains((v) => !v)} aria-expanded={allTrains} aria-label="Next trains. Tap for more.">
-            {shown.map((a) => (
-              <div key={`${a.line}-${a.dir}`} className="arrival">
-                <div className="arrival__top">
-                  <LineBullet line={a.line} />
-                  <DirArrow dir={arrowFor(a.line, a.dir)} />
-                </div>
-                <div className="arrival__min">{minsUntil(a.at, now) === 0 ? 'Now' : `${minsUntil(a.at, now)} min`}</div>
-                <div className="arrival__to">{a.headsign}</div>
+          <button type="button" className={`arrivals ${allTrains ? 'is-all' : ''}`} onClick={() => setAllTrains((v) => !v)} aria-expanded={allTrains} aria-label="Next trains. Tap for more.">
+            <div className="arrivals__grid">{arrivals.slice(0, 3).map(renderArrival)}</div>
+            {arrivals.length > 3 && (
+              <div className="arrivals__more" aria-hidden={!allTrains}>
+                <div className="arrivals__grid arrivals__grid--more">{arrivals.slice(3).map(renderArrival)}</div>
               </div>
-            ))}
+            )}
           </button>
         ) : (
           <p className="arrivals__empty" aria-live="polite">

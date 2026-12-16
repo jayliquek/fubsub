@@ -60,7 +60,7 @@ p {
   flex-direction: column;
   gap: var(--space-2);
   max-width: var(--screen-max);
-  min-height: 100dvh;
+  min-height: 100svh;
   margin: 0 auto;
   padding: calc(env(safe-area-inset-top) + var(--space-4)) var(--space-4) calc(env(safe-area-inset-bottom) + var(--space-4));
 }
@@ -244,8 +244,28 @@ p {
 .arrival {
   padding: 0 var(--space-4);
 }
-.arrivals__grid.is-all .arrival:nth-child(n + 4) {
-  margin-top: var(--space-4);
+.arrivals {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+/* More trains open smoothly in place; nothing above them moves. */
+.arrivals__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--motion-base) var(--ease-out);
+}
+.arrivals.is-all .arrivals__more {
+  grid-template-rows: 1fr;
+}
+.arrivals__grid--more {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  row-gap: var(--space-4);
+}
+.arrivals.is-all .arrivals__grid--more {
+  padding-bottom: var(--space-4);
 }
 .arrival__top {
   display: flex;
@@ -415,7 +435,7 @@ p {
 /* Home scrolls like an iOS list: the station card collapses into the glass bar. */
 .screen--home .carousel {
   flex: none;
-  height: min(460px, 62dvh);
+  height: min(460px, 62svh);
 }
 .screen--home {
   /* room for the floating tab */
