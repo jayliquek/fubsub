@@ -63,7 +63,7 @@ function DaySheet({ date, day, onClose, onCard }: { date: string; day: Day; onCl
           <div className="day-selfies">
             {day.selfies.map((sf, i) => (
               <figure key={i} className="day-selfie">
-                <Mosaic data={selfieTile(sf)} animate={false} label="Your check-in selfie" />
+                <Mosaic data={selfieTile(sf)} animate={false} label={sf.kind === 'tablet' ? 'Station name tablet' : 'Your check-in selfie'} />
                 <figcaption>{stationById(sf.stationId)?.name}</figcaption>
               </figure>
             ))}
@@ -238,7 +238,7 @@ export function Collection() {
                 // Your selfie leads the day; then cards, then facts you found.
                 const found: Tile[] = day
                   ? [
-                      ...day.selfies.slice().reverse().map(selfieTile),
+                      ...day.selfies.slice().reverse().sort((a, b) => (a.kind === 'tablet' ? 1 : 0) - (b.kind === 'tablet' ? 1 : 0)).map(selfieTile),
                       ...day.cards.map((c) => tileData(c.tile)),
                       ...day.facts.map((f) => tileData(f.tile ?? 'bare-wall')),
                     ].filter((t): t is Tile => !!t)

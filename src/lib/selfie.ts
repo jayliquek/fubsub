@@ -78,6 +78,8 @@ export function toTile(source: CanvasImageSource, width: number, height: number,
 
 /** Saved selfies keep only the letters; the palette is shared. */
 export interface Selfie {
+  /** A selfie, or the station name tablet used when you skip the photo. */
+  kind?: 'selfie' | 'tablet'
   date: string
   stationId: string
   rows: string[]

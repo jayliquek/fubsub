@@ -3,6 +3,7 @@ import { BackButton, GoButton } from '../components/ActionBar'
 import { LineBullet } from '../components/LineBullet'
 import { Mosaic } from '../components/Mosaic'
 import { SelfieCamera } from '../components/SelfieCamera'
+import { nameTablet } from '../lib/tablet'
 import type { FareCard, Tile } from '../data/types'
 import { progress, todayISO, useApp } from '../lib/store'
 
@@ -66,9 +67,11 @@ export function CheckIn() {
     // station you've been to.
     const after = progress([...finds, { id: stopId, kind: 'stop', date }])
     addFind({ id: stopId, kind: 'stop' })
-    if (tile) addSelfie({ date, stationId: station.id, rows: tile.rows })
+    // No photo: the station's name tablet stands in, so the day still gets a mosaic.
+    const art = tile ?? nameTablet(station.name, station.lines)
+    addSelfie({ kind: tile ? 'selfie' : 'tablet', date, stationId: station.id, rows: art.rows })
     if (after.earned.length > before.earned.length) setCard(after.earned[after.earned.length - 1].card)
-    setSelfie(tile)
+    setSelfie(art)
     setVisited(after)
     setStep('done')
   }
@@ -94,7 +97,7 @@ export function CheckIn() {
           <SelfieCamera onCapture={(t) => checkIn(t)} onCancel={() => setStep('ready')} />
         ) : step === 'done' && selfie ? (
           <div className="station-card__wall">
-            <Mosaic data={selfie} label={`Your check-in selfie at ${station.name}, in tiles`} />
+            <Mosaic data={selfie} label={`Your check-in at ${station.name}, in tiles`} />
           </div>
         ) : (
           <button type="button" className="station-card__wall" onClick={() => (step === 'ready' ? setStep('camera') : undefined)} aria-label="Take a check-in selfie">
@@ -110,7 +113,7 @@ export function CheckIn() {
                   Checked in. {count} station{count === 1 ? '' : 's'} so far.
                 </p>
                 <p className="station-card__hint">
-                  {selfie ? 'Your selfie is on today in your calendar.' : 'Today is marked in your calendar.'}{' '}
+                  {'It’s on today in your calendar.'}{' '}
                   {card ? 'You earned a fare card.' : visited?.next ? `${visited.toNext} more station${visited.toNext === 1 ? '' : 's'} for your next fare card.` : ''}
                 </p>
                 {card && (
