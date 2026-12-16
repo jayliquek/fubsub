@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom'
 import { AppProvider } from './lib/store'
 import { CheckIn } from './screens/CheckIn'
 import { Collection } from './screens/Collection'
@@ -6,10 +6,14 @@ import { Home } from './screens/Home'
 import { Ride } from './screens/Ride'
 import { Riding } from './screens/Riding'
 
+// Hash routing for hosts that can't rewrite every path to index.html
+// (e.g. a static preview). Build with VITE_ROUTER=hash to use it.
+const Router = import.meta.env.VITE_ROUTER === 'hash' ? HashRouter : BrowserRouter
+
 export default function App() {
   return (
     <AppProvider>
-      <BrowserRouter>
+      <Router>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/ride" element={<Ride />} />
@@ -18,7 +22,7 @@ export default function App() {
           <Route path="/collection" element={<Collection />} />
           <Route path="*" element={<Home />} />
         </Routes>
-      </BrowserRouter>
+      </Router>
     </AppProvider>
   )
 }
