@@ -134,7 +134,7 @@ export const firstUsed: string = (() => {
  * different stations visited. Spaced so the first few come fast and the
  * last one means every station in the system.
  */
-export const MILESTONES = [1, 2, 3, 5, 7, 10, 13, 16, 20, 25, 30, 40, 50, 65, 80, 100, 150, 250, 424]
+export const MILESTONES = [1, 3, 5, 10, 25, 50, 100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350, 375, 424]
 
 const stationOfStopId = (stopId: string) => stations.find((s) => s.stopIds.includes(stopId))?.id ?? stopId
 
