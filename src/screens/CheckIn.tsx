@@ -26,10 +26,12 @@ function stamp(d: Date) {
 }
 
 /** A dot-matrix station sign: lit characters on a grid of dark cells. */
-function LedSign({ lines }: { lines: string[] }) {
+function LedSign({ lines, flash }: { lines: string[]; flash?: string }) {
   return (
     <div className="led" role="status" aria-label={lines.filter(Boolean).join('. ')}>
-      <div className="led__screen">
+      {/* A new flash key remounts the screen, so the lit text blinks like a
+          real platform sign when its message changes. */}
+      <div key={flash} className={`led__screen ${flash ? 'is-flash' : ''}`}>
         {lines.map((l, r) => (
           <div key={r} className="led__row" aria-hidden="true">
             {[...pad(l)].map((ch, c) => (
@@ -86,7 +88,7 @@ export function CheckIn() {
         <h1 className="top-bar__title">Check in</h1>
       </header>
 
-      <LedSign lines={[stamp(now), '', station.name, step === 'done' ? 'THANK YOU' : 'PLEASE CHECK IN']} />
+      <LedSign lines={[stamp(now), '', station.name, step === 'done' ? 'THANK YOU' : 'PLEASE CHECK IN']} flash={step === 'done' ? 'checked-in' : undefined} />
 
       <section className="panel station-card">
         <div className="station-card__head">

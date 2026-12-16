@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { BackButton } from '../components/ActionBar'
 import { Mosaic } from '../components/Mosaic'
 import type { Fact, FareCard, Tile } from '../data/types'
@@ -113,6 +113,120 @@ function monthsBetween(from: string, to: Date) {
   return out
 }
 
+/** At this many fare cards or fewer the stack sits still; past it, it scrolls. */
+const STACK_STILL = 5
+const STACK_SHOWN = 6 // cards drawn at once while scrolling
+
+/**
+ * Your fare cards as a fanned stack. Once there are more than STACK_STILL,
+ * scrolling or dragging on the stack (and only there) slides the cards along
+ * the diagonal: older ones come forward from the back, newer ones slide out
+ * the front, and it settles on a card when you let go.
+ */
+function FareStack({ stack, onOpen }: { stack: { card: FareCard }[]; onOpen: (c: FareCard) => void }) {
+  const scrolls = stack.length > STACK_STILL
+  const [pos, setPos] = useState(0) // 0 = newest card in front
+  const [dragging, setDragging] = useState(false)
+  const max = Math.max(0, stack.length - 1)
+  const el = useRef<HTMLDivElement>(null)
+  const posRef = useRef(pos)
+  posRef.current = pos
+  const moved = useRef(0)
+
+  useEffect(() => {
+    const node = el.current
+    if (!node || !scrolls) return
+    let settle = 0
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault() // the page doesn't scroll while you're on the stack
+      setDragging(true)
+      setPos((p) => Math.min(max, Math.max(0, p + e.deltaY / 90)))
+      clearTimeout(settle)
+      settle = window.setTimeout(() => {
+        setDragging(false)
+        setPos((p) => Math.round(p))
+      }, 140)
+    }
+    node.addEventListener('wheel', onWheel, { passive: false })
+    return () => {
+      clearTimeout(settle)
+      node.removeEventListener('wheel', onWheel)
+    }
+  }, [scrolls, max])
+
+  const drag = useRef<{ y: number; p: number } | null>(null)
+  return (
+    <div
+      ref={el}
+      className={`cascade ${scrolls ? 'cascade--scroll' : ''} ${dragging ? 'is-dragging' : ''}`}
+      aria-label={`Your ${stack.length} fare cards`}
+      onPointerDown={(e) => {
+        if (!scrolls) return
+        drag.current = { y: e.clientY, p: posRef.current }
+        moved.current = 0
+      }}
+      onPointerMove={(e) => {
+        const d = drag.current
+        if (!d) return
+        const dy = e.clientY - d.y
+        moved.current = Math.max(moved.current, Math.abs(dy))
+        if (moved.current < 6) return
+        if (!dragging) {
+          setDragging(true)
+          ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+        }
+        // finger up brings older cards forward, like scrolling down
+        setPos(Math.min(max, Math.max(0, d.p - dy / 70)))
+      }}
+      onPointerUp={() => {
+        if (!drag.current) return
+        drag.current = null
+        setDragging(false)
+        setPos((p) => Math.round(p))
+      }}
+      onPointerCancel={() => {
+        drag.current = null
+        setDragging(false)
+        setPos((p) => Math.round(p))
+      }}
+    >
+      {stack.map((e, i) => {
+        const depth = stack.length - 1 - i - (scrolls ? pos : 0)
+        if (scrolls && (depth < -1.5 || depth > STACK_SHOWN)) return null
+        // fade in at the back, fade out as a card slides past the front
+        const fade = scrolls ? Math.max(0, Math.min(1, depth + 1, STACK_SHOWN - depth)) : 1
+        return (
+          <button
+            key={e.card.id}
+            type="button"
+            className="cascade__card"
+            style={{ ['--depth' as string]: depth, zIndex: i, opacity: fade }}
+            onClick={() => moved.current < 6 && onOpen(e.card)}
+            aria-label={e.card.name}
+            tabIndex={scrolls && Math.round(depth) !== 0 ? -1 : 0}
+          >
+            <Mosaic tile={e.card.tile} animate={false} />
+          </button>
+        )
+      })}
+      {scrolls && (
+        <div className="cascade__name" aria-live="polite">
+          {stack[Math.round(max - pos)]?.card.name}
+          <span>
+            {Math.round(max - pos) + 1} of {stack.length}
+          </span>
+        </div>
+      )}
+      {stack.length === 0 && (
+        <div className="cascade__empty">
+          <strong>No fare cards yet</strong>
+          <span>Check in at a station to earn your first.</span>
+        </div>
+      )}
+    </div>
+  )
+}
+
 export function Collection() {
   const { finds, selfies } = useApp()
   const [open, setOpen] = useState<FareCard | null>(null)
@@ -121,7 +235,7 @@ export function Collection() {
   const todayKey = todayISO(today)
 
   const { earned, stations: visited, next, toNext } = useMemo(() => progress(finds), [finds])
-  const stack = earned.slice(-8) // newest last, drawn in front
+  const stack = earned // newest last, drawn in front
 
   // Everything found or done, by day.
   const days = useMemo(() => {
@@ -142,17 +256,24 @@ export function Collection() {
   }, [finds, earned, selfies])
 
   const earliest = [firstUsed, ...finds.map((f) => f.date)].sort()[0]
-  const months = monthsBetween(earliest, today)
+  // Oldest on the left, this month on the right; swipe sideways between them.
+  const months = useMemo(() => monthsBetween(earliest, today).reverse(), [earliest, todayKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // The big title follows the month you've scrolled to.
-  const [inView, setInView] = useState(0)
+  const [inView, setInView] = useState(months.length - 1)
   const monthRefs = useRef<(HTMLElement | null)[]>([])
+  const rail = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    // open on this month
+    const el = rail.current
+    if (el) el.scrollLeft = el.scrollWidth
+  }, [months.length])
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) if (e.isIntersecting) setInView(Number((e.target as HTMLElement).dataset.index))
       },
-      { rootMargin: '-45% 0px -45% 0px' },
+      { root: rail.current, threshold: 0.6 },
     )
     monthRefs.current.forEach((el) => el && io.observe(el))
     return () => io.disconnect()
@@ -165,29 +286,7 @@ export function Collection() {
         <div className="collection-top__close">
           <BackButton icon="close" label="Close" />
         </div>
-        <div className="cascade" aria-label={`Your ${stack.length} newest fare cards`}>
-          {stack.map((e, i) => {
-            const depth = stack.length - 1 - i
-            return (
-              <button
-                key={e.card.id}
-                type="button"
-                className="cascade__card"
-                style={{ ['--depth' as string]: depth, zIndex: i }}
-                onClick={() => setOpen(e.card)}
-                aria-label={e.card.name}
-              >
-                <Mosaic tile={e.card.tile} animate={false} />
-              </button>
-            )
-          })}
-          {stack.length === 0 && (
-            <div className="cascade__empty">
-              <strong>No fare cards yet</strong>
-              <span>Check in at a station to earn your first.</span>
-            </div>
-          )}
-        </div>
+        <FareStack stack={stack} onOpen={setOpen} />
         <div className="collection-top__title">
           <div className="collection-top__year">{shown.year}</div>
           <h1 className="collection-top__month">{MONTHS[shown.month]}</h1>
@@ -202,6 +301,7 @@ export function Collection() {
         </div>
       </div>
 
+      <div ref={rail} className="calendar-rail" aria-label="Months, swipe sideways">
       {months.map(({ year, month }, mi) => {
         const firstDow = new Date(year, month, 1).getDay()
         const count = new Date(year, month + 1, 0).getDate()
@@ -217,11 +317,6 @@ export function Collection() {
             className="calendar-month"
             aria-label={`${MONTHS[month]} ${year}`}
           >
-            {mi > 0 && (
-              <h2 className="calendar-month__title">
-                {MONTHS[month]} <span>{year}</span>
-              </h2>
-            )}
             <div className="calendar">
               {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
                 <div key={i} className="calendar__dow" aria-hidden="true">
@@ -266,6 +361,7 @@ export function Collection() {
           </section>
         )
       })}
+      </div>
 
       {dayOpen && days.get(dayOpen) && (
         <DaySheet

@@ -877,6 +877,16 @@ p {
   line-height: 1;
   color: transparent;
 }
+.led__screen.is-flash .led__cell.is-lit {
+  animation: led-flash 1.6s steps(1, end) both;
+}
+@keyframes led-flash {
+  0%, 24%, 48%, 72% { opacity: 1; }
+  12%, 36%, 60% { opacity: 0.08; text-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .led__screen.is-flash .led__cell.is-lit { animation: none; }
+}
 .led__cell.is-lit {
   background: transparent;
   color: #bfe6ff;
@@ -1008,8 +1018,38 @@ p {
   transition: transform var(--motion-base) var(--ease-out);
   /* The stack fans out from the front card's spot: every card starts piled
      on the newest one and slides back to its place. Only the cards move. */
-  animation: card-fan var(--motion-deal) var(--ease-out) both;
+  animation: card-fan var(--motion-deal) var(--ease-out) backwards;
   animation-delay: calc(var(--depth) * var(--motion-deal-step));
+}
+.cascade--scroll {
+  touch-action: none; /* dragging here moves the cards, not the page */
+  cursor: grab;
+}
+.cascade--scroll .cascade__card {
+  transition: transform var(--motion-slow) var(--ease-out), opacity var(--motion-slow) var(--ease-out);
+}
+.cascade.is-dragging .cascade__card {
+  transition: none;
+  cursor: grabbing;
+}
+.cascade__name {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + var(--space-5));
+  right: var(--space-4);
+  max-width: 55%;
+  text-align: right;
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  text-shadow: 0 1px 8px rgb(0 0 0 / 90%), 0 0 2px rgb(0 0 0 / 90%);
+  pointer-events: none;
+  z-index: 40;
+}
+.cascade__name span {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
 }
 @keyframes card-fan {
   from {
@@ -1694,4 +1734,22 @@ html.snap-home {
 }
 @media (min-width: 400px) {
   .dest-pill__label .is-narrow { display: none; }
+}
+
+/* Months sit side by side; swipe left and right between them. */
+.calendar-rail {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.calendar-rail::-webkit-scrollbar {
+  display: none;
+}
+.calendar-rail > .calendar-month {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
