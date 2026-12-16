@@ -7,10 +7,14 @@ const MODES: { mode: Mode; label: string }[] = [
   { mode: 'riding', label: 'Riding' },
 ]
 
-/** Walking / Waiting / Riding. Only the chosen one shows its label, like the mockups. */
+/**
+ * Walking / Waiting / Riding. Only the chosen one shows its label, like the
+ * mockups. The switch keeps one width and the chosen pill glides, so
+ * nothing below it moves when you tap.
+ */
 export function ModeSwitch({ value, onChange }: { value: Mode; onChange: (m: Mode) => void }) {
   return (
-    <div className="mode-switch" role="radiogroup" aria-label="What are you doing?">
+    <div className="mode-switch" role="radiogroup" aria-label="What are you doing?" data-on={MODES.findIndex((m) => m.mode === value)}>
       {MODES.map(({ mode, label }) => {
         const on = mode === value
         return (
@@ -24,7 +28,7 @@ export function ModeSwitch({ value, onChange }: { value: Mode; onChange: (m: Mod
             onClick={() => onChange(mode)}
           >
             <Icon name={mode} size={26} />
-            {on && <span>{label}</span>}
+            <span className="mode-switch__label">{label}</span>
           </button>
         )
       })}

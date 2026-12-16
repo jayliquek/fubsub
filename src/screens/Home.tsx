@@ -159,13 +159,8 @@ export function Home() {
         onChange={setMode}
       />
 
-      {mode === 'walking' ? (
-        <section className="panel walking-line" aria-live="polite">
-          <p>{facts[0]?.text}</p>
-        </section>
-      ) : (
-        <FactCarousel key={station.id} facts={facts} />
-      )}
+      {/* Every mode uses the same cards, so switching never moves the page. */}
+      <FactCarousel key={`${station.id}-${mode}`} facts={facts} />
 
       <CheckInTab />
 

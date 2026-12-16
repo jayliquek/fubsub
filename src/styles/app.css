@@ -325,30 +325,50 @@ p {
 /* ---------- Mode switch ---------- */
 
 .mode-switch {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 2.7fr 1fr 1fr;
   align-self: flex-start;
+  width: 260px;
   gap: 2px;
   padding: 4px;
   background: var(--color-surface);
   border-radius: var(--radius-md);
+  transition: grid-template-columns var(--motion-base) var(--ease-out);
+}
+.mode-switch[data-on='1'] {
+  grid-template-columns: 1fr 2.7fr 1fr;
+}
+.mode-switch[data-on='2'] {
+  grid-template-columns: 1fr 1fr 2.7fr;
 }
 .mode-switch__item {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
-  min-width: var(--tap-min);
+  min-width: 0;
   min-height: var(--tap-min);
-  padding: 0 var(--space-3);
+  overflow: hidden;
   border-radius: var(--radius-sm);
   color: var(--color-text-muted);
   font-weight: var(--weight-bold);
   font-size: var(--text-md);
+  white-space: nowrap;
   transition: background var(--motion-base) var(--ease-out), color var(--motion-base) var(--ease-out);
+}
+.mode-switch__item .icon {
+  flex: none;
+}
+.mode-switch__label {
+  display: none;
 }
 .mode-switch__item.is-on {
   background: var(--color-pill);
   color: var(--color-text-on-light);
-  padding: 0 var(--space-4);
+}
+.mode-switch__item.is-on .mode-switch__label {
+  display: inline;
+  animation: fade var(--motion-base) var(--ease-out);
 }
 
 /* ---------- Fact cards ---------- */
@@ -1472,4 +1492,30 @@ html.snap-home {
   margin-top: 4px;
   color: var(--color-text-muted);
   font-size: var(--text-xs);
+}
+
+.selfie__ask {
+  align-content: center;
+  padding: var(--space-6);
+  line-height: var(--leading-normal);
+}
+.selfie__ask strong {
+  color: var(--color-text);
+  font-size: var(--text-lg);
+}
+.selfie__ask p {
+  max-width: 28ch;
+  font-size: var(--text-sm);
+}
+.selfie__ask b {
+  color: var(--color-text);
+}
+.selfie__cam {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--color-action);
+  color: #fff;
 }

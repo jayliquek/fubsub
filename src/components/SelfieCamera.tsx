@@ -36,9 +36,27 @@ export function SelfieCamera({ onCapture, onCancel }: { onCapture: (t: Tile) => 
   const canvas = useRef<HTMLCanvasElement>(null)
   const file = useRef<HTMLInputElement>(null)
   const last = useRef<Tile | null>(null)
-  const [state, setState] = useState<'starting' | 'live' | 'fallback'>('starting')
+  // ask: our own explainer before the browser's prompt. denied: how to turn it back on.
+  const [state, setState] = useState<'check' | 'ask' | 'starting' | 'live' | 'denied' | 'fallback'>('check')
+  // Bumped to (re)open the camera; 0 means not yet.
+  const [attempt, setAttempt] = useState(0)
+  const open = () => {
+    setState('starting')
+    setAttempt((a) => a + 1)
+  }
+
+  // If the camera is already allowed, skip the explainer.
+  useEffect(() => {
+    if (!navigator.mediaDevices?.getUserMedia) return setState('fallback')
+    navigator.permissions
+      ?.query({ name: 'camera' as PermissionName })
+      .then((p) => (p.state === 'granted' ? open() : setState(p.state === 'denied' ? 'denied' : 'ask')))
+      .catch(() => setState('ask'))
+    if (!navigator.permissions) setState('ask')
+  }, [])
 
   useEffect(() => {
+    if (!attempt) return
     let stream: MediaStream | null = null
     let timer = 0
     let stopped = false
@@ -59,8 +77,10 @@ export function SelfieCamera({ onCapture, onCancel }: { onCapture: (t: Tile) => 
           timer = window.setTimeout(tick, 90)
         }
         tick()
-      } catch {
-        if (!stopped) setState('fallback')
+      } catch (e) {
+        if (stopped) return
+        const name = (e as DOMException)?.name
+        setState(name === 'NotAllowedError' || name === 'SecurityError' ? 'denied' : 'fallback')
       }
     }
     start()
@@ -69,7 +89,7 @@ export function SelfieCamera({ onCapture, onCancel }: { onCapture: (t: Tile) => 
       clearTimeout(timer)
       stream?.getTracks().forEach((t) => t.stop())
     }
-  }, [])
+  }, [attempt])
 
   const fromFile = (f: File) => {
     const img = new Image()
@@ -86,9 +106,40 @@ export function SelfieCamera({ onCapture, onCancel }: { onCapture: (t: Tile) => 
       <video ref={video} className="selfie__video" playsInline muted aria-hidden="true" />
       {state === 'live' ? (
         <canvas ref={canvas} className="selfie__view mosaic" aria-label="Your selfie as tiles" role="img" />
+      ) : state === 'ask' ? (
+        <div className="selfie__view selfie__view--empty selfie__ask">
+          <span className="selfie__cam" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="40" height="40">
+              <path d="M4 7h3l2-2.5h6L17 7h3v12H4z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+              <circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          </span>
+          <strong>See yourself in tiles</strong>
+          <p>Funsub needs your camera to turn your selfie into station tiles. It happens on your phone; the photo is never saved or sent.</p>
+          <button type="button" className="found-button" onClick={open}>
+            Allow camera
+          </button>
+        </div>
+      ) : state === 'denied' ? (
+        <div className="selfie__view selfie__view--empty selfie__ask">
+          <strong>Camera is off for Funsub</strong>
+          <p>
+            In Safari, tap <b>aA</b> in the address bar › <b>Website Settings</b> › <b>Camera</b> › <b>Allow</b>. Then try again.
+          </p>
+          <button
+            type="button"
+            className="found-button"
+            onClick={open}
+          >
+            Try again
+          </button>
+          <button type="button" className="text-link" onClick={() => file.current?.click()}>
+            Use the camera app instead
+          </button>
+        </div>
       ) : (
         <div className="selfie__view selfie__view--empty">
-          <p>{state === 'starting' ? 'Opening the camera…' : 'Your browser didn’t open the camera here.'}</p>
+          <p>{state === 'fallback' ? 'Your browser didn’t open the camera here.' : 'Opening the camera…'}</p>
           {state === 'fallback' && (
             <button type="button" className="found-button" onClick={() => file.current?.click()}>
               Take a photo
