@@ -87,6 +87,30 @@ empty.
 Station names, lines and locations come from the MTA station list (475 entries).
 The fallback lives in `factsFor()` in [src/lib/store.tsx](src/lib/store.tsx).
 
+## Content: Jay's sheets
+
+The facts and fare cards come from two Claude Sheets that Jay edits:
+
+- **Subway fact dataset** (Facts tab): 84 facts in 11 sets, each with stop IDs,
+  moment (Walking, Waiting, Riding), where to look, priority, status and sources.
+- **MetroCard collaborations** (MetroCards tab): the 19 P0 cards, earned by
+  "Found it" at a station that sold the real card, with 15 tile pictures.
+
+To update the app after editing a sheet:
+
+1. Download each tab as CSV from the sheet's page and save it over
+   `data/sheets/facts.csv` or `data/sheets/metrocards.csv`.
+2. Run `npm run import-sheets`. It rewrites `src/data/facts.json`,
+   `sets.json`, `cards.json` and `stations-from-dataset.json`.
+3. Commit and push. Vercel redeploys.
+
+Fact IDs are made from the station and the first words of the fact, and finds
+are saved by ID, so rewording the start of a fact resets who found it.
+Facts marked "Needs checking" still ship, but show last. Notes are never shown.
+
+The MTA 2019 fact bank from the spec lives in `src/data/fact-bank-2019.json`,
+the opening lines in `loading-lines.json` and the P1 quiz in `quiz.json`.
+
 ## Architecture
 
 Built to move to iPhone: only the screens and the tile renderer get rebuilt.
@@ -94,9 +118,12 @@ Built to move to iPhone: only the screens and the tile renderer get rebuilt.
 ```
 src/
   data/          Content as plain JSON + types.ts (shared with the iPhone app)
-    stations.json  MTA station list (sample: 12 of 475)
-    facts.json     Fact dataset (sample: 16 of 84)
-    cards.json     Fare card list (sample: 10 of 19)
+    stations.json  Stations with MTA complex IDs and locations (12 so far)
+    stations-from-dataset.json  Every station the fact dataset names
+    facts.json     Fact dataset, all 84 (generated from data/sheets)
+    sets.json      The 11 sets facts are collected in (generated)
+    cards.json     The 19 P0 fare cards (generated)
+    fact-bank-2019.json, loading-lines.json, quiz.json  From the spec
     tiles.json     Tile pictures as color grids
     lines.json     Route bullet colors
     sample-live.json  Stand-in for the feed server
@@ -129,11 +156,11 @@ src/
 | Finds saved on the phone, fare card flip | Built (localStorage) |
 | "Show me what's here" start screen, all-lines status screen | Not designed yet |
 | Geolocation, live trains and delays, feed server | Not started |
-| Full station list, fact dataset, card list, real tile art | Waiting on data |
+| Fact dataset (84), sets with "3 of 5 found", 19 fare cards | Built, imported from Jay's sheets |
+| Full MTA station list (475) and real tile art | Not started. Tile pictures are placeholders |
 | Q countdown ride, no-signal mode, usage counts | Not started |
 
-Copy marked SAMPLE in the data files comes from the mockups and still needs a
-source.
+The collection screen shows sample finds until the phone has real ones.
 
 ## Success targets
 

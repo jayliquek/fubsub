@@ -56,6 +56,7 @@
   --text-md: 17px;
   --text-lg: 22px;
   --text-xl: 32px;
+  --text-card: 26px; /* fact card line: dataset lines run longer than the mockup copy */
   --text-2xl: 44px;
   --text-3xl: 52px;
   --weight-regular: 400;

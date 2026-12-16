@@ -1,18 +1,2174 @@
 [
-  { "id": "union-sq-sealed", "scope": "station", "stopIds": ["L03", "R20", "635"], "modes": ["waiting"], "text": "There’s a sealed platform here.", "detail": "SAMPLE COPY from the screens mockup. Replace with Jay’s dataset entry and its source.", "source": "", "tile": "union-sq-frieze" },
-  { "id": "union-sq-reach", "scope": "station", "stopIds": ["L03", "R20", "635"], "modes": ["waiting"], "text": "The platform reaches out.", "detail": "SAMPLE COPY from the screens mockup. Replace with Jay’s dataset entry and its source.", "source": "", "tile": "union-sq-mosaic" },
-  { "id": "union-sq-ridership", "scope": "station", "stopIds": ["L03", "R20", "635"], "modes": ["waiting"], "text": "Union Square was the 4th busiest station in 2019, with 32.4 million riders.", "year": 2019, "source": "MTA subway and bus facts 2019" },
-  { "id": "l-cbtc", "scope": "line", "lines": ["L"], "modes": ["riding"], "text": "Computers run the L train.", "detail": "SAMPLE COPY from the screens mockup. Replace with Jay’s dataset entry and its source.", "source": "", "tile": "l-computer" },
-  { "id": "l-potluck", "scope": "line", "lines": ["L"], "modes": ["riding"], "text": "This train hosts a potluck.", "detail": "SAMPLE COPY from the screens mockup. Replace with Jay’s dataset entry and its source.", "source": "", "tile": "union-sq-mosaic" },
-  { "id": "open-472", "scope": "any", "modes": ["walking", "waiting"], "text": "472 stations. You’re at one of them.", "year": 2019, "source": "MTA subway and bus facts 2019" },
-  { "id": "open-1904", "scope": "any", "modes": ["walking", "waiting"], "text": "It started with 28 stations in 1904.", "source": "MTA subway and bus facts 2019" },
-  { "id": "open-track", "scope": "any", "modes": ["walking", "waiting", "riding"], "text": "665+ miles of track. Enough to reach Chicago.", "year": 2019, "source": "MTA subway and bus facts 2019" },
-  { "id": "open-cars", "scope": "any", "modes": ["waiting"], "text": "6,684 subway cars. Yours is coming.", "year": 2019, "source": "MTA subway and bus facts 2019" },
-  { "id": "open-routes", "scope": "any", "modes": ["walking", "waiting"], "text": "22 routes and 3 shuttles.", "source": "MTA subway and bus facts 2019" },
-  { "id": "open-platform", "scope": "any", "modes": ["waiting"], "text": "Your platform is 525 to 660 feet long, like most.", "source": "MTA subway and bus facts 2019" },
-  { "id": "times-sq", "scope": "station", "stopIds": ["R16", "127", "725", "902"], "modes": ["waiting"], "text": "Times Sq was the busiest in 2019, with 65 million riders, twice Union Square.", "year": 2019, "source": "MTA subway and bus facts 2019" },
-  { "id": "grand-central", "scope": "station", "stopIds": ["631", "723", "901"], "modes": ["waiting"], "text": "Grand Central came second in 2019, with 45.7 million.", "year": 2019, "source": "MTA subway and bus facts 2019" },
-  { "id": "herald-sq", "scope": "station", "stopIds": ["D17", "R17"], "modes": ["waiting"], "text": "34 St-Herald Sq came third in 2019, with 39.4 million.", "year": 2019, "source": "MTA subway and bus facts 2019" },
-  { "id": "longest-a", "scope": "line", "lines": ["A"], "modes": ["waiting", "riding"], "text": "The longest ride on one train is the A: 31+ miles, 207 St to Far Rockaway.", "source": "MTA subway and bus facts 2019" },
-  { "id": "gauge", "scope": "any", "modes": ["waiting"], "text": "The rails sit 4 feet 8.5 inches apart, the same as major American railroads.", "source": "MTA subway and bus facts 2019" }
+  {
+    "id": "14-st-8-av-more-than-130-tiny-bronze",
+    "station": "14 St-8 Av",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "More than 130 tiny bronze figures live in this station.",
+    "whereToLook": "Under stairs, on railings and benches, up in the ceiling",
+    "set": "14 St sculptures",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.smithsonianmag.com/travel/secrets-new-york-city-subway-180958683/",
+      "https://copper.org/consumers/arts/2010/november/tom-otterness-life-underground.php"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "A31",
+      "L01"
+    ],
+    "lines": [
+      "L",
+      "A",
+      "C",
+      "E"
+    ]
+  },
+  {
+    "id": "14-st-8-av-an-alligator-is-climbing-out",
+    "station": "14 St-8 Av",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "An alligator is climbing out of a manhole to grab a man with a money bag for a head.",
+    "whereToLook": "Find the exact spot in person",
+    "set": "14 St sculptures",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/life-underground",
+      "https://actipedia.mayfirst.org/node/7079"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "A31",
+      "L01"
+    ],
+    "lines": [
+      "L",
+      "A",
+      "C",
+      "E"
+    ]
+  },
+  {
+    "id": "14-st-8-av-those-money-bag-heads-mock",
+    "station": "14 St-8 Av",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "Those money-bag heads mock Boss Tweed, the corrupt politician in old Thomas Nast cartoons.",
+    "whereToLook": "Any figure with a sack for a head",
+    "set": "14 St sculptures",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://conversations.e-flux.com/t/the-story-behind-tom-otternesss-strange-8th-ave-subway-sculptures/3264",
+      "https://copper.org/consumers/arts/2010/november/tom-otterness-life-underground.php"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "A31",
+      "L01"
+    ],
+    "lines": [
+      "L",
+      "A",
+      "C",
+      "E"
+    ]
+  },
+  {
+    "id": "14-st-8-av-some-figures-carry-giant-tools",
+    "station": "14 St-8 Av",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Some figures carry giant tools, a nod to the people who built the subway.",
+    "whereToLook": "Look for oversized tools",
+    "set": "14 St sculptures",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "Two sources",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/life-underground",
+      "https://copper.org/consumers/arts/2010/november/tom-otterness-life-underground.php"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "A31",
+      "L01"
+    ],
+    "lines": [
+      "L",
+      "A",
+      "C",
+      "E"
+    ]
+  },
+  {
+    "id": "14-st-8-av-one-totem-pole-of-body",
+    "station": "14 St-8 Av",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "One totem pole of body parts adds up to a telephone.",
+    "whereToLook": "Find the exact spot in person",
+    "set": "14 St sculptures",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/life-underground"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "A31",
+      "L01"
+    ],
+    "lines": [
+      "L",
+      "A",
+      "C",
+      "E"
+    ]
+  },
+  {
+    "id": "14-st-union-sq-follow-the-red-frames-each",
+    "station": "14 St-Union Sq",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Follow the red frames. Each one points at something old the builders left behind.",
+    "whereToLook": "Red metal frames and slots in the corridors",
+    "set": "Union Square",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://mta.info/agency/arts-design/collection/framing-union-square",
+      "https://en.wikipedia.org/wiki/14th_Street%E2%80%93Union_Square_station"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "L03",
+      "R20",
+      "635"
+    ],
+    "lines": [
+      "L",
+      "N",
+      "Q",
+      "R",
+      "W",
+      "4",
+      "5",
+      "6"
+    ]
+  },
+  {
+    "id": "14-st-union-sq-these-terra-cotta-eagles-date",
+    "station": "14 St-Union Sq",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "These terra cotta eagles date from 1904. People thought they had been destroyed.",
+    "whereToLook": "Walking between the L and the 6. Find all six",
+    "set": "Union Square",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://mta.info/agency/arts-design/collection/framing-union-square",
+      "https://www.nypl.org/blog/2023/10/24/lnyc-transit-art-scene"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "L03",
+      "R20",
+      "635"
+    ],
+    "lines": [
+      "L",
+      "N",
+      "Q",
+      "R",
+      "W",
+      "4",
+      "5",
+      "6"
+    ]
+  },
+  {
+    "id": "14-st-union-sq-there-s-a-sealed-platform",
+    "station": "14 St-Union Sq",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "There's a sealed platform behind those windows.",
+    "whereToLook": "Northbound 4/5/6 side",
+    "set": "Union Square",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/14th_Street%E2%80%93Union_Square_station"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "635"
+    ],
+    "lines": [
+      "4",
+      "5",
+      "6"
+    ]
+  },
+  {
+    "id": "14-st-union-sq-the-platform-reaches-out-to",
+    "station": "14 St-Union Sq",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "The platform reaches out to meet the train. Metal plates slide across the gap.",
+    "whereToLook": "Downtown 4/5/6 platform edge, as a train stops",
+    "set": "Union Square",
+    "type": "How it works",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/14th_Street%E2%80%93Union_Square_station"
+    ],
+    "tile": "l-computer",
+    "stopIds": [
+      "635"
+    ],
+    "lines": [
+      "4",
+      "5",
+      "6"
+    ]
+  },
+  {
+    "id": "14-st-union-sq-the-park-upstairs-was-raised",
+    "station": "14 St-Union Sq",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "The park upstairs was raised about 4 feet to fit this station underneath.",
+    "whereToLook": "Look up from the mezzanine",
+    "set": "Union Square",
+    "type": "How it works",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/14th_Street%E2%80%93Union_Square_station"
+    ],
+    "tile": "l-computer",
+    "stopIds": [
+      "L03",
+      "R20",
+      "635"
+    ],
+    "lines": [
+      "L",
+      "N",
+      "Q",
+      "R",
+      "W",
+      "4",
+      "5",
+      "6"
+    ]
+  },
+  {
+    "id": "34-st-penn-station-the-grand-old-penn-station",
+    "station": "34 St-Penn Station",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "The grand old Penn Station is melting on this wall. The real one opened in 1910.",
+    "whereToLook": "Glass mosaic on the 1/2/3 side",
+    "set": "Penn Station",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://mta.info/agency/arts-design/collection/arches-of-old-penn-station"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "128"
+    ],
+    "lines": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "id": "34-st-penn-station-this-clock-shows-the-day",
+    "station": "34 St-Penn Station",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "This clock shows the day the old station started coming down: 10/28/63.",
+    "whereToLook": "Day and Night mural, LIRR area",
+    "set": "Penn Station",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://mta.info/agency/arts-design/collection/ghost-series-day-night",
+      "https://www.untappedcities.com/penn-station-secrets/"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "A28",
+      "128"
+    ]
+  },
+  {
+    "id": "34-st-penn-station-look-for-an-x-in",
+    "station": "34 St-Penn Station",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Look for an X in the stair railings. Those are from the original 1910 station.",
+    "whereToLook": "Stairs down to the LIRR and train platforms",
+    "set": "Penn Station",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.untappedcities.com/remnants-original-penn-station-nyc/",
+      "https://forgotten-ny.com/1999/11/penn-station/amp"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "A28",
+      "128"
+    ]
+  },
+  {
+    "id": "34-st-penn-station-a-commuter-gets-pulled-into",
+    "station": "34 St-Penn Station",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "A commuter gets pulled into a circus here. It's a riff on Dante's Inferno.",
+    "whereToLook": "Glass mosaics on the A/C/E side",
+    "set": "Penn Station",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://mta.info/agency/arts-design/collection/garden-of-circus-delights"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "A28"
+    ],
+    "lines": [
+      "A",
+      "C",
+      "E"
+    ]
+  },
+  {
+    "id": "34-st-penn-station-lions-are-lounging-by-the",
+    "station": "34 St-Penn Station",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "Lions are lounging by the Hudson River on this wall.",
+    "whereToLook": "Ceramic mosaics on the 1/2/3 side",
+    "set": "Penn Station",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://mta.info/agency/arts-design/collection/when-animals-speak"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "128"
+    ],
+    "lines": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "id": "1-av-caped-superheroes-are-flying-over-your-head",
+    "station": "1 Av",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Caped superheroes are flying over your head.",
+    "whereToLook": "Mezzanines and the Avenue A stairs",
+    "set": "Riding the L",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://mta.info/agency/arts-design/collection/queens-of-the-night"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "L06"
+    ],
+    "lines": [
+      "L"
+    ]
+  },
+  {
+    "id": "bedford-av-the-sun-the-moon-and-a-crowd",
+    "station": "Bedford Av",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "The sun, the moon and a crowd of dancers are on these walls, inspired by Walt Whitman.",
+    "whereToLook": "Mezzanine and the Driggs Av stairs",
+    "set": "Riding the L",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://mta.info/agency/arts-design/collection/no-less-than-everything-comes-together"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "L08"
+    ],
+    "lines": [
+      "L"
+    ]
+  },
+  {
+    "id": "14-st-6-av-six-mosaics-here-are-full",
+    "station": "14 St-6 Av",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Six mosaics here are full of wild New York birds.",
+    "whereToLook": "Stairs, mezzanines and the passage to 6 Av",
+    "set": "Riding the L",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/wild-things"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "L02",
+      "D19",
+      "132"
+    ],
+    "lines": [
+      "L",
+      "F",
+      "M",
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "id": "myrtle-wyckoff-avs-look-up-there-s-a-forest",
+    "station": "Myrtle-Wyckoff Avs",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Look up. There's a forest canopy on the ceiling, with a map of the city in the middle.",
+    "whereToLook": "Ceiling mosaic",
+    "set": "Riding the L",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://mta.info/agency/arts-design/collection/from-earth-to-sky"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "L17",
+      "M08"
+    ],
+    "lines": [
+      "L",
+      "M"
+    ]
+  },
+  {
+    "id": "new-lots-av-the-manhattan-side-shows-morning-scenes",
+    "station": "New Lots Av",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "The Manhattan side shows morning scenes. The Brooklyn side shows evening ones.",
+    "whereToLook": "Glass windows on both platforms",
+    "set": "Riding the L",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://mta.info/agency/arts-design/collection/16-windows"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "L27"
+    ],
+    "lines": [
+      "L"
+    ]
+  },
+  {
+    "id": "on-the-l-this-was-the-first-subway-line",
+    "station": "On the L",
+    "scope": "line",
+    "modes": [
+      "riding"
+    ],
+    "text": "This was the first subway line to have computers run its trains, in 2009.",
+    "set": "Riding the L",
+    "type": "How it works",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/L_(New_York_City_Subway_service)"
+    ],
+    "tile": "l-computer",
+    "lines": [
+      "L"
+    ]
+  },
+  {
+    "id": "on-the-l-the-countdown-clock-started-here-the",
+    "station": "On the L",
+    "scope": "line",
+    "modes": [
+      "waiting"
+    ],
+    "text": "The countdown clock started here. The L had the first ones in the subway.",
+    "whereToLook": "Platform screens",
+    "set": "Riding the L",
+    "type": "How it works",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/L_(New_York_City_Subway_service)"
+    ],
+    "tile": "l-computer",
+    "lines": [
+      "L"
+    ]
+  },
+  {
+    "id": "halsey-st-you-just-slipped-into-queens-the-l",
+    "station": "Halsey St",
+    "scope": "station",
+    "modes": [
+      "riding"
+    ],
+    "text": "You just slipped into Queens. The L crosses the border here, then goes back to Brooklyn.",
+    "set": "Riding the L",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/L_(New_York_City_Subway_service)"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "L19"
+    ],
+    "lines": [
+      "L"
+    ]
+  },
+  {
+    "id": "on-the-l-riders-hold-a-potluck-on-this",
+    "station": "On the L",
+    "scope": "line",
+    "modes": [
+      "riding"
+    ],
+    "text": "Riders hold a potluck on this train the day before Thanksgiving.",
+    "set": "Riding the L",
+    "type": "Secrets and lost places",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/L_(New_York_City_Subway_service)"
+    ],
+    "tile": "union-sq-frieze",
+    "lines": [
+      "L"
+    ]
+  },
+  {
+    "id": "bushwick-av-aberdeen-st-this-station-s-only-entrance",
+    "station": "Bushwick Av-Aberdeen St",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "This station's only entrance is inside a car dealership.",
+    "whereToLook": "Street entrance",
+    "set": "Riding the L",
+    "type": "Secrets and lost places",
+    "priority": "low",
+    "status": "Needs checking",
+    "sources": [
+      "https://www.timeout.com/newyork/travel/nyc-subway-station-secrets-hidden-stops-and-abandoned-places"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "L21"
+    ],
+    "lines": [
+      "L"
+    ]
+  },
+  {
+    "id": "23-st-those-hats-belonged-to-people-like-mark",
+    "station": "23 St",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "Those hats belonged to people like Mark Twain. Guess who across the platform fits each one.",
+    "whereToLook": "Platform walls",
+    "set": "Broadway line walls",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://mta.info/agency/arts-design/collection/memories-of-twenty-third-street"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "R19"
+    ],
+    "lines": [
+      "R",
+      "W"
+    ]
+  },
+  {
+    "id": "28-st-robot-people-live-on-these-walls-a",
+    "station": "28 St",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "Robot-people live on these walls, a nod to the old toy district.",
+    "whereToLook": "Platform walls",
+    "set": "Broadway line walls",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://mta.info/agency/arts-design/collection/city-dwellers"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "R18"
+    ],
+    "lines": [
+      "R",
+      "W"
+    ]
+  },
+  {
+    "id": "8-st-nyu-there-are-40-mosaic-portholes-in",
+    "station": "8 St-NYU",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "There are 40 mosaic portholes in this station. How many can you find?",
+    "whereToLook": "All through the station",
+    "set": "Broadway line walls",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://mta.info/agency/arts-design/collection/broadway-diary"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "R21"
+    ],
+    "lines": [
+      "R",
+      "W"
+    ]
+  },
+  {
+    "id": "prince-st-nearly-200-new-yorkers-are-hauling-their",
+    "station": "Prince St",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "Nearly 200 New Yorkers are hauling their stuff along this wall.",
+    "whereToLook": "Silhouettes along the platform",
+    "set": "Broadway line walls",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://mta.info/agency/arts-design/collection/carrying-on"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "R22"
+    ],
+    "lines": [
+      "R",
+      "W"
+    ]
+  },
+  {
+    "id": "canal-st-spot-the-interlocking-teapots-they-recall-a",
+    "station": "Canal St",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Spot the interlocking teapots. They recall a 1794 trading voyage to China.",
+    "whereToLook": "Tiles on the platforms and upper level",
+    "set": "Broadway line walls",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://mta.info/agency/arts-design/collection/empress-voyage-2-22-1794"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "R23",
+      "Q01",
+      "M20",
+      "639"
+    ],
+    "lines": [
+      "N",
+      "Q",
+      "R",
+      "W",
+      "6",
+      "J",
+      "Z"
+    ]
+  },
+  {
+    "id": "dekalb-av-look-right-a-painting-is-about-to",
+    "station": "DeKalb Av",
+    "scope": "station",
+    "modes": [
+      "riding"
+    ],
+    "text": "Look right. A painting is about to turn into a cartoon.",
+    "whereToLook": "Right side, Manhattan-bound, just after DeKalb Av",
+    "set": "Broadway line walls",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/masstransiscope",
+      "https://transit-central.com/2022/05/23/riding-the-q-into-manhattan-once-you-pass-dekalb-av-look-to-your-right/"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "R30"
+    ],
+    "lines": [
+      "B",
+      "Q"
+    ]
+  },
+  {
+    "id": "city-hall-new-york-s-first-subway-ran-near",
+    "station": "City Hall",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "New York's first subway ran near here in 1870. Air pushed it along, and the waiting room had a piano.",
+    "set": "Broadway line walls",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.history.com/articles/new-york-city-subway-hidden-features",
+      "https://www.smithsonianmag.com/travel/secrets-new-york-city-subway-180958683/"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "R24"
+    ],
+    "lines": [
+      "R",
+      "W"
+    ]
+  },
+  {
+    "id": "brooklyn-bridge-city-hall-stay-on-past-the-last",
+    "station": "Brooklyn Bridge-City Hall",
+    "scope": "station",
+    "modes": [
+      "riding"
+    ],
+    "text": "Stay on past the last stop. The train loops through a station closed since 1945.",
+    "whereToLook": "Out the window as the train turns",
+    "set": "Lexington line relics",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.history.com/articles/new-york-city-subway-hidden-features",
+      "https://www.smithsonianmag.com/travel/secrets-new-york-city-subway-180958683/"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "640"
+    ],
+    "lines": [
+      "6"
+    ]
+  },
+  {
+    "id": "astor-pl-the-beavers-on-the-wall-are-there",
+    "station": "Astor Pl",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "The beavers on the wall are there because the Astors got rich selling beaver fur.",
+    "whereToLook": "Ceramic plaques on the platforms",
+    "set": "Lexington line relics",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.history.com/articles/new-york-city-subway-hidden-features",
+      "https://www.timeout.com/newyork/travel/nyc-subway-station-secrets-hidden-stops-and-abandoned-places"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "636"
+    ],
+    "lines": [
+      "6"
+    ]
+  },
+  {
+    "id": "33-st-these-eagles-hold-the-station-s-number",
+    "station": "33 St",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "These eagles hold the station's number. They honor an armory that once stood upstairs.",
+    "whereToLook": "Plaques on the platform walls",
+    "set": "Lexington line relics",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://www.history.com/articles/new-york-city-subway-hidden-features"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "632"
+    ],
+    "lines": [
+      "6"
+    ]
+  },
+  {
+    "id": "between-14-st-and-23-st-you-re-passing",
+    "station": "Between 14 St and 23 St",
+    "scope": "station",
+    "modes": [
+      "riding"
+    ],
+    "text": "You're passing 18 St, a station that closed in 1948.",
+    "whereToLook": "Out the window, local track",
+    "set": "Lexington line relics",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "Needs checking",
+    "sources": [
+      "https://en.wikipedia.org/wiki/18th_Street_station_(IRT_Lexington_Avenue_Line)"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "635",
+      "634"
+    ],
+    "lines": [
+      "6"
+    ]
+  },
+  {
+    "id": "between-canal-st-and-brooklyn-bridge-that-dark-platform",
+    "station": "Between Canal St and Brooklyn Bridge",
+    "scope": "station",
+    "modes": [
+      "riding"
+    ],
+    "text": "That dark platform is Worth St. It closed in 1962.",
+    "whereToLook": "Out the window, local track",
+    "set": "Lexington line relics",
+    "type": "Secrets and lost places",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://www.timeout.com/newyork/travel/nyc-subway-station-secrets-hidden-stops-and-abandoned-places"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "639",
+      "640"
+    ],
+    "lines": [
+      "6"
+    ]
+  },
+  {
+    "id": "borough-hall-a-brooklyn-townhouse-nearby-is-fake-it",
+    "station": "Borough Hall",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "A Brooklyn townhouse nearby is fake. It hides a vent for the 4 and 5.",
+    "whereToLook": "58 Joralemon St. Look for the blacked-out windows",
+    "set": "Lexington line relics",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.wikiwand.com/en/58_Joralemon_Street",
+      "https://untappedcities.com/fake-brownstone-brooklyn-secret-subway-ventilator"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "423"
+    ],
+    "lines": [
+      "4",
+      "5"
+    ]
+  },
+  {
+    "id": "any-station-watch-the-conductor-point-at-a-striped",
+    "station": "Any station",
+    "scope": "any",
+    "modes": [
+      "waiting"
+    ],
+    "text": "Watch the conductor point at a striped board. It proves the train is lined up before the doors open.",
+    "whereToLook": "Middle of the platform, look up",
+    "set": "How it works",
+    "type": "How it works",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.mentalfloss.com/transportation/trains/what-are-subway-conductors-always-pointing",
+      "https://en.wikipedia.org/wiki/Pointing_and_calling"
+    ],
+    "tile": "l-computer"
+  },
+  {
+    "id": "any-station-green-globe-this-entrance-is-always-open",
+    "station": "Any station",
+    "scope": "any",
+    "modes": [
+      "walking"
+    ],
+    "text": "Green globe: this entrance is always open. Red globe: limited entry, or exit only.",
+    "whereToLook": "Lamps at the street stairs",
+    "set": "How it works",
+    "type": "How it works",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.amny.com/nyc-transit/ask-the-mta-grand-central-terminal-plans-and-subway-artwork/",
+      "https://www.history.com/articles/new-york-city-subway-hidden-features"
+    ],
+    "tile": "l-computer"
+  },
+  {
+    "id": "on-some-2-4-and-5-trains-listen-as",
+    "station": "On some 2, 4 and 5 trains",
+    "scope": "line",
+    "modes": [
+      "riding"
+    ],
+    "text": "Listen as it pulls out. Some trains hum the first notes of \"Somewhere\" from West Side Story.",
+    "set": "How it works",
+    "type": "How it works",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.sallylloyd-jones.com/?p=2739",
+      "https://westnorth.com/2010/03/09/hearing-things/"
+    ],
+    "tile": "l-computer",
+    "lines": [
+      "2",
+      "4",
+      "5"
+    ]
+  },
+  {
+    "id": "any-station-about-2-500-old-subway-cars-are",
+    "station": "Any station",
+    "scope": "any",
+    "modes": [
+      "waiting"
+    ],
+    "text": "About 2,500 old subway cars are now reefs at the bottom of the Atlantic.",
+    "set": "How it works",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://www.smithsonianmag.com/travel/secrets-new-york-city-subway-180958683/"
+    ],
+    "tile": "union-sq-frieze"
+  },
+  {
+    "id": "on-the-j-or-z-ride-the-z-while",
+    "station": "On the J or Z",
+    "scope": "line",
+    "modes": [
+      "riding"
+    ],
+    "text": "Ride the Z while you can. The MTA plans to replace it with the J in March 2027.",
+    "set": "How it works",
+    "type": "Secrets and lost places",
+    "priority": "medium",
+    "status": "Two sources",
+    "sources": [
+      "https://www.6sqft.com/mta-to-retire-z-train-but-boost-service-on-5-nyc-subway-lines",
+      "https://secretnyc.co/mta-retiring-z-train-j-express-nyc-subway-202/"
+    ],
+    "tile": "union-sq-frieze",
+    "lines": [
+      "J",
+      "Z"
+    ]
+  },
+  {
+    "id": "28-st-the-flowers-on-these-walls-are-the",
+    "station": "28 St",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "The flowers on these walls are the ones growing upstairs in Madison Square Park.",
+    "whereToLook": "Platform walls",
+    "set": "Art detours",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/roaming-underfoot",
+      "https://www.timeout.com/newyork/news/this-manhattan-subway-station-has-transformed-into-a-magical-garden-020119"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "633"
+    ],
+    "lines": [
+      "6"
+    ]
+  },
+  {
+    "id": "34-st-hudson-yards-look-up-the-artist-behind",
+    "station": "34 St-Hudson Yards",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Look up. The artist behind this giant mosaic usually works in crochet.",
+    "whereToLook": "Ceiling above the main entrance",
+    "set": "Art detours",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/funktional-vibrations",
+      "https://www.nypl.org/blog/2023/10/24/lnyc-transit-art-scene"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "726"
+    ],
+    "lines": [
+      "7"
+    ]
+  },
+  {
+    "id": "66-st-lincoln-center-keep-walking-the-diva-on",
+    "station": "66 St-Lincoln Center",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Keep walking. The diva on the wall seems to move with you across 22 mosaics.",
+    "whereToLook": "Station walls",
+    "set": "Art detours",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/artemis-acrobats-divas-and-dancers",
+      "https://www.nypl.org/blog/2023/10/24/lnyc-transit-art-scene"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "124"
+    ],
+    "lines": [
+      "1"
+    ]
+  },
+  {
+    "id": "81-st-museum-of-natural-history-gray-animals-are",
+    "station": "81 St-Museum of Natural History",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Gray animals are extinct. Animals in color are still alive.",
+    "whereToLook": "Walls all through the station",
+    "set": "Art detours",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/for-want-of-a-nail"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "A21"
+    ],
+    "lines": [
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "times-sq-42-st-jacob-lawrence-made-this-mural",
+    "station": "Times Sq-42 St",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Jacob Lawrence made this mural. It shows the city as you'd see it from an elevated train.",
+    "whereToLook": "Mezzanine, near the shuttle",
+    "set": "Times Square",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://www.nypl.org/blog/2023/10/24/lnyc-transit-art-scene"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "R16",
+      "127",
+      "725",
+      "902"
+    ],
+    "lines": [
+      "N",
+      "Q",
+      "R",
+      "W",
+      "GS",
+      "1",
+      "2",
+      "3",
+      "7"
+    ]
+  },
+  {
+    "id": "bedford-park-blvd-lehman-college-the-artist-grew-up",
+    "station": "Bedford Park Blvd-Lehman College",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "The artist grew up unable to travel, so she dreamed up this giant garden instead.",
+    "whereToLook": "Mezzanine wall",
+    "set": "Art detours",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/community-garden"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "405"
+    ],
+    "lines": [
+      "4"
+    ]
+  },
+  {
+    "id": "broadway-astoria-these-windows-show-the-forests-and-ponds",
+    "station": "Broadway (Astoria)",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "These windows show the forests and ponds that used to be here.",
+    "whereToLook": "Windows and mezzanine waiting area",
+    "set": "Art detours",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/outlook"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "R05"
+    ],
+    "lines": [
+      "N",
+      "W"
+    ]
+  },
+  {
+    "id": "bay-pkwy-that-glass-coral-reef-is-a-nod",
+    "station": "Bay Pkwy",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "That glass coral reef is a nod to Coney Island down the line.",
+    "whereToLook": "Above the platform exit stairs",
+    "set": "Art detours",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/neptunes-garden"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "F32"
+    ],
+    "lines": [
+      "F"
+    ]
+  },
+  {
+    "id": "any-station-the-first-subway-s-building-contract-said",
+    "station": "Any station",
+    "scope": "any",
+    "modes": [
+      "waiting"
+    ],
+    "text": "The first subway's building contract said it had to be beautiful, not just work.",
+    "whereToLook": "Old tile and ceramic signs",
+    "set": "How it works",
+    "type": "How it works",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://www.nypl.org/blog/2023/10/24/lnyc-transit-art-scene"
+    ],
+    "tile": "l-computer"
+  },
+  {
+    "id": "any-station-a-1982-law-set-aside-1-of",
+    "station": "Any station",
+    "scope": "any",
+    "modes": [
+      "waiting"
+    ],
+    "text": "A 1982 law set aside 1% of city building budgets for public art. It helped fill these walls.",
+    "set": "How it works",
+    "type": "How it works",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://www.nypl.org/blog/2023/10/24/lnyc-transit-art-scene"
+    ],
+    "tile": "l-computer"
+  },
+  {
+    "id": "any-station-you-re-in-one-of-the-city",
+    "station": "Any station",
+    "scope": "any",
+    "modes": [
+      "waiting"
+    ],
+    "text": "You're in one of the city's biggest museums. It has more than 300 works of art.",
+    "set": "How it works",
+    "type": "How it works",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://www.nypl.org/blog/2023/10/24/lnyc-transit-art-scene"
+    ],
+    "tile": "l-computer"
+  },
+  {
+    "id": "any-station-some-musicians-down-here-had-to-audition",
+    "station": "Any station",
+    "scope": "any",
+    "modes": [
+      "walking"
+    ],
+    "text": "Some musicians down here had to audition. Tryouts are held for the official program.",
+    "whereToLook": "Look for a Music Under New York banner",
+    "set": "How it works",
+    "type": "How it works",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://www.nypl.org/blog/2023/10/24/lnyc-transit-art-scene"
+    ],
+    "tile": "l-computer"
+  },
+  {
+    "id": "any-station-subway-art-is-mostly-tile-bronze-steel",
+    "station": "Any station",
+    "scope": "any",
+    "modes": [
+      "waiting"
+    ],
+    "text": "Subway art is mostly tile, bronze, steel and glass because it has to survive you.",
+    "set": "How it works",
+    "type": "How it works",
+    "priority": "low",
+    "status": "One source",
+    "sources": [
+      "https://www.nypl.org/blog/2023/10/24/lnyc-transit-art-scene"
+    ],
+    "tile": "l-computer"
+  },
+  {
+    "id": "any-station-the-subway-s-birthday-is-october-27",
+    "station": "Any station",
+    "scope": "any",
+    "modes": [
+      "waiting"
+    ],
+    "text": "The subway's birthday is October 27. It opened in 1904.",
+    "set": "How it works",
+    "type": "How it works",
+    "priority": "medium",
+    "status": "Two sources",
+    "sources": [
+      "https://www.nypl.org/blog/2023/10/24/lnyc-transit-art-scene",
+      "https://www.history.com/articles/new-york-city-subway-hidden-features"
+    ],
+    "tile": "l-computer"
+  },
+  {
+    "id": "grand-central-42-st-the-chrysler-building-has-its",
+    "station": "Grand Central-42 St",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "The Chrysler Building has its own door into this station.",
+    "whereToLook": "Mezzanine, just left of the customer service booth",
+    "set": "Grand Central",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.history.com/articles/new-york-city-subway-hidden-features",
+      "https://en.wikipedia.org/wiki/Grand_Central%E2%80%9342nd_Street_station"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "631"
+    ],
+    "lines": [
+      "4",
+      "5",
+      "6"
+    ]
+  },
+  {
+    "id": "times-sq-42-st-there-s-a-blocked-off",
+    "station": "Times Sq-42 St",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "There's a blocked-off door in this station that once led to the Knickerbocker Hotel.",
+    "whereToLook": "Shuttle area, on the old southbound local platform",
+    "set": "Times Square",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.history.com/articles/new-york-city-subway-hidden-features",
+      "https://en.wikipedia.org/wiki/Times_Square%E2%80%9342nd_Street_station"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "902"
+    ],
+    "lines": [
+      "GS"
+    ]
+  },
+  {
+    "id": "astor-pl-a-sealed-doorway-here-used-to-open",
+    "station": "Astor Pl",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "A sealed doorway here used to open into Clinton Hall.",
+    "whereToLook": "Platform wall. Find the exact spot in person",
+    "set": "Lexington line relics",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://www.history.com/articles/new-york-city-subway-hidden-features"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "636"
+    ],
+    "lines": [
+      "6"
+    ]
+  },
+  {
+    "id": "fulton-st-the-steamboat-on-the-wall-is-the",
+    "station": "Fulton St",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "The steamboat on the wall is the Clermont, built by Robert Fulton. The street has his name too.",
+    "whereToLook": "4/5 platform walls, above the blue-green F plaques",
+    "set": "Lexington line relics",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "Two sources",
+    "sources": [
+      "https://www.history.com/articles/new-york-city-subway-hidden-features",
+      "https://en.wikipedia.org/wiki/Fulton_Street_station_(New_York_City_Subway)"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "418"
+    ],
+    "lines": [
+      "4",
+      "5"
+    ]
+  },
+  {
+    "id": "59-st-columbus-circle-spot-the-little-sailing-ships",
+    "station": "59 St-Columbus Circle",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "Spot the little sailing ships. They're for the Columbus in Columbus Circle.",
+    "whereToLook": "Plaques on the original station walls",
+    "set": "Art detours",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://www.history.com/articles/new-york-city-subway-hidden-features"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "125"
+    ],
+    "lines": [
+      "1"
+    ]
+  },
+  {
+    "id": "times-sq-42-st-look-up-for-a-gloomy",
+    "station": "Times Sq-42 St",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Look up for a gloomy little poem about commuting. It was meant to stay a year. It's been here since 1991.",
+    "whereToLook": "Signs overhead in the 41 St passage, between 7 Av and 8 Av",
+    "set": "Times Square",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Times_Square%E2%80%9342nd_Street_station",
+      "https://www.untappedcities.com/hidden-subway-art-nyc/"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "A27",
+      "R16",
+      "127",
+      "725",
+      "902"
+    ],
+    "lines": [
+      "A",
+      "C"
+    ]
+  },
+  {
+    "id": "times-sq-42-st-you-re-walking-past-the",
+    "station": "Times Sq-42 St",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "You're walking past the biggest mosaic in the subway: 4,600 square feet of dancers in wild costumes.",
+    "whereToLook": "Passage between Times Sq and Bryant Park",
+    "set": "Times Square",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/each-one-every-one-equal-all",
+      "https://en.wikipedia.org/wiki/Times_Square%E2%80%9342nd_Street_station"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "902",
+      "D16"
+    ],
+    "lines": [
+      "GS",
+      "B",
+      "D",
+      "F",
+      "M"
+    ]
+  },
+  {
+    "id": "times-sq-42-st-that-s-a-real-roy",
+    "station": "Times Sq-42 St",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "That's a real Roy Lichtenstein. It went up in 2002, five years after he died.",
+    "whereToLook": "Upper mezzanine, near the shuttle",
+    "set": "Times Square",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Times_Square%E2%80%9342nd_Street_station"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "R16",
+      "127",
+      "725",
+      "902"
+    ],
+    "lines": [
+      "N",
+      "Q",
+      "R",
+      "W",
+      "GS",
+      "1",
+      "2",
+      "3",
+      "7"
+    ]
+  },
+  {
+    "id": "times-sq-42-st-about-70-life-size-partygoers",
+    "station": "Times Sq-42 St",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "About 70 life-size partygoers are celebrating on these walls.",
+    "whereToLook": "Mezzanine under 41 St",
+    "set": "Times Square",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Times_Square%E2%80%9342nd_Street_station"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "127"
+    ],
+    "lines": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "id": "times-sq-42-st-upstairs-one-subway-grate-hums",
+    "station": "Times Sq-42 St",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Upstairs, one subway grate hums. It's not broken. It's been a secret artwork since 1977.",
+    "whereToLook": "Street level, Broadway between 45 St and 46 St",
+    "set": "Times Square",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://artsandculture.google.com/story/wAXRPzOB6VmOIA",
+      "https://www.nyctourism.com/pt/articles/nyc-secrets-you-did-not-know/"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "R16",
+      "127",
+      "725",
+      "902"
+    ]
+  },
+  {
+    "id": "grand-central-42-st-walk-slowly-more-than-5",
+    "station": "Grand Central-42 St",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Walk slowly. More than 5,000 pieces of mirrored glass change color above you.",
+    "whereToLook": "Above the 42 St entrance stairs and escalator",
+    "set": "Grand Central",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/i-dreamed-a-world-and-called-it-love"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "631",
+      "901"
+    ],
+    "lines": [
+      "4",
+      "5",
+      "6",
+      "GS"
+    ]
+  },
+  {
+    "id": "grand-central-42-st-this-wall-is-a-tarot",
+    "station": "Grand Central-42 St",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "This wall is a tarot reading about a commuter, starring the Fool.",
+    "whereToLook": "3 Av entrance to the 7",
+    "set": "Grand Central",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/abstract-futures",
+      "https://en.wikipedia.org/wiki/Grand_Central%E2%80%9342nd_Street_station"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "723"
+    ],
+    "lines": [
+      "7"
+    ]
+  },
+  {
+    "id": "grand-central-42-st-lost-there-s-a-compass",
+    "station": "Grand Central-42 St",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Lost? There's a compass in the floor, and it points the right way.",
+    "whereToLook": "Mezzanine floor",
+    "set": "Grand Central",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Grand_Central%E2%80%9342nd_Street_station"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "631",
+      "723",
+      "901"
+    ],
+    "lines": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "GS"
+    ]
+  },
+  {
+    "id": "grand-central-42-st-find-the-steam-train-in",
+    "station": "Grand Central-42 St",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "Find the steam train in the tiles. These walls date from 1914.",
+    "whereToLook": "4/5/6 platform walls",
+    "set": "Grand Central",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Grand_Central%E2%80%9342nd_Street_station"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "631"
+    ],
+    "lines": [
+      "4",
+      "5",
+      "6"
+    ]
+  },
+  {
+    "id": "grand-central-42-st-this-is-the-biggest-platform",
+    "station": "Grand Central-42 St",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "This is the biggest platform in the subway. It covers about 22,000 square feet.",
+    "whereToLook": "Shuttle platform",
+    "set": "Grand Central",
+    "type": "How it works",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Grand_Central%E2%80%9342nd_Street_station"
+    ],
+    "tile": "l-computer",
+    "stopIds": [
+      "901"
+    ],
+    "lines": [
+      "GS"
+    ]
+  },
+  {
+    "id": "on-the-manhattan-bridge-this-bridge-used-to-twist",
+    "station": "On the Manhattan Bridge",
+    "scope": "station",
+    "modes": [
+      "riding"
+    ],
+    "text": "This bridge used to twist when trains crossed. One edge could shift by as much as 8 feet.",
+    "whereToLook": "Out the window over the river",
+    "set": "Broadway line walls",
+    "type": "How it works",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Manhattan_Bridge"
+    ],
+    "tile": "l-computer",
+    "stopIds": [
+      "R30",
+      "Q01",
+      "D22"
+    ],
+    "lines": [
+      "B",
+      "D",
+      "N",
+      "Q"
+    ]
+  },
+  {
+    "id": "34-st-herald-sq-reach-up-and-wave-at",
+    "station": "34 St-Herald Sq",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "Reach up and wave at the green bar overhead. It plays a sound.",
+    "whereToLook": "Both N/Q/R/W platforms. Look for holes in the bar",
+    "set": "Big hubs",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://en.wikipedia.org/wiki/34th_Street%E2%80%93Herald_Square_station",
+      "https://atlasobscura.com/places/reach-new-york"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "R17"
+    ],
+    "lines": [
+      "N",
+      "Q",
+      "R",
+      "W"
+    ]
+  },
+  {
+    "id": "34-st-herald-sq-about-11-000-gold-tiles",
+    "station": "34 St-Herald Sq",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "About 11,000 gold tiles cover this hallway.",
+    "whereToLook": "Long passage on the mezzanine",
+    "set": "Big hubs",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/34th_Street%E2%80%93Herald_Square_station"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "D17",
+      "R17"
+    ],
+    "lines": [
+      "B",
+      "D",
+      "F",
+      "M",
+      "N",
+      "Q",
+      "R",
+      "W"
+    ]
+  },
+  {
+    "id": "34-st-herald-sq-those-red-paddles-overhead-used",
+    "station": "34 St-Herald Sq",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "Those red paddles overhead used to spin in the wind from passing trains.",
+    "whereToLook": "Above the uptown local tracks, B/D/F/M level",
+    "set": "Big hubs",
+    "type": "Things to spot",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/34th_Street%E2%80%93Herald_Square_station"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "D17"
+    ],
+    "lines": [
+      "B",
+      "D",
+      "F",
+      "M"
+    ]
+  },
+  {
+    "id": "34-st-herald-sq-a-sealed-tunnel-runs-from",
+    "station": "34 St-Herald Sq",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "A sealed tunnel runs from here toward Penn Station. Shoppers used it from 1920 to 1986.",
+    "whereToLook": "Under 33 St. You can't see it",
+    "set": "Big hubs",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/34th_Street%E2%80%93Herald_Square_station"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "D17",
+      "R17"
+    ],
+    "lines": [
+      "B",
+      "D",
+      "F",
+      "M",
+      "N",
+      "Q",
+      "R",
+      "W"
+    ]
+  },
+  {
+    "id": "59-st-columbus-circle-this-swirl-is-by-sol",
+    "station": "59 St-Columbus Circle",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "This swirl is by Sol LeWitt. Count the colors: there are only six.",
+    "whereToLook": "Stairs up to the uptown 1",
+    "set": "Big hubs",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/59th_Street%E2%80%93Columbus_Circle_station"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "125",
+      "A24"
+    ],
+    "lines": [
+      "1",
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "59-st-columbus-circle-the-middle-platform-is-a",
+    "station": "59 St-Columbus Circle",
+    "scope": "station",
+    "modes": [
+      "waiting"
+    ],
+    "text": "The middle platform is a leftover. It opened for rush hours in 1953 and is now a walkway.",
+    "whereToLook": "Between the A/B/C/D platforms",
+    "set": "Big hubs",
+    "type": "Secrets and lost places",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/59th_Street%E2%80%93Columbus_Circle_station"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "A24"
+    ],
+    "lines": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "fulton-st-these-ocean-murals-came-from-a-hotel",
+    "station": "Fulton St",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "These ocean murals came from a hotel restaurant. Someone rescued them from a dumpster.",
+    "whereToLook": "Passage between the 2/3 and the A/C",
+    "set": "Big hubs",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fulton_Street_station_(New_York_City_Subway)"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "229",
+      "A38"
+    ],
+    "lines": [
+      "2",
+      "3",
+      "A",
+      "C"
+    ]
+  },
+  {
+    "id": "fulton-st-look-up-hundreds-of-mirrors-bounce-sunlight",
+    "station": "Fulton St",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "Look up. Hundreds of mirrors bounce sunlight four stories down to you.",
+    "whereToLook": "Under the big skylight",
+    "set": "Big hubs",
+    "type": "How it works",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fulton_Street_station_(New_York_City_Subway)"
+    ],
+    "tile": "l-computer",
+    "stopIds": [
+      "229",
+      "418",
+      "A38",
+      "M22"
+    ],
+    "lines": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "A",
+      "C",
+      "J",
+      "Z"
+    ]
+  },
+  {
+    "id": "chambers-st-and-park-pl-more-than-300-eyes",
+    "station": "Chambers St and Park Pl",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "More than 300 eyes are watching you. Each one belongs to a real New Yorker.",
+    "whereToLook": "Passage walls, plus one giant eye in the floor",
+    "set": "Big hubs",
+    "type": "Things to spot",
+    "priority": "high",
+    "status": "Two sources",
+    "sources": [
+      "https://www.mta.info/agency/arts-design/collection/oculus",
+      "https://en.wikipedia.org/wiki/Chambers_Street%E2%80%93World_Trade_Center/Park_Place/Cortlandt_Street_station"
+    ],
+    "tile": "union-sq-mosaic",
+    "stopIds": [
+      "A36",
+      "228"
+    ],
+    "lines": [
+      "A",
+      "C",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "id": "world-trade-center-this-door-still-carries-the-note",
+    "station": "World Trade Center",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "This door still carries the note a rescue team left on September 13, 2001.",
+    "whereToLook": "Dey St passage, beside the plaque",
+    "set": "Big hubs",
+    "type": "Secrets and lost places",
+    "priority": "medium",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chambers_Street%E2%80%93World_Trade_Center/Park_Place/Cortlandt_Street_station"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "E01",
+      "A36",
+      "228",
+      "R25"
+    ],
+    "lines": [
+      "A",
+      "C",
+      "E",
+      "2",
+      "3",
+      "R",
+      "W"
+    ]
+  },
+  {
+    "id": "atlantic-av-barclays-ctr-the-little-brick-house-upstairs",
+    "station": "Atlantic Av-Barclays Ctr",
+    "scope": "station",
+    "modes": [
+      "walking"
+    ],
+    "text": "The little brick house upstairs is the 1908 station entrance. Now it's a skylight.",
+    "whereToLook": "Traffic island at Flatbush, Atlantic and 4 Avs",
+    "set": "Big hubs",
+    "type": "Secrets and lost places",
+    "priority": "high",
+    "status": "One source",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Atlantic_Avenue%E2%80%93Barclays_Center_station"
+    ],
+    "tile": "union-sq-frieze",
+    "stopIds": [
+      "235",
+      "D24",
+      "R31"
+    ],
+    "lines": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "B",
+      "D",
+      "N",
+      "Q",
+      "R"
+    ]
+  }
 ]

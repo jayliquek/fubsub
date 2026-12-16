@@ -1,1 +1,11 @@
-["472 stations. You’re at one of them.", "It started with 28 stations in 1904.", "665+ miles of track. Enough to reach Chicago.", "6,684 subway cars. Yours is coming.", "22 routes and 3 shuttles."]
+{
+  "_source": "MTA subway and bus facts 2019 (https://www.mta.info/agency/new-york-city-transit/subway-bus-facts-2019). Ridership numbers are from 2019, so show the year.",
+  "opening": [
+    "472 stations. You’re at one of them.",
+    "It started with 28 stations in 1904.",
+    "665+ miles of track. Enough to reach Chicago.",
+    "6,684 subway cars. Yours is coming.",
+    "22 routes and 3 shuttles."
+  ],
+  "noSignal": "You’re underground, like about 60% of stations."
+}

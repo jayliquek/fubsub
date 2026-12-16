@@ -3,7 +3,7 @@ import { GridButton } from '../components/ActionBar'
 import { FactCarousel } from '../components/FactCarousel'
 import { LineBullet } from '../components/LineBullet'
 import { ModeSwitch } from '../components/ModeSwitch'
-import { factsFor, stationById, useApp } from '../lib/store'
+import { factsForRide, stationById, useApp } from '../lib/store'
 
 export function Riding() {
   const { ride, setMode } = useApp()
@@ -13,7 +13,7 @@ export function Riding() {
   const dest = ride.stops[ride.stops.length - 1]
   const destStation = stationById(dest.stationId)!
   const left = ride.stops.length - 1 - ride.currentIndex
-  const facts = factsFor(stationById(ride.fromId)!, 'riding')
+  const facts = factsForRide(ride.line, ride.stops.slice(ride.currentIndex).map((s) => s.stationId))
 
   return (
     <main className="screen screen--riding">

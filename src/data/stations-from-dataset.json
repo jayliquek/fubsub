@@ -1,0 +1,465 @@
+[
+  {
+    "id": "stop-A31",
+    "name": "14 St-8 Av",
+    "lines": [
+      "L",
+      "A",
+      "C",
+      "E"
+    ],
+    "stopIds": [
+      "A31",
+      "L01"
+    ]
+  },
+  {
+    "id": "stop-L03",
+    "name": "14 St-Union Sq",
+    "lines": [
+      "L",
+      "N",
+      "Q",
+      "R",
+      "W",
+      "4",
+      "5",
+      "6"
+    ],
+    "stopIds": [
+      "L03",
+      "R20",
+      "635"
+    ]
+  },
+  {
+    "id": "stop-128",
+    "name": "34 St-Penn Station",
+    "lines": [
+      "1",
+      "2",
+      "3",
+      "A",
+      "C",
+      "E"
+    ],
+    "stopIds": [
+      "128",
+      "A28"
+    ]
+  },
+  {
+    "id": "stop-L06",
+    "name": "1 Av",
+    "lines": [
+      "L"
+    ],
+    "stopIds": [
+      "L06"
+    ]
+  },
+  {
+    "id": "stop-L08",
+    "name": "Bedford Av",
+    "lines": [
+      "L"
+    ],
+    "stopIds": [
+      "L08"
+    ]
+  },
+  {
+    "id": "stop-L02",
+    "name": "14 St-6 Av",
+    "lines": [
+      "L",
+      "F",
+      "M",
+      "1",
+      "2",
+      "3"
+    ],
+    "stopIds": [
+      "L02",
+      "D19",
+      "132"
+    ]
+  },
+  {
+    "id": "stop-L17",
+    "name": "Myrtle-Wyckoff Avs",
+    "lines": [
+      "L",
+      "M"
+    ],
+    "stopIds": [
+      "L17",
+      "M08"
+    ]
+  },
+  {
+    "id": "stop-L27",
+    "name": "New Lots Av",
+    "lines": [
+      "L"
+    ],
+    "stopIds": [
+      "L27"
+    ]
+  },
+  {
+    "id": "stop-L19",
+    "name": "Halsey St",
+    "lines": [
+      "L"
+    ],
+    "stopIds": [
+      "L19"
+    ]
+  },
+  {
+    "id": "stop-L21",
+    "name": "Bushwick Av-Aberdeen St",
+    "lines": [
+      "L"
+    ],
+    "stopIds": [
+      "L21"
+    ]
+  },
+  {
+    "id": "stop-R19",
+    "name": "23 St",
+    "lines": [
+      "R",
+      "W"
+    ],
+    "stopIds": [
+      "R19"
+    ]
+  },
+  {
+    "id": "stop-R18",
+    "name": "28 St",
+    "lines": [
+      "R",
+      "W"
+    ],
+    "stopIds": [
+      "R18"
+    ]
+  },
+  {
+    "id": "stop-R21",
+    "name": "8 St-NYU",
+    "lines": [
+      "R",
+      "W"
+    ],
+    "stopIds": [
+      "R21"
+    ]
+  },
+  {
+    "id": "stop-R22",
+    "name": "Prince St",
+    "lines": [
+      "R",
+      "W"
+    ],
+    "stopIds": [
+      "R22"
+    ]
+  },
+  {
+    "id": "stop-R23",
+    "name": "Canal St",
+    "lines": [
+      "N",
+      "Q",
+      "R",
+      "W",
+      "6",
+      "J",
+      "Z"
+    ],
+    "stopIds": [
+      "R23",
+      "Q01",
+      "M20",
+      "639"
+    ]
+  },
+  {
+    "id": "stop-R30",
+    "name": "DeKalb Av",
+    "lines": [
+      "B",
+      "Q"
+    ],
+    "stopIds": [
+      "R30"
+    ]
+  },
+  {
+    "id": "stop-R24",
+    "name": "City Hall",
+    "lines": [
+      "R",
+      "W"
+    ],
+    "stopIds": [
+      "R24"
+    ]
+  },
+  {
+    "id": "stop-640",
+    "name": "Brooklyn Bridge-City Hall",
+    "lines": [
+      "6"
+    ],
+    "stopIds": [
+      "640"
+    ]
+  },
+  {
+    "id": "stop-636",
+    "name": "Astor Pl",
+    "lines": [
+      "6"
+    ],
+    "stopIds": [
+      "636"
+    ]
+  },
+  {
+    "id": "stop-632",
+    "name": "33 St",
+    "lines": [
+      "6"
+    ],
+    "stopIds": [
+      "632"
+    ]
+  },
+  {
+    "id": "stop-423",
+    "name": "Borough Hall",
+    "lines": [
+      "4",
+      "5"
+    ],
+    "stopIds": [
+      "423"
+    ]
+  },
+  {
+    "id": "stop-633",
+    "name": "28 St (6)",
+    "lines": [
+      "6"
+    ],
+    "stopIds": [
+      "633"
+    ]
+  },
+  {
+    "id": "stop-726",
+    "name": "34 St-Hudson Yards",
+    "lines": [
+      "7"
+    ],
+    "stopIds": [
+      "726"
+    ]
+  },
+  {
+    "id": "stop-124",
+    "name": "66 St-Lincoln Center",
+    "lines": [
+      "1"
+    ],
+    "stopIds": [
+      "124"
+    ]
+  },
+  {
+    "id": "stop-A21",
+    "name": "81 St-Museum of Natural History",
+    "lines": [
+      "B",
+      "C"
+    ],
+    "stopIds": [
+      "A21"
+    ]
+  },
+  {
+    "id": "stop-R16",
+    "name": "Times Sq-42 St",
+    "lines": [
+      "N",
+      "Q",
+      "R",
+      "W",
+      "GS",
+      "1",
+      "2",
+      "3",
+      "7",
+      "A",
+      "C",
+      "B",
+      "D",
+      "F",
+      "M"
+    ],
+    "stopIds": [
+      "R16",
+      "127",
+      "725",
+      "902",
+      "A27",
+      "D16"
+    ]
+  },
+  {
+    "id": "stop-405",
+    "name": "Bedford Park Blvd-Lehman College",
+    "lines": [
+      "4"
+    ],
+    "stopIds": [
+      "405"
+    ]
+  },
+  {
+    "id": "stop-R05",
+    "name": "Broadway (Astoria)",
+    "lines": [
+      "N",
+      "W"
+    ],
+    "stopIds": [
+      "R05"
+    ]
+  },
+  {
+    "id": "stop-F32",
+    "name": "Bay Pkwy",
+    "lines": [
+      "F"
+    ],
+    "stopIds": [
+      "F32"
+    ]
+  },
+  {
+    "id": "stop-631",
+    "name": "Grand Central-42 St",
+    "lines": [
+      "4",
+      "5",
+      "6",
+      "GS",
+      "7"
+    ],
+    "stopIds": [
+      "631",
+      "901",
+      "723"
+    ]
+  },
+  {
+    "id": "stop-418",
+    "name": "Fulton St",
+    "lines": [
+      "4",
+      "5",
+      "2",
+      "3",
+      "A",
+      "C",
+      "J",
+      "Z"
+    ],
+    "stopIds": [
+      "418",
+      "229",
+      "A38",
+      "M22"
+    ]
+  },
+  {
+    "id": "stop-125",
+    "name": "59 St-Columbus Circle",
+    "lines": [
+      "1",
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "stopIds": [
+      "125",
+      "A24"
+    ]
+  },
+  {
+    "id": "stop-R17",
+    "name": "34 St-Herald Sq",
+    "lines": [
+      "N",
+      "Q",
+      "R",
+      "W",
+      "B",
+      "D",
+      "F",
+      "M"
+    ],
+    "stopIds": [
+      "R17",
+      "D17"
+    ]
+  },
+  {
+    "id": "stop-E01",
+    "name": "World Trade Center",
+    "lines": [
+      "A",
+      "C",
+      "E",
+      "2",
+      "3",
+      "R",
+      "W"
+    ],
+    "stopIds": [
+      "E01",
+      "A36",
+      "228",
+      "R25"
+    ]
+  },
+  {
+    "id": "stop-235",
+    "name": "Atlantic Av-Barclays Ctr",
+    "lines": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "B",
+      "D",
+      "N",
+      "Q",
+      "R"
+    ],
+    "stopIds": [
+      "235",
+      "D24",
+      "R31"
+    ]
+  }
+]

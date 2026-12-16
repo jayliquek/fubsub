@@ -253,13 +253,55 @@ p {
   scroll-snap-align: start;
   display: flex;
 }
-.fact-card__button {
+.fact-card__inner {
   display: flex;
   flex-direction: column;
   width: 100%;
   background: var(--color-surface);
   border-radius: var(--radius-lg);
   overflow: hidden;
+}
+.fact-card.is-open .fact-card__inner {
+  overflow-y: auto;
+}
+.fact-card__button {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+.fact-card.is-open .fact-card__button {
+  flex: none;
+}
+.fact-card.is-open .fact-card__art {
+  display: none;
+}
+.fact-card__found {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.found-button {
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-pill);
+  color: var(--color-text-on-light);
+  font-weight: var(--weight-bold);
+}
+.found-button.is-found {
+  background: var(--color-action);
+  color: #fff;
+  cursor: default;
+}
+.fact-card__set {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+.fact-card__source a {
+  color: inherit;
 }
 .fact-card__art {
   width: 100%;
@@ -284,7 +326,7 @@ p {
   padding: var(--space-5) var(--space-4) var(--space-6);
 }
 .fact-card__text {
-  font-size: var(--text-xl);
+  font-size: var(--text-card);
   font-weight: var(--weight-bold);
   line-height: 1.12;
 }

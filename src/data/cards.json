@@ -1,12 +1,428 @@
 [
-  { "id": "card-clock", "name": "Clock card", "stationId": "610", "tile": "card-clock", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
-  { "id": "card-heart", "name": "Heart card", "stationId": "602", "tile": "card-heart", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
-  { "id": "card-heart-2", "name": "Heart card, blue", "stationId": "611", "tile": "card-heart", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
-  { "id": "card-headphones", "name": "Headphones card", "stationId": "121", "tile": "card-headphones", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
-  { "id": "card-record", "name": "Record card", "stationId": "120", "tile": "card-record", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
-  { "id": "card-planet", "name": "Planet card", "stationId": "607", "tile": "card-planet", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
-  { "id": "card-guitar", "name": "Guitar card", "stationId": "26", "tile": "card-guitar", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
-  { "id": "card-bubble", "name": "Speech bubble card", "stationId": "119", "tile": "card-bubble", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
-  { "id": "card-train", "name": "Train card", "stationId": "12", "tile": "card-train", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
-  { "id": "card-ticket", "name": "Ticket card", "stationId": "11", "tile": "card-ticket", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." }
+  {
+    "id": "card-grand-central-centennial",
+    "name": "Grand Central Centennial",
+    "year": 2013,
+    "partner": "Grand Central, artist Nick Cave",
+    "picture": "Clock",
+    "tile": "card-clock",
+    "whereYouFindIt": "Grand Central-42 St",
+    "stopIds": [
+      "631",
+      "723",
+      "901"
+    ],
+    "story": "Grand Central turned 100 in 2013. The real card came in four designs, one showing the information booth clock.",
+    "sources": [
+      "https://untappedcities.com/2017/11/08/10-of-nycs-limited-edition-and-commemorative-metrocards-issued-by-the-mta/"
+    ]
+  },
+  {
+    "id": "card-fulton-center",
+    "name": "Fulton Center",
+    "year": 2014,
+    "partner": "MTA",
+    "picture": "Skylight",
+    "tile": "card-skylight",
+    "whereYouFindIt": "Fulton St",
+    "stopIds": [
+      "229",
+      "418",
+      "A38",
+      "M22"
+    ],
+    "story": "This one celebrated the hub you're standing in. One design showed the outside, the other the inside.",
+    "sources": [
+      "https://untappedcities.com/2017/11/08/10-of-nycs-limited-edition-and-commemorative-metrocards-issued-by-the-mta/"
+    ]
+  },
+  {
+    "id": "card-second-avenue-subway",
+    "name": "Second Avenue Subway",
+    "year": 2016,
+    "partner": "MTA",
+    "picture": "Tunnel",
+    "tile": "card-tunnel",
+    "whereYouFindIt": "72 St, 86 St and 96 St (Q)",
+    "stopIds": [
+      "Q03",
+      "Q04",
+      "Q05"
+    ],
+    "story": "Made for the Second Avenue Subway. You could only get it at the line's three new stations.",
+    "sources": [
+      "https://spoilednyc.com/limited-edition-metrocards/"
+    ]
+  },
+  {
+    "id": "card-supreme",
+    "name": "Supreme",
+    "year": 2017,
+    "partner": "Supreme",
+    "picture": "Skateboard",
+    "tile": "card-skateboard",
+    "whereYouFindIt": "Broadway-Lafayette St, 125 St (2, 3), Queens Plaza, Marcy Av, Atlantic Av-Barclays Ctr, Prince St, Spring St, 14 St-Union Sq",
+    "stopIds": [
+      "D21",
+      "225",
+      "G21",
+      "M16",
+      "235",
+      "D24",
+      "R31",
+      "R22",
+      "L03",
+      "R20",
+      "635"
+    ],
+    "story": "The Supreme card caused long lines in 2017. It cost $5.50 with two rides, and resold for $100 and up.",
+    "sources": [
+      "https://stockx.com/news/supreme-metro-card-mta/",
+      "https://collections.vam.ac.uk/item/O1506977/transportation-ticket-supreme"
+    ]
+  },
+  {
+    "id": "card-barbara-kruger",
+    "name": "Barbara Kruger",
+    "year": 2017,
+    "partner": "Barbara Kruger, Performa",
+    "picture": "Question mark",
+    "tile": "card-question",
+    "whereYouFindIt": "Queensboro Plaza, Broadway-Lafayette St, East Broadway, 116 St (B, C)",
+    "stopIds": [
+      "718",
+      "R09",
+      "D21",
+      "F16",
+      "A16"
+    ],
+    "story": "Artist Barbara Kruger covered 50,000 of these with questions in 2017.",
+    "sources": [
+      "https://untappedcities.com/2017/11/08/10-of-nycs-limited-edition-and-commemorative-metrocards-issued-by-the-mta/"
+    ]
+  },
+  {
+    "id": "card-david-bowie",
+    "name": "David Bowie",
+    "year": 2018,
+    "partner": "Spotify, Brooklyn Museum",
+    "picture": "Record",
+    "tile": "card-record",
+    "whereYouFindIt": "Broadway-Lafayette St and Bleecker St",
+    "stopIds": [
+      "D21",
+      "637"
+    ],
+    "story": "Five David Bowie personas, five designs. About 250,000 were made in 2018, sold here and one stop over.",
+    "sources": [
+      "https://streeteasy.com/blog/metrocard-design-why-does-it-have-hole-slanted-edge/"
+    ]
+  },
+  {
+    "id": "card-game-of-thrones",
+    "name": "Game of Thrones",
+    "year": 2018,
+    "partner": "HBO",
+    "picture": "Sword",
+    "tile": "card-sword",
+    "whereYouFindIt": "Grand Central-42 St",
+    "stopIds": [
+      "631",
+      "723",
+      "901"
+    ],
+    "story": "Game of Thrones put out 250,000 cards in four designs, all sold at Grand Central.",
+    "sources": [
+      "https://www.crainsnewyork.com/entertainment/game-thrones-metrocards-available-grand-central-terminal",
+      "https://en.wikipedia.org/wiki/MetroCard"
+    ]
+  },
+  {
+    "id": "card-star-trek-picard",
+    "name": "Star Trek: Picard",
+    "year": 2020,
+    "partner": "CBS All Access",
+    "picture": "Planet",
+    "tile": "card-planet",
+    "whereYouFindIt": "14 St (1, 2, 3), 28 St (1), 57 St (6 Av), 5 Av (7), 14 St-Union Sq, 28 St (R, W)",
+    "stopIds": [
+      "132",
+      "129",
+      "B10",
+      "724",
+      "L03",
+      "R20",
+      "635",
+      "R18"
+    ],
+    "story": "Star Trek: Picard had two cards. The one with his dog was only sold by a person in a booth.",
+    "sources": [
+      "https://www.timeout.com/newyork/news/star-trek-themed-metrocards-are-now-available-at-six-nyc-subway-stations-012420"
+    ]
+  },
+  {
+    "id": "card-the-notorious-b-i",
+    "name": "The Notorious B.I.G.",
+    "year": 2022,
+    "partner": "MTA",
+    "picture": "Microphone",
+    "tile": "card-microphone",
+    "whereYouFindIt": "Lafayette Av, Clinton-Washington Avs (C), Clinton-Washington Avs (G), Atlantic Av-Barclays Ctr",
+    "stopIds": [
+      "A43",
+      "A44",
+      "G35",
+      "235",
+      "D24",
+      "R31"
+    ],
+    "story": "The Notorious B.I.G. got 50,000 cards for his 50th birthday, sold at four stations in his part of Brooklyn.",
+    "sources": [
+      "https://www.amny.com/nyc-transit/notorious-big-metrocard-mta-subway/",
+      "https://www.history101.nyc/news/nyc-metrocard-history-collection-1993-2025"
+    ]
+  },
+  {
+    "id": "card-dolly-parton-diamonds-rhinestones",
+    "name": "Dolly Parton: Diamonds & Rhinestones",
+    "year": 2022,
+    "partner": "Legacy Recordings, Dolly Records",
+    "picture": "Guitar",
+    "tile": "card-guitar",
+    "whereYouFindIt": "34 St-Penn Station, 34 St-Herald Sq, Grand Central-42 St, Times Sq-42 St",
+    "stopIds": [
+      "A28",
+      "128",
+      "D17",
+      "R17",
+      "631",
+      "723",
+      "901",
+      "R16",
+      "127",
+      "725",
+      "902"
+    ],
+    "story": "Dolly Parton took the subway, sort of. Her 2022 card had 50,000 copies at four stations.",
+    "sources": [
+      "https://www.fox5ny.com/news/dolly-parton-metrocards-subway"
+    ]
+  },
+  {
+    "id": "card-pride-2023",
+    "name": "Pride 2023",
+    "year": 2023,
+    "partner": "MTA",
+    "picture": "Heart",
+    "tile": "card-heart",
+    "whereYouFindIt": "W 4 St-Wash Sq, 59 St-Columbus Circle, Grand St (L), Jackson Hts-Roosevelt Av, 125 St (A, B, C, D), Christopher St",
+    "stopIds": [
+      "A32",
+      "D20",
+      "A24",
+      "L12",
+      "G14",
+      "710",
+      "A15",
+      "133"
+    ],
+    "story": "The 2023 Pride card. One of its six stations was Christopher St, next to the Stonewall Inn.",
+    "sources": [
+      "https://www.amny.com/nyc-transit/mta-pride-themed-metrocards-lgbtq-new-yorkers/",
+      "https://commons.wikimedia.org/wiki/File:Pride_MetroCard.jpg"
+    ]
+  },
+  {
+    "id": "card-ll-cool-j",
+    "name": "LL COOL J",
+    "year": 2023,
+    "partner": "Universal Music Enterprises",
+    "picture": "Boombox",
+    "tile": "card-boombox",
+    "whereYouFindIt": "Forest Hills-71 Av",
+    "stopIds": [
+      "G08"
+    ],
+    "story": "LL COOL J's card marked 50 years of hip-hop in 2023. This was the station that sold it.",
+    "sources": [
+      "https://abc7ny.com/nyc-mta-hip-hop-50th-anniversary-metrocards/13607849/"
+    ]
+  },
+  {
+    "id": "card-pop-smoke",
+    "name": "Pop Smoke",
+    "year": 2023,
+    "partner": "Universal Music Enterprises",
+    "picture": "Microphone",
+    "tile": "card-microphone",
+    "whereYouFindIt": "Canarsie-Rockaway Pkwy, New Lots Av (3)",
+    "stopIds": [
+      "L29",
+      "257"
+    ],
+    "story": "Pop Smoke's card marked 50 years of hip-hop in 2023. It was sold at two Brooklyn stations.",
+    "sources": [
+      "https://abc7ny.com/nyc-mta-hip-hop-50th-anniversary-metrocards/13607849/"
+    ]
+  },
+  {
+    "id": "card-kiss",
+    "name": "KISS",
+    "year": 2023,
+    "partner": "KISS",
+    "picture": "Guitar",
+    "tile": "card-guitar",
+    "whereYouFindIt": "34 St-Penn Station, 34 St-Herald Sq",
+    "stopIds": [
+      "A28",
+      "128",
+      "D17",
+      "R17"
+    ],
+    "story": "KISS said goodbye upstairs at Madison Square Garden in 2023, and left 50,000 cards down here.",
+    "sources": [
+      "https://www.timeout.com/newyork/news/mta-is-releasing-limited-edition-kiss-metrocards-112723"
+    ]
+  },
+  {
+    "id": "card-ice-spice",
+    "name": "Ice Spice",
+    "year": 2024,
+    "partner": "Capitol Records",
+    "picture": "Microphone",
+    "tile": "card-microphone",
+    "whereYouFindIt": "Fordham Rd (4), Fordham Rd (B, D), 34 St-Penn Station (A, C, E), Times Sq-42 St",
+    "stopIds": [
+      "407",
+      "D05",
+      "A28",
+      "R16",
+      "127",
+      "725",
+      "902"
+    ],
+    "story": "Bronx rapper Ice Spice got 50,000 cards in 2024, including at Fordham Rd.",
+    "sources": [
+      "https://www.hot97.com/news/ice-spice-mta-release-limited-edition-metrocard-in-nyc/"
+    ]
+  },
+  {
+    "id": "card-vampire-weekend",
+    "name": "Vampire Weekend",
+    "year": 2024,
+    "partner": "Vampire Weekend",
+    "picture": "Guitar",
+    "tile": "card-guitar",
+    "whereYouFindIt": "14 St-Union Sq, Grand Central-42 St",
+    "stopIds": [
+      "L03",
+      "R20",
+      "635",
+      "631",
+      "723",
+      "901"
+    ],
+    "story": "Vampire Weekend had 60,000 cards in three designs. They were sold at just two stations.",
+    "sources": [
+      "https://www.amny.com/nyc-transit/vampire-weekend-metrocards-available-manhattan/",
+      "https://www.flickr.com/photos/mtaphotos/53731949480/"
+    ]
+  },
+  {
+    "id": "card-victoria-s-secret-fashion",
+    "name": "Victoria’s Secret Fashion Show",
+    "year": 2024,
+    "partner": "Victoria’s Secret",
+    "picture": "Bow",
+    "tile": "card-bow",
+    "whereYouFindIt": "42 St-Bryant Pk, 34 St-Penn Station, Atlantic Av-Barclays Ctr, Queensboro Plaza, Fordham Rd",
+    "stopIds": [
+      "D16",
+      "A28",
+      "128",
+      "235",
+      "D24",
+      "R31",
+      "718",
+      "R09",
+      "407",
+      "D05"
+    ],
+    "story": "Victoria's Secret made the first of the last three custom MetroCards, in October 2024.",
+    "sources": [
+      "https://www.mta.info/press-release/photos-mta-announces-commemorative-victorias-secret-fashion-show-metrocards",
+      "https://thecitylife.org/2024/10/10/commemorative-victorias-secret-fashion-show-metrocards/"
+    ]
+  },
+  {
+    "id": "card-olivia-rodrigo-x-sony",
+    "name": "Olivia Rodrigo x Sony LinkBuds",
+    "year": 2024,
+    "partner": "Sony",
+    "picture": "Headphones",
+    "tile": "card-headphones",
+    "whereYouFindIt": "34 St-Herald Sq, 14 St-Union Sq, Times Sq-42 St, 149 St-Grand Concourse, Jay St-MetroTech, 74 St-Broadway, Jackson Hts-Roosevelt Av",
+    "stopIds": [
+      "D17",
+      "R17",
+      "L03",
+      "R20",
+      "635",
+      "R16",
+      "127",
+      "725",
+      "902",
+      "222",
+      "415",
+      "A41",
+      "R29",
+      "710",
+      "G14"
+    ],
+    "story": "Olivia Rodrigo's purple card was the second-to-last custom MetroCard ever made.",
+    "sources": [
+      "https://gstylemag.com/2024/10/28/limited-edition-metrocards-feature-olivia-rodrigo-sony-linkbuds-fit/",
+      "https://www.6sqft.com/mta-releases-olivia-rodrigo-metrocards-as-second-to-last-custom-card/"
+    ]
+  },
+  {
+    "id": "card-instagram-new-york-nico",
+    "name": "Instagram: New York Nico, SubwayTakes, Overheard New York",
+    "year": 2024,
+    "partner": "Instagram",
+    "picture": "Speech bubble",
+    "tile": "card-bubble",
+    "whereYouFindIt": "Sutphin Blvd-Archer Av-JFK Airport, Jamaica Center, Fordham Rd (B, D), Atlantic Av-Barclays Ctr, Grand Central-42 St, Delancey St-Essex St, 14 St-Union Sq, 125 St (2, 3), 34 St-Penn Station (A, C, E), Court Sq, Bedford Av, Fulton St",
+    "stopIds": [
+      "G06",
+      "G05",
+      "D05",
+      "235",
+      "D24",
+      "R31",
+      "631",
+      "723",
+      "901",
+      "F15",
+      "M18",
+      "L03",
+      "R20",
+      "635",
+      "225",
+      "A28",
+      "F09",
+      "G22",
+      "719",
+      "L08",
+      "229",
+      "418",
+      "A38",
+      "M22"
+    ],
+    "story": "The last custom MetroCard ever. Three New York Instagram creators shared it in December 2024.",
+    "sources": [
+      "https://timeout.com/newyork/news/you-can-grab-a-limited-edition-new-york-nico-metrocard-right-now-120924",
+      "https://www.amny.com/nyc-transit/mta-branded-metrocards-in-nyc/"
+    ]
+  }
 ]

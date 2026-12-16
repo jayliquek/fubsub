@@ -1,0 +1,8 @@
+[
+  { "id": "q-23-st-hats", "question": "Look around. What’s on these walls?", "choices": ["Hats", "Robots", "Portholes"], "answer": "Hats", "stopIds": ["R19"], "source": "https://mta.info/agency/arts-design/collection/memories-of-twenty-third-street", "priority": "P1" },
+  { "id": "q-28-st-robots", "question": "Look around. Who lives on these walls?", "choices": ["Robot-people", "Hat wearers", "Ship captains"], "answer": "Robot-people", "stopIds": ["R18"], "source": "https://mta.info/agency/arts-design/collection/city-dwellers", "priority": "P1" },
+  { "id": "q-1904-stations", "question": "How many stations opened in 1904?", "choices": ["28", "128", "228"], "answer": "28", "source": "https://www.mta.info/agency/new-york-city-transit/subway-bus-facts-2019", "priority": "P1" },
+  { "id": "q-deepest", "question": "How far below the street is the deepest station?", "choices": ["60 feet", "120 feet", "180 feet"], "answer": "180 feet", "explain": "180 feet, at 191 St.", "source": "https://www.mta.info/agency/new-york-city-transit/subway-bus-facts-2019", "priority": "P1" },
+  { "id": "q-longest-ride", "question": "How far can you ride one train without changing?", "choices": ["11 miles", "21 miles", "31+ miles"], "answer": "31+ miles", "explain": "31+ miles, on the A.", "source": "https://www.mta.info/agency/new-york-city-transit/subway-bus-facts-2019", "priority": "P1" },
+  { "id": "q-union-sq-rank", "question": "Where did Union Square rank among the busiest stations in 2019?", "choices": ["1st", "4th", "10th"], "answer": "4th", "stopIds": ["L03", "R20", "635"], "source": "https://www.mta.info/agency/new-york-city-transit/subway-bus-facts-2019", "priority": "P1" }
+]

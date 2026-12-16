@@ -10,18 +10,23 @@ export type LineId =
 export type Mode = 'walking' | 'waiting' | 'riding'
 
 export interface Station {
-  /** MTA complex ID from the MTA station list. */
+  /** MTA complex ID, or "stop-<first stop ID>" for stations from the fact dataset. */
   id: string
   name: string
   lines: LineId[]
   /** GTFS stop IDs (parent stops) that belong to this complex. */
   stopIds: string[]
-  lat: number
-  lon: number
+  lat?: number
+  lon?: number
 }
 
+export type FactStatus = 'Needs checking' | 'One source' | 'Two sources' | 'Seen in person'
+
 export interface Fact {
+  /** Made from the station and the first words of the fact. Finds are saved by it. */
   id: string
+  /** Station as written in the dataset ("On the L", "Any station" included). */
+  station?: string
   /** Where the fact applies. The app falls back station -> art -> line -> any. */
   scope: 'station' | 'line' | 'any'
   stopIds?: string[]
@@ -31,27 +36,44 @@ export interface Fact {
   /** One short line on the card. */
   text: string
   /** Shown when the card is tapped to expand. */
-  detail?: string
+  whereToLook?: string
+  /** The set it counts toward ("3 of 5 found"). */
+  set?: string
+  type?: string
+  priority: 'high' | 'medium' | 'low'
+  status: FactStatus | string
   /** Data year, shown on screen when the number can date (ridership etc.). */
   year?: number
-  /** Every fact has a source. Empty string means "still needs one". */
-  source: string
+  /** Every fact has a source. */
+  sources: string[]
   tile?: string
+}
+
+export interface FactSet {
+  id: string
+  name: string
+  factIds: string[]
 }
 
 export interface FareCard {
   id: string
   name: string
-  /** MTA complex ID the card is tied to. */
-  stationId: string
+  year?: number
+  partner?: string
+  picture: string
   tile: string
+  whereYouFindIt: string
+  /** Stops where "Found it" earns this card. */
+  stopIds: string[]
+  /** The story on the back of the card. */
   story: string
+  sources: string[]
 }
 
 export interface Find {
-  /** Stop or card ID. */
+  /** Stop, fact or card ID. */
   id: string
-  kind: 'stop' | 'card'
+  kind: 'stop' | 'fact' | 'card'
   /** ISO date, yyyy-mm-dd, in the rider's time zone. */
   date: string
 }

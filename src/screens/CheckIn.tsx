@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { BackButton, GoButton } from '../components/ActionBar'
 import { LineBullet } from '../components/LineBullet'
 import { Mosaic } from '../components/Mosaic'
-import { cards, stationById, useApp } from '../lib/store'
+import type { FareCard } from '../data/types'
+import { cardsAt, stationById, useApp } from '../lib/store'
 
 const COLS = 16
 
@@ -45,9 +46,9 @@ export function CheckIn() {
   const { ride, addFind, hasFound } = useApp()
   const station = stationById(ride.toId)!
   const stopId = station.stopIds[0]
-  const card = cards.find((c) => c.stationId === station.id)
   const [now, setNow] = useState(() => new Date())
   const [collected, setCollected] = useState(false)
+  const [card, setCard] = useState<FareCard | null>(null)
   const [flipped, setFlipped] = useState(false)
 
   useEffect(() => {
@@ -57,8 +58,13 @@ export function CheckIn() {
 
   const collect = () => {
     addFind({ id: stopId, kind: 'stop' })
-    // One fare card per visit, only at stations tied to one.
-    if (card && !hasFound(card.id)) addFind({ id: card.id, kind: 'card' })
+    // One fare card per visit, only at stations tied to one, and only one you
+    // don't have yet.
+    const earned = cardsAt(station).find((c) => !hasFound(c.id))
+    if (earned) {
+      addFind({ id: earned.id, kind: 'card' })
+      setCard(earned)
+    }
     setCollected(true)
   }
 
@@ -84,7 +90,10 @@ export function CheckIn() {
                 <Mosaic tile={card.tile} />
               </span>
               <span className="flip__face flip__back">
-                <strong>{card.name}</strong>
+                <strong>
+                  {card.name}
+                  {card.year ? `, ${card.year}` : ''}
+                </strong>
                 <span>{card.story}</span>
               </span>
             </span>

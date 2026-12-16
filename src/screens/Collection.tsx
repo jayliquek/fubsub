@@ -4,7 +4,6 @@ import { Mosaic } from '../components/Mosaic'
 import type { FareCard } from '../data/types'
 import { cards, todayISO, useApp } from '../lib/store'
 
-const TOTAL_CARDS = 19 // P0 card list size from the spec
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 function CardFlip({ card, onClose }: { card: FareCard; onClose: () => void }) {
@@ -24,7 +23,10 @@ function CardFlip({ card, onClose }: { card: FareCard; onClose: () => void }) {
             <Mosaic tile={card.tile} />
           </span>
           <span className="flip__face flip__back">
-            <strong>{card.name}</strong>
+            <strong>
+              {card.name}
+              {card.year ? `, ${card.year}` : ''}
+            </strong>
             <span>{card.story}</span>
           </span>
         </span>
@@ -89,7 +91,7 @@ export function Collection() {
           <div className="collection-top__year">{year}</div>
           <h1 className="collection-top__month">{MONTHS[month]}</h1>
           <div className="collection-top__count">
-            {found} of {TOTAL_CARDS} found
+            {found} of {cards.length} found
           </div>
         </div>
       </div>
