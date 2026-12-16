@@ -18,12 +18,12 @@
   "ride": {
     "line": "L",
     "fromId": "602",
-    "toId": "121",
+    "toId": "120",
     "stops": [
       { "stationId": "602", "time": "9:41", "tile": "stop-14" },
-      { "stationId": "119", "time": "9:43", "tile": "stop-3" },
-      { "stationId": "120", "time": "9:44", "tile": "stop-1" },
-      { "stationId": "121", "time": "9:48", "tile": "stop-bedford" }
+      { "stationId": "118", "time": "9:43", "tile": "stop-3" },
+      { "stationId": "119", "time": "9:44", "tile": "stop-1" },
+      { "stationId": "120", "time": "9:48", "tile": "stop-bedford" }
     ],
     "currentIndex": 1
   }

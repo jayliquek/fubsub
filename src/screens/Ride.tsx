@@ -8,9 +8,9 @@ import { stationById, useApp } from '../lib/store'
 // draws from station lat/lon; this is hand-placed to match the mockup.
 const POS: Record<string, [number, number]> = {
   '602': [62, 132],
-  '119': [98, 150],
-  '120': [134, 168],
-  '121': [326, 318],
+  '118': [98, 150],
+  '119': [134, 168],
+  '120': [326, 318],
 }
 
 function RideMap({ stopIds }: { stopIds: string[] }) {

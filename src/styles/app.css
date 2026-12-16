@@ -882,6 +882,25 @@ p {
 .sheet__head h2 {
   font-size: var(--text-lg);
 }
+.sheet__search {
+  width: 100%;
+  min-height: 48px;
+  margin: var(--space-3) 0;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 16px; /* 16px keeps iOS from zooming in */
+}
+.sheet__empty {
+  padding: var(--space-4) 0;
+  color: var(--color-text-muted);
+}
+.sheet__panel {
+  height: 80dvh;
+}
 .sheet__list {
   list-style: none;
   margin: 0;

@@ -110,6 +110,10 @@ Fact IDs are made from the station and the first words of the fact, and finds
 are saved by ID, so rewording the start of a fact resets who found it.
 Facts marked "Needs checking" still ship, but show last. Notes are never shown.
 
+Stations come from the MTA's own list: download
+[MTA Subway Stations](https://data.ny.gov/Transportation/MTA-Subway-Stations/39hk-dx4f)
+as CSV into `data/mta/stations.csv` and run `npm run import-stations`.
+
 The MTA 2019 fact bank from the spec lives in `src/data/fact-bank-2019.json`,
 the opening lines in `loading-lines.json` and the P1 quiz in `quiz.json`.
 
@@ -120,7 +124,7 @@ Built to move to iPhone: only the screens and the tile renderer get rebuilt.
 ```
 src/
   data/          Content as plain JSON + types.ts (shared with the iPhone app)
-    stations.json  Stations with MTA complex IDs and locations (12 so far)
+    stations.json  MTA station list: 424 stations from 475 stops (generated)
     stations-from-dataset.json  Every station the fact dataset names
     facts.json     Fact dataset, all 84 (generated from data/sheets)
     sets.json      The 11 sets facts are collected in (generated)
@@ -159,7 +163,8 @@ src/
 | "Show me what's here" start screen, all-lines status screen | Not designed yet |
 | Geolocation, live trains and delays, feed server | Not started |
 | Fact dataset (84), sets with "3 of 5 found", 19 fare cards | Built, imported from Jay's sheets |
-| Full MTA station list (475) and real tile art | Not started. Tile pictures are placeholders |
+| Full MTA station list (475 stops, 424 stations) | Built, from data.ny.gov (`npm run import-stations`) |
+| Real tile art | Not started. Tile pictures are placeholders |
 | Q countdown ride, no-signal mode, usage counts | Not started |
 
 The collection screen shows sample finds until the phone has real ones.

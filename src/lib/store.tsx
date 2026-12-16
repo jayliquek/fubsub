@@ -10,9 +10,9 @@ import live from '../data/sample-live.json'
 import type { Arrival, FactSet, FareCard, Fact, Find, LineId, LineStatus, Mode, Station } from '../data/types'
 
 /**
- * Stations: the hand-made list (with MTA complex IDs and locations) plus every
- * station the fact dataset names. A dataset station that shares a stop ID with
- * a listed one is folded into it. The full MTA list replaces both later.
+ * Stations: the MTA station list (424 stations from 475 stops), plus any
+ * station the fact dataset names that the list lacks. A dataset station that
+ * shares a stop ID with a listed one is folded into it.
  */
 function mergeStations(): Station[] {
   const out = (baseStations as Station[]).map((s) => ({ ...s, stopIds: [...s.stopIds], lines: [...s.lines] }))

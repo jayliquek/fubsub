@@ -10,7 +10,7 @@ export type LineId =
 export type Mode = 'walking' | 'waiting' | 'riding'
 
 export interface Station {
-  /** MTA complex ID, or "stop-<first stop ID>" for stations from the fact dataset. */
+  /** MTA complex ID, or "stop-<first stop ID>" for a dataset station the MTA list lacks. */
   id: string
   name: string
   lines: LineId[]
@@ -18,6 +18,8 @@ export interface Station {
   stopIds: string[]
   lat?: number
   lon?: number
+  /** M, Bk, Q, Bx */
+  borough?: string
 }
 
 export type FactStatus = 'Needs checking' | 'One source' | 'Two sources' | 'Seen in person'
