@@ -157,7 +157,7 @@ src/
 | Area | State |
 | --- | --- |
 | Home, Ride map, Riding, Check in, Collection screens | Built from the mockups, on sample data |
-| Mode switch, fact carousel, tap to expand, station and destination input at the bottom, search all 424 stations, use my location | Built |
+| Mode switch, fact carousel, tap to expand, station picker | Built |
 | Tile renderer with tile-by-tile fill in | Built (canvas) |
 | Finds saved on the phone, fare card flip | Built (localStorage) |
 | "Show me what's here" start screen, all-lines status screen | Not designed yet |
