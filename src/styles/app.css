@@ -1174,9 +1174,21 @@ p {
   padding: var(--space-3) 0;
   border-top: 1px solid var(--color-border);
 }
-.sheet__panel--day {
+.sheet__panel.sheet__panel--day {
   height: auto;
-  max-height: 75dvh;
+  max-height: 75svh;
+  padding-bottom: 0;
+}
+/* Content scrolling past the bottom edge fades out instead of being cut. */
+.sheet__panel.sheet__panel--day::after {
+  content: '';
+  position: sticky;
+  bottom: 0;
+  display: block;
+  height: calc(env(safe-area-inset-bottom) + 56px);
+  margin: calc(var(--space-2) * -1) calc(var(--space-4) * -1) 0;
+  background: linear-gradient(to bottom, rgb(27 27 27 / 0%), var(--color-surface) 70%);
+  pointer-events: none;
 }
 
 /* ---------- Sheets ---------- */
@@ -1188,7 +1200,10 @@ p {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgb(0 0 0 / 60%);
+  /* scrim: dims and softens the page behind the sheet */
+  background: rgb(0 0 0 / 72%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   animation: fade var(--motion-base) var(--ease-out);
 }
 .sheet--center {
