@@ -1,0 +1,12 @@
+{
+  "1": { "color": "--line-123", "darkText": false }, "2": { "color": "--line-123", "darkText": false }, "3": { "color": "--line-123", "darkText": false },
+  "4": { "color": "--line-456", "darkText": false }, "5": { "color": "--line-456", "darkText": false }, "6": { "color": "--line-456", "darkText": false },
+  "7": { "color": "--line-7", "darkText": false },
+  "A": { "color": "--line-ace", "darkText": false }, "C": { "color": "--line-ace", "darkText": false }, "E": { "color": "--line-ace", "darkText": false },
+  "B": { "color": "--line-bdfm", "darkText": false }, "D": { "color": "--line-bdfm", "darkText": false }, "F": { "color": "--line-bdfm", "darkText": false }, "M": { "color": "--line-bdfm", "darkText": false },
+  "G": { "color": "--line-g", "darkText": false },
+  "J": { "color": "--line-jz", "darkText": false }, "Z": { "color": "--line-jz", "darkText": false },
+  "L": { "color": "--line-l", "darkText": true },
+  "N": { "color": "--line-nqrw", "darkText": true }, "Q": { "color": "--line-nqrw", "darkText": true }, "R": { "color": "--line-nqrw", "darkText": true }, "W": { "color": "--line-nqrw", "darkText": true },
+  "GS": { "color": "--line-s", "darkText": false, "label": "S" }, "FS": { "color": "--line-s", "darkText": false, "label": "S" }, "H": { "color": "--line-s", "darkText": false, "label": "S" }
+}

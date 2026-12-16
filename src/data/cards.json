@@ -1,0 +1,12 @@
+[
+  { "id": "card-clock", "name": "Clock card", "stationId": "610", "tile": "card-clock", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
+  { "id": "card-heart", "name": "Heart card", "stationId": "602", "tile": "card-heart", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
+  { "id": "card-heart-2", "name": "Heart card, blue", "stationId": "611", "tile": "card-heart", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
+  { "id": "card-headphones", "name": "Headphones card", "stationId": "121", "tile": "card-headphones", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
+  { "id": "card-record", "name": "Record card", "stationId": "120", "tile": "card-record", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
+  { "id": "card-planet", "name": "Planet card", "stationId": "607", "tile": "card-planet", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
+  { "id": "card-guitar", "name": "Guitar card", "stationId": "26", "tile": "card-guitar", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
+  { "id": "card-bubble", "name": "Speech bubble card", "stationId": "119", "tile": "card-bubble", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
+  { "id": "card-train", "name": "Train card", "stationId": "12", "tile": "card-train", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." },
+  { "id": "card-ticket", "name": "Ticket card", "stationId": "11", "tile": "card-ticket", "story": "SAMPLE: replace with the story of the real limited-edition MetroCard tied to this station." }
+]

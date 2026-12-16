@@ -1,0 +1,11 @@
+[
+  { "id": "card-train", "kind": "card", "date": "2026-11-21" },
+  { "id": "card-clock", "kind": "card", "date": "2026-12-02" },
+  { "id": "card-heart", "kind": "card", "date": "2026-12-05" },
+  { "id": "card-heart-2", "kind": "card", "date": "2026-12-05" },
+  { "id": "card-headphones", "kind": "card", "date": "2026-12-08" },
+  { "id": "card-record", "kind": "card", "date": "2026-12-10" },
+  { "id": "card-planet", "kind": "card", "date": "2026-12-11" },
+  { "id": "card-guitar", "kind": "card", "date": "2026-12-13" },
+  { "id": "card-bubble", "kind": "card", "date": "2026-12-15" }
+]

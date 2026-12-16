@@ -1,0 +1,440 @@
+{
+ "union-sq-frieze": {
+  "palette": {
+   "B": "#2d4fa3",
+   "b": "#1d2b6b",
+   "c": "#ece2c4",
+   "k": "#141b3d",
+   "l": "#7fb0e6",
+   "o": "#d9773b",
+   "t": "#2e7d6e",
+   "w": "#efece3",
+   "y": "#e8b43a"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wbwwbwwbwwbwwbwwbwwbwwbwwbwwbwwb",
+   "tttttttttttttttttttttttttttttttt",
+   "bwbwbwbwbwbwbwbwbwbwbwbwbwbwbwbw",
+   "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+   "BttBBBBBBBttBBBBBBBttBBBBBBBttBB",
+   "BttBBkkkBBttBBkkkBBttBBkkkBBttBB",
+   "BttBkkkkkBttBkkkkkBttBkkkkkBttBB",
+   "BttBkkkkkBttBkkkkkBttBkkkkkBttBB",
+   "BttBkkckkBttBkkckkBttBkkckkBttBB",
+   "BttBkkkkkBttBkkkkwBttBkkkkkBttBB",
+   "BttBkkkkkBttBkkllllctBkkkkkBttBB",
+   "BttBkkkkkBttBklllllloBkkkkkBttBB",
+   "BttBkkkkkBttBllllllttBkkkkkBttBB",
+   "BttBkkkkkBttBllllllttBkkkkkBttBB",
+   "BttBBBBBBBttBBBoloBttBBBBBBBttBB",
+   "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+   "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+   "llllllllllllllllllllllllllllllll",
+   "tttttttttttttttttttttttttttttttt",
+   "wbwwbwwbwwbwwbwwbwwbwwbwwbwwbwwb",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ]
+ },
+ "union-sq-mosaic": {
+  "palette": {
+   "B": "#2d4fa3",
+   "b": "#1d2b6b",
+   "c": "#ece2c4",
+   "o": "#d9773b",
+   "p": "#e8917a",
+   "s": "#9b9b9b",
+   "w": "#efece3",
+   "y": "#e8b43a"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "swswswswswswswswswswswswswswswsw",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+   "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+   "oooooooooooooooooooooooooooooooo",
+   "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "bbbbbbbbbbbbbbbbobbbbbbbbbbbbbbb",
+   "bbbbbbbbbbbbbooooooobbbbbbbbbbbb",
+   "bbbbbbbbbbbboooopoooobbbbbbbbbbb",
+   "bbBbbbBbbbBbooBpppBoobBbbbBbbbBb",
+   "bbbbbbbbbbbbooppyppoobbbbbbbbbbb",
+   "bbbbbbbbbbbooppyyyppoobbbbbbbbbb",
+   "bbbbbbbbbbbbooppyppoobbbbbbbbbbb",
+   "bbBbbbBbbbBbooBpppBoobBbbbBbbbBb",
+   "bbbbbbbbbbbboooopoooobbbbbbbbbbb",
+   "bbbbbbbbbbbbbooooooobbbbbbbbbbbb",
+   "bbbbbbbbbbbbbbbbobbbbbbbbbbbbbbb",
+   "cccccccccccccccccccccccccccccccc",
+   "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+   "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+  ]
+ },
+ "l-computer": {
+  "palette": {
+   "S": "#5c5c5c",
+   "g": "#c9c5b9",
+   "k": "#141b3d",
+   "l": "#7fb0e6",
+   "m": "#7a2a33",
+   "s": "#9b9b9b",
+   "v": "#e2ded2",
+   "w": "#efece3",
+   "y": "#e8b43a"
+  },
+  "rows": [
+   "vwwwwwwwwwwvwwwwwwwwwwvwwwwwwwww",
+   "wwwwwwwwwvwwwwwwwwwwvwwwwwwwwwwv",
+   "wwwwwwwvwwwwwwwwwwvwwwwwwwwwwvww",
+   "wwwwwvwwwwwwwwwwvwwwwwwwwwwvwwww",
+   "wwwvwwwwwwwwwwvwwwwwwwwwwvwwwwww",
+   "wvwwwwwwwggggggggggggggvwwwwwwww",
+   "wwwwwwwwwsSSSSSSSSSSSSswwwwwwwww",
+   "wyywwwwwvsSSSSSSSSSSSSswwwwwwyyw",
+   "wwwwwwvwwsSkkkksskkkkSswwwwwvwww",
+   "wwwwvwwwwsSkllysskllySswwwvwwwww",
+   "wyywwwwwwsSkllksskllkSswvwwwwyyw",
+   "vwwwwwwwwsSkllksskllkSswwwwwwwww",
+   "wwwwwwwwwsSkkkksskkkkSswwwwwwwwv",
+   "wyywwwwvwsSSSSSssSSSSSswwwwwwyyw",
+   "wwwwwvwwwsSyySSssSSyySswwwwvwwww",
+   "wwwvwwwwwsSSSSSssSSSSSswwvwwwwww",
+   "wyywwwwwwsSSmSSssSSmSSsvwwwwwyyw",
+   "wwwwwwwwwsSSSSSssSSSSSswwwwwwwww",
+   "wwwwwwwwvsssssssssssssswwwwwwwvw",
+   "wwwwwwvwwwwwwwwwwvwwwwwwwwwwvwww",
+   "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+   "mwmwmwmwmwmwmvmwmwmwmwmwmwmwmwmw",
+   "vwwwwwwwwwwvwwwwwwwwwwvwwwwwwwww",
+   "wwwwwwwwwvwwwwwwwwwwvwwwwwwwwwwv",
+   "wwwwwwwvwwwwwwwwwwvwwwwwwwwwwvww",
+   "wwwwwvwwwwwwwwwwvwwwwwwwwwwvwwww"
+  ]
+ },
+ "bare-wall": {
+  "palette": {
+   "v": "#e2ded2",
+   "w": "#efece3"
+  },
+  "rows": [
+   "vwwwwwwvwwwwwwvwwwwwwvwwwwwwvwww",
+   "wvwwwwwwvwwwwwwvwwwwwwvwwwwwwvww",
+   "wwvwwwwwwvwwwwwwvwwwwwwvwwwwwwvw",
+   "wwwvwwwwwwvwwwwwwvwwwwwwvwwwwwwv",
+   "wwwwvwwwwwwvwwwwwwvwwwwwwvwwwwww",
+   "wwwwwvwwwwwwvwwwwwwvwwwwwwvwwwww",
+   "wwwwwwvwwwwwwvwwwwwwvwwwwwwvwwww",
+   "vwwwwwwvwwwwwwvwwwwwwvwwwwwwvwww",
+   "wvwwwwwwvwwwwwwvwwwwwwvwwwwwwvww",
+   "wwvwwwwwwvwwwwwwvwwwwwwvwwwwwwvw",
+   "wwwvwwwwwwvwwwwwwvwwwwwwvwwwwwwv",
+   "wwwwvwwwwwwvwwwwwwvwwwwwwvwwwwww",
+   "wwwwwvwwwwwwvwwwwwwvwwwwwwvwwwww",
+   "wwwwwwvwwwwwwvwwwwwwvwwwwwwvwwww",
+   "vwwwwwwvwwwwwwvwwwwwwvwwwwwwvwww",
+   "wvwwwwwwvwwwwwwvwwwwwwvwwwwwwvww",
+   "wwvwwwwwwvwwwwwwvwwwwwwvwwwwwwvw",
+   "wwwvwwwwwwvwwwwwwvwwwwwwvwwwwwwv",
+   "wwwwvwwwwwwvwwwwwwvwwwwwwvwwwwww",
+   "wwwwwvwwwwwwvwwwwwwvwwwwwwvwwwww",
+   "wwwwwwvwwwwwwvwwwwwwvwwwwwwvwwww",
+   "vwwwwwwvwwwwwwvwwwwwwvwwwwwwvwww",
+   "wvwwwwwwvwwwwwwvwwwwwwvwwwwwwvww",
+   "wwvwwwwwwvwwwwwwvwwwwwwvwwwwwwvw"
+  ]
+ },
+ "card-clock": {
+  "palette": {
+   "c": "#ece2c4",
+   "k": "#141b3d",
+   "m": "#7a2a33",
+   "n": "#6b3b2a",
+   "y": "#e8b43a"
+  },
+  "rows": [
+   "mmmmmmmmmmmmmmmm",
+   "mmmmmmmmmmmmmmmm",
+   "mmmmmmnnynnmmmmm",
+   "mmmmmnnckcnnmmmm",
+   "mmmmnncckccnnmmm",
+   "mmmmnccckcccnmmm",
+   "mmmmnccckkkcnmmm",
+   "mmmmncccccccnmmm",
+   "mmmmnncccccnnmmm",
+   "mmmmmnncccnnmmmm",
+   "mmmmmmnnnnnmmmmm",
+   "mmmmmmmmmmmmmmmm"
+  ]
+ },
+ "card-heart": {
+  "palette": {
+   "B": "#2d4fa3",
+   "b": "#1d2b6b",
+   "o": "#d9773b",
+   "y": "#e8b43a"
+  },
+  "rows": [
+   "bBBbBBbBBbBBbBBb",
+   "BBBBBBBBBBBBBBBB",
+   "BBBBBBBBBBBBBBBB",
+   "BbBBbBybBByBBbBB",
+   "BBBBByoyByoyBBBB",
+   "BBBByoooyoooyBBB",
+   "BBbByyoooooyBBbB",
+   "BBBBByoooooBBBBB",
+   "BBBBBByyyyBBBBBB",
+   "bBBbBBbyybBBbBBb",
+   "BBBBBBBByBBBBBBB",
+   "BBBBBBBBBBBBBBBB"
+  ]
+ },
+ "card-headphones": {
+  "palette": {
+   "B": "#2d4fa3",
+   "b": "#1d2b6b",
+   "o": "#d9773b",
+   "y": "#e8b43a"
+  },
+  "rows": [
+   "oyyoyyoyyoyyoyyo",
+   "yyyyyyyyyyyyyyyy",
+   "yyyyyyyyyyyyyyyy",
+   "yoyyoybbbbbyyoyy",
+   "yyyyybbyyybbyyyy",
+   "yyyybbyyyyybbyyy",
+   "yyyyyyyyyyyyyyyy",
+   "yyybbyyyyyyybbyy",
+   "yyybByyyyyyyBbyy",
+   "oyybBboyyoybBbyo",
+   "yyybbbbyyybbbbyy",
+   "yyyyyybbbbbyyyyy"
+  ]
+ },
+ "card-record": {
+  "palette": {
+   "S": "#5c5c5c",
+   "c": "#ece2c4",
+   "d": "#2a2a2a",
+   "n": "#6b3b2a",
+   "o": "#d9773b",
+   "t": "#2e7d6e"
+  },
+  "rows": [
+   "noonoonoonoonoon",
+   "oooooooooooooooo",
+   "oooooodddddooooo",
+   "onoonddSSSddonoo",
+   "ooooddSdddSddooo",
+   "oooodSdtttdSdooo",
+   "oonodSdtctdSdono",
+   "oooodSdtttdSdooo",
+   "ooooddSdddSddooo",
+   "noonoddSSSddnoon",
+   "oooooodddddooooo",
+   "oooooooooooooooo"
+  ]
+ },
+ "card-planet": {
+  "palette": {
+   "b": "#1d2b6b",
+   "k": "#141b3d",
+   "o": "#d9773b",
+   "p": "#e8917a",
+   "w": "#efece3",
+   "y": "#e8b43a"
+  },
+  "rows": [
+   "kbbkbbkbbkbbkbbk",
+   "bbbwbbbbbbbbbbbb",
+   "bbbbbbbbbbbbbwbb",
+   "bkbbkbboookbbkbb",
+   "bbbbbbopooobbbbb",
+   "bbybbopppooobbbb",
+   "bbyyyyypyyyyyyyb",
+   "bbbbbooooooobbyb",
+   "bbbbbbooooobbbbb",
+   "kbbkbbkooobbkbbk",
+   "bbbbbbbbbbbbbwbb",
+   "bbbbbbbbbbbbbbbb"
+  ]
+ },
+ "card-guitar": {
+  "palette": {
+   "c": "#ece2c4",
+   "n": "#6b3b2a",
+   "o": "#d9773b",
+   "v": "#e2ded2"
+  },
+  "rows": [
+   "vccvccvccvccvnnv",
+   "cccccccccccccnnc",
+   "ccccccccccccnccc",
+   "cvccvccvccvncvcc",
+   "ccccccccccnccccc",
+   "cccccccooncccccc",
+   "ccvccooooocvccvc",
+   "ccccoooooocccccc",
+   "ccccoonooccccccc",
+   "vccvooooovccvccv",
+   "cccccooocccccccc",
+   "cccccccccccccccc"
+  ]
+ },
+ "card-bubble": {
+  "palette": {
+   "b": "#1d2b6b",
+   "c": "#ece2c4",
+   "m": "#7a2a33",
+   "p": "#e8917a",
+   "r": "#a8342e"
+  },
+  "rows": [
+   "mrrmrrmrrmrrmrrm",
+   "rrrrrrrrrrrrrrrr",
+   "rrrccccccccccrrr",
+   "rmccccccccccccrr",
+   "rrccbbcbbcbbccrr",
+   "rrccbbcbbcbbccrr",
+   "rrccccccccccccmr",
+   "rrrccccccccccrrr",
+   "rrrpppppppppprrr",
+   "mrrmccmrrmrrmrrm",
+   "rrrrrrrrrrrrrrrr",
+   "rrrrrrrrrrrrrrrr"
+  ]
+ },
+ "card-train": {
+  "palette": {
+   "B": "#2d4fa3",
+   "b": "#1d2b6b",
+   "d": "#2a2a2a",
+   "k": "#141b3d",
+   "s": "#9b9b9b",
+   "y": "#e8b43a"
+  },
+  "rows": [
+   "bBBbBBbBBbBBbBBb",
+   "BBBBBBBBBBBBBBBB",
+   "BBBBssssssssBBBB",
+   "BbBBskkkkkksBbBB",
+   "BBBBskkkkkksBBBB",
+   "BBBBskkkkkksBBBB",
+   "BBbBssssssssBBbB",
+   "BBBBsyssssysBBBB",
+   "BBBBssssssssBBBB",
+   "bBBbssssssssbBBb",
+   "BBBBBddBBddBBBBB",
+   "BBBBBBBBBBBBBBBB"
+  ]
+ },
+ "card-ticket": {
+  "palette": {
+   "b": "#1d2b6b",
+   "e": "#3f8f5b",
+   "k": "#141b3d",
+   "t": "#2e7d6e",
+   "y": "#e8b43a"
+  },
+  "rows": [
+   "teeteeteeteeteet",
+   "eeeeeeeeeeeeeeee",
+   "eeeeeeeeeeeeeeee",
+   "etyyyyyyyyyyyyee",
+   "eeyyyyyyyyyyyyee",
+   "eebbbbbbbbbbbbee",
+   "eeyyyyyyyyyyyyte",
+   "eeyyyyyyyyykkyee",
+   "eeyyyyyyyyyyyyee",
+   "teeteeteeteeteet",
+   "eeeeeeeeeeeeeeee",
+   "eeeeeeeeeeeeeeee"
+  ]
+ },
+ "stop-14": {
+  "palette": {
+   "d": "#2a2a2a",
+   "g": "#c9c5b9",
+   "s": "#9b9b9b"
+  },
+  "rows": [
+   "sgggggsggggg",
+   "gsgggggsgggg",
+   "ggsgggggsggg",
+   "gggdggdgdsgg",
+   "ggddsgdgdgsg",
+   "gggdgsdddggs",
+   "sggdggsgdggg",
+   "gsdddggsdggg",
+   "ggsgggggsggg",
+   "gggsgggggsgg",
+   "ggggsgggggsg",
+   "gggggsgggggs"
+  ]
+ },
+ "stop-3": {
+  "palette": {
+   "d": "#2a2a2a",
+   "g": "#c9c5b9",
+   "s": "#9b9b9b"
+  },
+  "rows": [
+   "sgggggsggggg",
+   "gsgggggsgggg",
+   "ggsgggggsggg",
+   "gggsddgggsgg",
+   "ggggsgdgggsg",
+   "gggggdgggggs",
+   "sgggggdggggg",
+   "gsggddgsgggg",
+   "ggsgggggsggg",
+   "gggsgggggsgg",
+   "ggggsgggggsg",
+   "gggggsgggggs"
+  ]
+ },
+ "stop-1": {
+  "palette": {
+   "d": "#2a2a2a",
+   "g": "#c9c5b9",
+   "s": "#9b9b9b"
+  },
+  "rows": [
+   "sgggggsggggg",
+   "gsgggggsgggg",
+   "ggsgggggsggg",
+   "gggsgdgggsgg",
+   "ggggddggggsg",
+   "gggggdgggggs",
+   "sggggdsggggg",
+   "gsggdddsgggg",
+   "ggsgggggsggg",
+   "gggsgggggsgg",
+   "ggggsgggggsg",
+   "gggggsgggggs"
+  ]
+ },
+ "stop-bedford": {
+  "palette": {
+   "b": "#1d2b6b",
+   "o": "#d9773b",
+   "w": "#efece3",
+   "y": "#e8b43a"
+  },
+  "rows": [
+   "bbbbbbbbbbbb",
+   "bbbbbbbbbbbb",
+   "bbbbbbbbbwbb",
+   "bbbbbooowbbb",
+   "bbbbooyoobbb",
+   "bbbooyyyoobb",
+   "bbboyyyyyobb",
+   "bbbooyyyoobb",
+   "bbbbooyoobbb",
+   "bbbbbooobbbb",
+   "bbbbbbbbbbbb",
+   "bbbbbbbbbbbb"
+  ]
+ }
+}

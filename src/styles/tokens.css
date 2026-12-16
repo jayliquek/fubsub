@@ -1,0 +1,89 @@
+/*
+ * Headhouse design tokens.
+ * The spec asks for ONE style file holding colors, type sizes, spacing and
+ * motion timings, so the iPhone app can read the same values. Keep every raw
+ * value here and reference it with var(--…) everywhere else.
+ */
+:root {
+  /* Surfaces */
+  --color-bg: #000000;
+  --color-surface: #1b1b1b;
+  --color-surface-raised: #262626;
+  --color-surface-pressed: #333333;
+  --color-border: #2c2c2c;
+  --color-grid-line: #141414;
+
+  /* Text */
+  --color-text: #ffffff;
+  --color-text-muted: #9a9a9a;
+  --color-text-faint: #5e5e5e;
+  --color-text-on-light: #0b0b0b;
+
+  /* Action */
+  --color-action: #0b5d1e;
+  --color-action-border: #1f7a33;
+  --color-pill: #ffffff;
+
+  /* Alerts */
+  --color-alert: #ffb020;
+  --color-alert-serious: #e5484d;
+
+  /* LED sign (check in) */
+  --color-led: #3fb6ff;
+  --color-led-off: #0f1c26;
+  --color-led-frame: #b9b4a8;
+
+  /* Tile grout and mosaic */
+  --color-grout: #d9d6cc;
+
+  /* MTA route colors (bullets). Official hex values from MTA's graphic standards. */
+  --line-123: #ee352e;
+  --line-456: #00933c;
+  --line-7: #b933ad;
+  --line-ace: #0039a6;
+  --line-bdfm: #ff6319;
+  --line-g: #6cbe45;
+  --line-jz: #996633;
+  --line-l: #a7a9ac;
+  --line-nqrw: #fccc0a;
+  --line-s: #808183;
+
+  /* Type */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-led: "Courier New", ui-monospace, monospace;
+  --text-xs: 13px;
+  --text-sm: 15px;
+  --text-md: 17px;
+  --text-lg: 22px;
+  --text-xl: 32px;
+  --text-2xl: 44px;
+  --text-3xl: 52px;
+  --weight-regular: 400;
+  --weight-bold: 700;
+  --leading-tight: 1.02;
+  --leading-normal: 1.3;
+
+  /* Spacing (4 px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Shape */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --tap-min: 48px;
+  --screen-max: 430px;
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion-base: 220ms;
+  --motion-slow: 420ms;
+  --motion-tile-step: 18ms; /* per-tile delay when a photo fills in like a mosaic */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

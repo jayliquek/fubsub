@@ -1,0 +1,18 @@
+[
+  { "id": "union-sq-sealed", "scope": "station", "stopIds": ["L03", "R20", "635"], "modes": ["waiting"], "text": "There’s a sealed platform here.", "detail": "SAMPLE COPY from the screens mockup. Replace with Jay’s dataset entry and its source.", "source": "", "tile": "union-sq-frieze" },
+  { "id": "union-sq-reach", "scope": "station", "stopIds": ["L03", "R20", "635"], "modes": ["waiting"], "text": "The platform reaches out.", "detail": "SAMPLE COPY from the screens mockup. Replace with Jay’s dataset entry and its source.", "source": "", "tile": "union-sq-mosaic" },
+  { "id": "union-sq-ridership", "scope": "station", "stopIds": ["L03", "R20", "635"], "modes": ["waiting"], "text": "Union Square was the 4th busiest station in 2019, with 32.4 million riders.", "year": 2019, "source": "MTA subway and bus facts 2019" },
+  { "id": "l-cbtc", "scope": "line", "lines": ["L"], "modes": ["riding"], "text": "Computers run the L train.", "detail": "SAMPLE COPY from the screens mockup. Replace with Jay’s dataset entry and its source.", "source": "", "tile": "l-computer" },
+  { "id": "l-potluck", "scope": "line", "lines": ["L"], "modes": ["riding"], "text": "This train hosts a potluck.", "detail": "SAMPLE COPY from the screens mockup. Replace with Jay’s dataset entry and its source.", "source": "", "tile": "union-sq-mosaic" },
+  { "id": "open-472", "scope": "any", "modes": ["walking", "waiting"], "text": "472 stations. You’re at one of them.", "year": 2019, "source": "MTA subway and bus facts 2019" },
+  { "id": "open-1904", "scope": "any", "modes": ["walking", "waiting"], "text": "It started with 28 stations in 1904.", "source": "MTA subway and bus facts 2019" },
+  { "id": "open-track", "scope": "any", "modes": ["walking", "waiting", "riding"], "text": "665+ miles of track. Enough to reach Chicago.", "year": 2019, "source": "MTA subway and bus facts 2019" },
+  { "id": "open-cars", "scope": "any", "modes": ["waiting"], "text": "6,684 subway cars. Yours is coming.", "year": 2019, "source": "MTA subway and bus facts 2019" },
+  { "id": "open-routes", "scope": "any", "modes": ["walking", "waiting"], "text": "22 routes and 3 shuttles.", "source": "MTA subway and bus facts 2019" },
+  { "id": "open-platform", "scope": "any", "modes": ["waiting"], "text": "Your platform is 525 to 660 feet long, like most.", "source": "MTA subway and bus facts 2019" },
+  { "id": "times-sq", "scope": "station", "stopIds": ["R16", "127", "725", "902"], "modes": ["waiting"], "text": "Times Sq was the busiest in 2019, with 65 million riders, twice Union Square.", "year": 2019, "source": "MTA subway and bus facts 2019" },
+  { "id": "grand-central", "scope": "station", "stopIds": ["631", "723", "901"], "modes": ["waiting"], "text": "Grand Central came second in 2019, with 45.7 million.", "year": 2019, "source": "MTA subway and bus facts 2019" },
+  { "id": "herald-sq", "scope": "station", "stopIds": ["D17", "R17"], "modes": ["waiting"], "text": "34 St-Herald Sq came third in 2019, with 39.4 million.", "year": 2019, "source": "MTA subway and bus facts 2019" },
+  { "id": "longest-a", "scope": "line", "lines": ["A"], "modes": ["waiting", "riding"], "text": "The longest ride on one train is the A: 31+ miles, 207 St to Far Rockaway.", "source": "MTA subway and bus facts 2019" },
+  { "id": "gauge", "scope": "any", "modes": ["waiting"], "text": "The rails sit 4 feet 8.5 inches apart, the same as major American railroads.", "source": "MTA subway and bus facts 2019" }
+]

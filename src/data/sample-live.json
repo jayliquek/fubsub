@@ -1,0 +1,30 @@
+{
+  "_note": "Stand-in for the feed server's answer until it exists. Shapes match src/data/types.ts.",
+  "stationId": "602",
+  "fetchedAt": "2026-12-15T09:43:00-05:00",
+  "arrivals": [
+    { "line": "L", "direction": "S", "headsign": "Brooklyn", "minutes": 2, "arrow": "right" },
+    { "line": "Q", "direction": "S", "headsign": "Downtown", "minutes": 4, "arrow": "down" },
+    { "line": "6", "direction": "N", "headsign": "Uptown", "minutes": 5, "arrow": "up" },
+    { "line": "N", "direction": "N", "headsign": "Uptown", "minutes": 6, "arrow": "up" },
+    { "line": "4", "direction": "S", "headsign": "Downtown", "minutes": 7, "arrow": "down" },
+    { "line": "L", "direction": "N", "headsign": "8 Av", "minutes": 8, "arrow": "left" }
+  ],
+  "statuses": [
+    { "line": "L", "level": "good" },
+    { "line": "Q", "level": "good" },
+    { "line": "6", "level": "delays", "summary": "Some trains are running slower after a sick passenger at 51 St." }
+  ],
+  "ride": {
+    "line": "L",
+    "fromId": "602",
+    "toId": "121",
+    "stops": [
+      { "stationId": "602", "time": "9:41", "tile": "stop-14" },
+      { "stationId": "119", "time": "9:43", "tile": "stop-3" },
+      { "stationId": "120", "time": "9:44", "tile": "stop-1" },
+      { "stationId": "121", "time": "9:48", "tile": "stop-bedford" }
+    ],
+    "currentIndex": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Headhouse",
+  "short_name": "Headhouse",
+  "description": "Something to look for while you walk, wait or ride the NYC subway.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

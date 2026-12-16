@@ -1,0 +1,14 @@
+[
+  { "id": "602", "name": "14 St-Union Sq", "lines": ["L", "N", "Q", "R", "W", "4", "5", "6"], "stopIds": ["L03", "R20", "635"], "lat": 40.734673, "lon": -73.989951 },
+  { "id": "119", "name": "3 Av", "lines": ["L"], "stopIds": ["L05"], "lat": 40.732849, "lon": -73.986122 },
+  { "id": "120", "name": "1 Av", "lines": ["L"], "stopIds": ["L06"], "lat": 40.730953, "lon": -73.981628 },
+  { "id": "121", "name": "Bedford Av", "lines": ["L"], "stopIds": ["L08"], "lat": 40.717304, "lon": -73.956872 },
+  { "id": "26", "name": "DeKalb Av", "lines": ["B", "Q", "R"], "stopIds": ["R30"], "lat": 40.690635, "lon": -73.981824 },
+  { "id": "12", "name": "23 St", "lines": ["R", "W"], "stopIds": ["R19"], "lat": 40.741303, "lon": -73.989344 },
+  { "id": "11", "name": "28 St", "lines": ["R", "W"], "stopIds": ["R18"], "lat": 40.745494, "lon": -73.988691 },
+  { "id": "611", "name": "Times Sq-42 St", "lines": ["N", "Q", "R", "W", "1", "2", "3", "7", "GS"], "stopIds": ["R16", "127", "725", "902"], "lat": 40.754672, "lon": -73.986754 },
+  { "id": "610", "name": "Grand Central-42 St", "lines": ["4", "5", "6", "7", "GS"], "stopIds": ["631", "723", "901"], "lat": 40.751776, "lon": -73.976848 },
+  { "id": "607", "name": "34 St-Herald Sq", "lines": ["B", "D", "F", "M", "N", "Q", "R", "W"], "stopIds": ["D17", "R17"], "lat": 40.749567, "lon": -73.98795 },
+  { "id": "143", "name": "191 St", "lines": ["1"], "stopIds": ["117"], "lat": 40.855225, "lon": -73.929412 },
+  { "id": "236", "name": "Smith-9 Sts", "lines": ["F", "G"], "stopIds": ["F22"], "lat": 40.67358, "lon": -73.995959 }
+]
