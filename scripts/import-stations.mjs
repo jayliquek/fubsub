@@ -48,6 +48,8 @@ for (const r of rows) {
   s.names.push(r['Stop Name'])
   for (const l of r['Daytime Routes'].split(/\s+/).filter(Boolean).map((l) => route(l, stop))) if (!s.lines.includes(l)) s.lines.push(l)
   s.stopIds.push(stop)
+  s.dirs ??= {}
+  s.dirs[stop] = [r['North Direction Label'], r['South Direction Label']]
   s.lat.push(Number(r['GTFS Latitude']))
   s.lon.push(Number(r['GTFS Longitude']))
   byComplex.set(id, s)
@@ -67,6 +69,8 @@ const stations = [...byComplex.values()].map((s) => ({
   lat: avg(s.lat),
   lon: avg(s.lon),
   borough: s.borough,
+  // Plain-words direction for each platform: [northbound, southbound].
+  dirs: s.dirs,
 }))
 stations.sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
 writeFileSync(join(root, 'src/data/stations.json'), JSON.stringify(stations, null, 1) + '\n')

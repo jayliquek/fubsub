@@ -20,6 +20,8 @@ export interface Station {
   lon?: number
   /** M, Bk, Q, Bx */
   borough?: string
+  /** Per GTFS stop: MTA's plain-words labels for [northbound, southbound], like ["Manhattan", "Canarsie"]. */
+  dirs?: Record<string, [string, string]>
 }
 
 export type FactStatus = 'Needs checking' | 'One source' | 'Two sources' | 'Seen in person'

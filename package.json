@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "import-sheets": "node scripts/import-sheets.mjs",
-    "import-stations": "node scripts/import-stations.mjs"
+    "import-stations": "node scripts/import-stations.mjs",
+    "import-gtfs": "node scripts/import-gtfs.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -132,20 +132,32 @@ src/
     fact-bank-2019.json, loading-lines.json, quiz.json  From the spec
     tiles.json     Tile pictures as color grids
     lines.json     Route bullet colors
-    sample-live.json  Stand-in for the feed server
+    routes.json    Every line's stop order, travel times and track shapes (generated from MTA GTFS)
   styles/tokens.css  The one style file: colors, type, spacing, motion
   components/    Mosaic (tile renderer), bullets, mode switch, buttons, cards
   screens/       Home, Ride, Riding, CheckIn, Collection
   icons/         Funsub icon set (SVG, currentColor)
-  lib/store.tsx  App state, fact fallback, finds in localStorage
+  lib/store.tsx  App state, location, the ride in progress, fact fallback, finds
+  lib/transit.ts Ride planning (direct or one change) and stop-by-stop tracking
+  lib/live.ts    Polls /api/trains every 20 s while the page is open
+api/
+  trains.ts      Vercel function: MTA GTFS-realtime feeds → JSON, cached 15 s
 ```
 
 - **Content is data.** Stations, facts, cards and tile pictures are JSON. Jay
   edits the fact dataset and the app reloads it. Each fact has its MTA stop IDs
   and a source.
-- **One server** (not built yet) turns MTA GTFS-realtime feeds into simple train
-  times and delays for both apps. MTA terms reportedly bar apps from calling its
-  servers directly.
+- **One small server.** `api/trains.ts` runs as a Vercel function. It reads the
+  MTA's free GTFS-realtime feeds (no key needed), decodes them and returns
+  `{ at, trips: [{ id, line, dir, stops: [[stopId, unixTime]] }] }`, cached at
+  the edge for 15 seconds so every phone shares one MTA call. `npm run dev`
+  serves it locally too.
+- **Wayfinding.** GPS doesn't work underground, so the app matches you to a
+  train instead: from your station and destination it plans the ride
+  (`npm run import-gtfs` builds the schedule data), picks the next train due at
+  your stop, and follows that train stop by stop in the live feed. With no
+  signal it falls back to the timetable from when that train reached you.
+  Above ground, a location fix near a stop pins you to it.
 - **One style file.** `tokens.css` holds every color, size, spacing step and
   motion timing.
 - **Finds can move.** Each find is saved as `{ id, kind, date }` with its stop or
@@ -156,12 +168,15 @@ src/
 
 | Area | State |
 | --- | --- |
-| Home, Ride map, Riding, Check in, Collection screens | Built from the mockups, on sample data |
+| Home, Ride map, Riding, Check in, Collection screens | Built from the mockups |
 | Mode switch, fact carousel, tap to expand, station picker | Built |
 | Tile renderer with tile-by-tile fill in | Built (canvas) |
 | Finds saved on the phone, fare card flip | Built (localStorage) |
 | "Show me what's here" start screen, all-lines status screen | Not designed yet |
-| Geolocation, live trains and delays, feed server | Not started |
+| Location (finds your station), live train times, feed server | Built |
+| Stop-by-stop ride tracking on every line, one change max | Built (live, timetable fallback, GPS above ground) |
+| Drawn ride map from real track shapes | Built |
+| Delays and service alerts | Not started |
 | Fact dataset (84), sets with "3 of 5 found", 19 fare cards | Built, imported from Jay's sheets |
 | Full MTA station list (475 stops, 424 stations) | Built, from data.ny.gov (`npm run import-stations`) |
 | Real tile art | Not started. Tile pictures are placeholders |

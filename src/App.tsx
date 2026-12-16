@@ -1,4 +1,5 @@
-import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter, HashRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { AppProvider } from './lib/store'
 import { CheckIn } from './screens/CheckIn'
 import { Collection } from './screens/Collection'
@@ -14,6 +15,7 @@ export default function App() {
   return (
     <AppProvider>
       <Router>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/ride" element={<Ride />} />
@@ -25,4 +27,13 @@ export default function App() {
       </Router>
     </AppProvider>
   )
+}
+
+/** Each screen opens at the top, like a new page. */
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
 }

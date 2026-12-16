@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Fact } from '../data/types'
-import { setOf, useApp } from '../lib/store'
+import { markSeen, setOf, useApp } from '../lib/store'
 import { Mosaic } from './Mosaic'
 
 const host = (u: string) => {
@@ -26,7 +26,10 @@ export function FactCarousel({ facts, tall = false }: { facts: Fact[]; tall?: bo
         return (
           <article key={f.id} className={`fact-card ${expanded ? 'is-open' : ''}`} aria-label={`Fact ${i + 1} of ${facts.length}`}>
             <div className="fact-card__inner">
-              <button type="button" className="fact-card__button" onClick={() => setOpen(expanded ? null : f.id)} aria-expanded={expanded}>
+              <button type="button" className="fact-card__button" onClick={() => {
+                  markSeen(f.id)
+                  setOpen(expanded ? null : f.id)
+                }} aria-expanded={expanded}>
                 <Mosaic tile={f.tile ?? 'bare-wall'} className="fact-card__art" />
                 <div className="fact-card__body">
                   <p className="fact-card__text">{f.text}</p>

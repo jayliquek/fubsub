@@ -109,36 +109,132 @@ p {
 
 /* ---------- Home ---------- */
 
-.station-head {
-  padding: var(--space-4) var(--space-4) var(--space-2);
+.here-card {
+  overflow: hidden;
   border-top: 2px solid #3a3a3a;
 }
-.station-head__name {
+.here-card__head {
+  padding: var(--space-3) var(--space-4) 0;
+}
+.here-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+}
+.here-card__label {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+.here-card__name {
   font-size: var(--text-station);
   line-height: var(--leading-tight);
   font-weight: var(--weight-bold);
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
-.station-head .bullet {
-  width: 27px;
-  height: 27px;
+.arrivals__empty,
+.locate-note {
+  padding: var(--space-4);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
-.station-head .bullets {
-  gap: 4px;
-}
-.station-head__row {
+.locate-ask {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-start;
   gap: var(--space-2);
-  margin-top: var(--space-2);
+  width: calc(100% - 2 * var(--space-4));
+  margin: var(--space-3) var(--space-4) 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  text-align: left;
+}
+.locate-ask strong {
+  color: var(--color-text);
+}
+.locate-ask--sheet {
+  width: 100%;
+  margin: 0 0 var(--space-3);
 }
 
-.arrivals {
-  overflow: hidden;
+/* Compact glass bar: the station card's collapsed state (iOS large title →
+   inline title). Translucent material over the content, hairline edge. */
+.glass-bar {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: var(--screen-max);
+  padding: calc(env(safe-area-inset-top) + var(--space-2)) var(--space-4) var(--space-2);
+  background: rgb(22 22 22 / 72%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 0.5px solid rgb(255 255 255 / 14%);
+  opacity: 0;
+  transform: translate(-50%, -8px);
+  pointer-events: none;
+  transition:
+    opacity var(--motion-base) var(--ease-out),
+    transform var(--motion-base) var(--ease-out);
 }
+.glass-bar.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+.glass-bar__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.glass-bar__next {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+}
+.icon-button--sm {
+  width: 36px;
+  height: 36px;
+}
+
+.sheet__from,
+.sheet__note {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.sheet__note {
+  color: var(--color-alert);
+}
+.station-row__text {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+}
+.station-row__sub {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+.station-row:disabled {
+  opacity: 0.4;
+}
+
 .arrivals__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -306,10 +402,19 @@ p {
   object-fit: cover;
   display: block;
 }
-.screen--home,
 .screen--riding {
   height: 100dvh;
   min-height: 640px;
+}
+/* Home scrolls like an iOS list: the station card collapses into the glass bar. */
+.screen--home .carousel {
+  flex: none;
+  height: min(460px, 62dvh);
+}
+.screen--home .action-bar {
+  position: sticky;
+  bottom: calc(env(safe-area-inset-bottom) + var(--space-3));
+  margin-top: auto;
 }
 .carousel {
   min-height: 0;
@@ -434,11 +539,42 @@ p {
   width: 100%;
   height: 100%;
 }
-.ride-map__title {
-  position: relative;
+.ride-map__status {
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-3);
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: rgb(22 22 22 / 72%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 0.5px solid rgb(255 255 255 / 12%);
+}
+.ride-map__status strong {
+  font-size: var(--text-md);
+  line-height: var(--leading-tight);
+}
+.ride-map__status span {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+.ride-note {
   padding: var(--space-4);
-  font-size: var(--text-2xl);
+  color: var(--color-text-muted);
+}
+.next-stop__hint {
+  margin-top: var(--space-2);
+  font-size: var(--text-lg);
   font-weight: var(--weight-bold);
+}
+.stops__end {
+  position: relative;
+  display: block;
+  margin: var(--space-2) 0 0 auto;
+  font-size: var(--text-sm);
 }
 
 .stops {
@@ -611,16 +747,13 @@ p {
 /* ---------- Check in ---------- */
 
 .led {
-  padding: 8px;
   border-radius: var(--radius-md);
-  background: var(--color-led-frame);
+  background: #05080b;
 }
 .led__screen {
   display: grid;
   gap: 2px;
-  padding: 12px;
-  border-radius: 6px;
-  background: #05080b;
+  padding: 16px 12px;
 }
 .led__row {
   display: grid;
@@ -641,8 +774,13 @@ p {
 }
 .led__cell.is-lit {
   background: transparent;
-  color: var(--color-led);
-  text-shadow: 0 0 6px var(--color-led), 0 0 14px rgb(63 182 255 / 50%);
+  color: #bfe6ff;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 6px var(--color-led),
+    0 0 12px var(--color-led),
+    0 0 24px rgb(63 182 255 / 75%),
+    0 0 40px rgb(63 182 255 / 45%);
 }
 
 .station-card {

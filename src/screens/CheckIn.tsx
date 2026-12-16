@@ -43,8 +43,8 @@ function LedSign({ lines }: { lines: string[] }) {
 }
 
 export function CheckIn() {
-  const { ride, addFind, hasFound } = useApp()
-  const station = stationById(ride.toId)!
+  const { active, station: here, addFind, hasFound } = useApp()
+  const station = (active && stationById(active.ride.toId)) || here
   const stopId = station.stopIds[0]
   const [now, setNow] = useState(() => new Date())
   const [collected, setCollected] = useState(false)

@@ -1,22 +1,30 @@
-import { Icon } from '../components/Icon'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { GoButton, GridButton } from '../components/ActionBar'
 import { FactCarousel } from '../components/FactCarousel'
+import { Icon } from '../components/Icon'
 import { LineBullet } from '../components/LineBullet'
 import { ModeSwitch } from '../components/ModeSwitch'
 import { StationPicker } from '../components/StationPicker'
-import type { Arrival } from '../data/types'
+import { useLiveTrains, useNow } from '../lib/live'
 import { factsFor, useApp } from '../lib/store'
+import { arrivalsAt, type Dir } from '../lib/transit'
 
-const ARROW: Record<Arrival['arrow'], string> = {
+type Arrow = 'right' | 'left' | 'up' | 'down'
+const ARROW: Record<Arrow, string> = {
   right: 'M3 12h15M12 5l7 7-7 7',
   left: 'M21 12H6M12 5l-7 7 7 7',
   up: 'M12 21V6M5 12l7-7 7 7',
   down: 'M12 3v15M5 12l7 7 7-7',
 }
+/** Crosstown lines run east-west, so their arrows point sideways. */
+function arrowFor(line: string, dir: Dir): Arrow {
+  if (line === 'L' || line === 'GS') return dir === 'N' ? 'left' : 'right'
+  if (line === '7') return dir === 'N' ? 'right' : 'left'
+  return dir === 'N' ? 'up' : 'down'
+}
 
-function DirArrow({ dir }: { dir: Arrival['arrow'] }) {
+function DirArrow({ dir }: { dir: Arrow }) {
   return (
     <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
       <path d={ARROW[dir]} fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="square" />
@@ -24,58 +32,88 @@ function DirArrow({ dir }: { dir: Arrival['arrow'] }) {
   )
 }
 
+const minsUntil = (at: number, now: number) => Math.max(0, Math.round((at - now) / 60))
+
 export function Home() {
-  const { station, mode, setMode, arrivals, statuses } = useApp()
+  const { station, mode, setMode, locationStatus, locate } = useApp()
   const navigate = useNavigate()
-  const [picking, setPicking] = useState(false)
+  const [picking, setPicking] = useState<null | 'here' | 'to'>(null)
   const [allTrains, setAllTrains] = useState(false)
+  const live = useLiveTrains(station.lines)
+  const now = useNow(5000)
 
-  const delays = statuses.filter((s) => s.level !== 'good' && station.lines.includes(s.line))
-  const serious = delays.find((d) => d.level === 'serious')
+  // iOS-style large title: once the station card scrolls under the top
+  // edge, a compact glass bar takes its place.
+  const headRef = useRef<HTMLHeadingElement>(null)
+  const [compact, setCompact] = useState(false)
+  useEffect(() => {
+    const el = headRef.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setCompact(!e.isIntersecting), { rootMargin: '-8px 0px 0px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  const arrivals = live.trips ? arrivalsAt(station, live.trips, now) : []
   const shown = allTrains ? arrivals : arrivals.slice(0, 3)
-
+  const next = arrivals[0]
   const facts = factsFor(station, mode)
 
   return (
     <main className="screen screen--home">
-      <header className="panel station-head">
-        <h1 className="station-head__name">{station.name}</h1>
-        <div className="station-head__row">
-          <div className="bullets">
-            {station.lines.map((l) => (
-              <LineBullet key={l} line={l} />
-            ))}
-          </div>
-          <button type="button" className="icon-button" aria-label="Change station" onClick={() => setPicking(true)}>
-            <Icon name="find-station" size={24} />
-          </button>
-        </div>
-      </header>
-
-      {serious && (
-        <section className="panel alert alert--serious" role="alert">
-          <LineBullet line={serious.line} size="sm" /> {serious.summary}
-        </section>
-      )}
-
-      <section className="panel arrivals" aria-label="Next trains">
-        <button type="button" className={`arrivals__grid ${allTrains ? 'is-all' : ''}`} onClick={() => setAllTrains((v) => !v)} aria-expanded={allTrains}>
-          {shown.map((a, i) => (
-            <div key={`${a.line}-${a.direction}-${i}`} className="arrival">
-              <div className="arrival__top">
-                <LineBullet line={a.line} />
-                <DirArrow dir={a.arrow} />
-              </div>
-              <div className="arrival__min">{a.minutes} min</div>
-              <div className="arrival__to">{a.headsign}</div>
-            </div>
-          ))}
+      <div className={`glass-bar ${compact ? 'is-on' : ''}`} aria-hidden={!compact}>
+        <span className="glass-bar__name">{station.name}</span>
+        {next && (
+          <span className="glass-bar__next">
+            <LineBullet line={next.line} size="sm" /> {minsUntil(next.at, now) === 0 ? 'Now' : `${minsUntil(next.at, now)} min`}
+          </span>
+        )}
+        <button type="button" className="icon-button icon-button--sm" aria-label="Change station" tabIndex={compact ? 0 : -1} onClick={() => setPicking('here')}>
+          <Icon name="find-station" size={20} />
         </button>
-        {delays.filter((d) => d.level === 'delays').map((d) => (
-          <p key={d.line} className="arrivals__delay">
-            <LineBullet line={d.line} size="sm" /> {d.summary}
+      </div>
+
+      <section className="panel here-card" aria-label="Your station and next trains">
+        <div className="here-card__head">
+          <div className="here-card__top">
+            <span className="here-card__label">{locationStatus === 'on' ? 'You’re at' : 'Your station'}</span>
+            <button type="button" className="icon-button icon-button--sm" aria-label="Change station" onClick={() => setPicking('here')}>
+              <Icon name="find-station" size={20} />
+            </button>
+          </div>
+          <h1 ref={headRef} className="here-card__name">
+            {station.name}
+          </h1>
+        </div>
+
+        {locationStatus === 'unknown' && (
+          <button type="button" className="locate-ask" onClick={locate}>
+            <Icon name="find-station" size={20} />
+            <span>
+              <strong>Use my location</strong> to find the station you’re at. It stays on your phone.
+            </span>
+          </button>
+        )}
+        {locationStatus === 'asking' && <p className="locate-note">Finding your station…</p>}
+
+        {arrivals.length > 0 ? (
+          <button type="button" className={`arrivals__grid ${allTrains ? 'is-all' : ''}`} onClick={() => setAllTrains((v) => !v)} aria-expanded={allTrains} aria-label="Next trains. Tap for more.">
+            {shown.map((a) => (
+              <div key={`${a.line}-${a.dir}`} className="arrival">
+                <div className="arrival__top">
+                  <LineBullet line={a.line} />
+                  <DirArrow dir={arrowFor(a.line, a.dir)} />
+                </div>
+                <div className="arrival__min">{minsUntil(a.at, now) === 0 ? 'Now' : `${minsUntil(a.at, now)} min`}</div>
+                <div className="arrival__to">{a.headsign}</div>
+              </div>
+            ))}
+          </button>
+        ) : (
+          <p className="arrivals__empty" aria-live="polite">
+            {live.error && !live.trips ? 'Live times can’t load right now.' : live.trips ? 'No trains due here right now.' : 'Loading live times…'}
           </p>
-        ))}
+        )}
       </section>
 
       <ModeSwitch
@@ -91,15 +129,15 @@ export function Home() {
           <p>{facts[0]?.text}</p>
         </section>
       ) : (
-        <FactCarousel facts={facts} />
+        <FactCarousel key={station.id} facts={facts} />
       )}
 
       <footer className="action-bar">
-        <GoButton to="/ride">Where to?</GoButton>
+        <GoButton onClick={() => setPicking('to')}>Where to?</GoButton>
         <GridButton />
       </footer>
 
-      {picking && <StationPicker onClose={() => setPicking(false)} />}
+      {picking && <StationPicker purpose={picking} onClose={() => setPicking(null)} />}
     </main>
   )
 }
