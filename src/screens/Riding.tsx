@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { GridButton } from '../components/ActionBar'
 import { FactCarousel } from '../components/FactCarousel'
+import { FlipText } from '../components/FlipText'
 import { LineBullet } from '../components/LineBullet'
 import { ModeSwitch } from '../components/ModeSwitch'
 import { factsForRide, stationById, useApp } from '../lib/store'
@@ -60,7 +61,11 @@ export function Riding() {
         <div className="next-stop__label">{phase === 'waiting' ? `Your ${bulletOf(leg.line)} train` : phase === 'arrived' ? 'You’re here' : 'Next stop'}</div>
         <div className="next-stop__row">
           <h1 className="next-stop__name">{phase === 'waiting' ? `to ${leg.to}` : phase === 'arrived' ? dest.name : next.name}</h1>
-          {phase !== 'arrived' && <span className="next-stop__min">{phase === 'waiting' && trainIn != null ? minsFrom(now + trainIn, now) : minsFrom(times[nextIdx], now)} min</span>}
+          {phase !== 'arrived' && (
+            <span className="next-stop__min">
+              <FlipText value={`${phase === 'waiting' && trainIn != null ? minsFrom(now + trainIn, now) : minsFrom(times[nextIdx], now)}m`} />
+            </span>
+          )}
         </div>
       </header>
 

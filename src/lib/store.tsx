@@ -5,7 +5,6 @@ import datasetFacts from '../data/facts.json'
 import factBank2019 from '../data/fact-bank-2019.json'
 import setsData from '../data/sets.json'
 import cardsData from '../data/cards.json'
-import sampleFinds from '../data/sample-finds.json'
 import type { FactSet, FareCard, Fact, Find, LineId, Mode, Station } from '../data/types'
 import { distance, indexStations, planRide, rideStops, type Ride, type RideProgress } from './transit'
 
@@ -114,8 +113,45 @@ function loadFinds(): Find[] {
   } catch {
     /* storage blocked; fall through */
   }
-  // Until real finds exist, show the mockup's December collection.
-  return sampleFinds as Find[]
+  // A new phone starts with an empty collection.
+  return []
+}
+
+/** The day this phone first opened Funsub: where the calendar starts. */
+export const firstUsed: string = (() => {
+  const key = 'funsub.since.v1'
+  const known = load<string | null>(key, null)
+  if (known) return known
+  const today = todayISO()
+  save(key, today)
+  return today
+})()
+
+// ---------- Milestones ----------
+
+/**
+ * Fare cards are milestones: the Nth card comes with your Nth threshold of
+ * different stations visited. Spaced so the first few come fast and the
+ * last one means every station in the system.
+ */
+export const MILESTONES = [1, 2, 3, 5, 7, 10, 13, 16, 20, 25, 30, 40, 50, 65, 80, 100, 150, 250, 424]
+
+const stationOfStopId = (stopId: string) => stations.find((s) => s.stopIds.includes(stopId))?.id ?? stopId
+
+/** Stations visited and milestone cards earned, worked out from check-ins. */
+export function progress(finds: Find[]) {
+  const visits = finds.filter((f) => f.kind === 'stop').sort((a, b) => a.date.localeCompare(b.date))
+  const seen = new Set<string>()
+  const earned: { card: FareCard; date: string; at: number }[] = []
+  for (const v of visits) {
+    const id = stationOfStopId(v.id)
+    if (seen.has(id)) continue
+    seen.add(id)
+    const i = MILESTONES.indexOf(seen.size)
+    if (i >= 0 && cards[i]) earned.push({ card: cards[i], date: v.date, at: seen.size })
+  }
+  const next = MILESTONES.find((m) => m > seen.size) ?? null
+  return { stations: seen, earned, next, toNext: next == null ? 0 : next - seen.size }
 }
 
 export function todayISO(d = new Date()) {

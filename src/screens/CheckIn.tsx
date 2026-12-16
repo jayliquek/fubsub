@@ -4,7 +4,7 @@ import { BackButton, GoButton } from '../components/ActionBar'
 import { LineBullet } from '../components/LineBullet'
 import { Mosaic } from '../components/Mosaic'
 import type { FareCard } from '../data/types'
-import { cardsAt, stationById, useApp } from '../lib/store'
+import { progress, stationById, todayISO, useApp } from '../lib/store'
 
 const COLS = 16
 
@@ -43,28 +43,29 @@ function LedSign({ lines }: { lines: string[] }) {
 }
 
 export function CheckIn() {
-  const { active, station: here, addFind, hasFound } = useApp()
+  const { active, station: here, addFind, finds } = useApp()
   const station = (active && stationById(active.ride.toId)) || here
   const stopId = station.stopIds[0]
   const [now, setNow] = useState(() => new Date())
   const [collected, setCollected] = useState(false)
   const [card, setCard] = useState<FareCard | null>(null)
   const [flipped, setFlipped] = useState(false)
+  const [visited, setVisited] = useState<ReturnType<typeof progress> | null>(null)
 
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 15_000)
     return () => clearInterval(t)
   }, [])
 
+  const before = progress(finds)
   const collect = () => {
+    if (collected) return
+    // Fare cards are milestones: this visit earns one if it's the Nth new
+    // station you've been to.
+    const after = progress([...finds, { id: stopId, kind: 'stop', date: todayISO() }])
     addFind({ id: stopId, kind: 'stop' })
-    // One fare card per visit, only at stations tied to one, and only one you
-    // don't have yet.
-    const earned = cardsAt(station).find((c) => !hasFound(c.id))
-    if (earned) {
-      addFind({ id: earned.id, kind: 'card' })
-      setCard(earned)
-    }
+    if (after.earned.length > before.earned.length) setCard(after.earned[after.earned.length - 1].card)
+    setVisited(after)
     setCollected(true)
   }
 
@@ -108,21 +109,29 @@ export function CheckIn() {
           {collected ? (
             card ? (
               <>
-                <p className="station-card__title">You found a fare card.</p>
+                <p className="station-card__title">
+                  {visited?.stations.size} station{visited?.stations.size === 1 ? '' : 's'}. You earned a fare card.
+                </p>
                 <p className="station-card__hint">
                   Tap it to flip it for the story. It’s in your <Link to="/collection">collection</Link>.
                 </p>
               </>
             ) : (
               <>
-                <p className="station-card__title">Found it.</p>
-                <p className="station-card__hint">{station.name} is in your collection.</p>
+                <p className="station-card__title">Checked in.</p>
+                <p className="station-card__hint">
+                  {visited?.stations.size} station{visited?.stations.size === 1 ? '' : 's'} so far.
+                  {visited?.next ? ` ${visited.toNext} more for your next fare card.` : ' You’ve been to them all.'}
+                </p>
               </>
             )
           ) : (
             <>
               <p className="station-card__title">This wall is bare.</p>
-              <p className="station-card__hint">Tap it, or the button, to collect this stop.</p>
+              <p className="station-card__hint">
+                Check in to count this station.{' '}
+                {before.next ? `${before.toNext} more station${before.toNext === 1 ? '' : 's'} for your next fare card.` : ''}
+              </p>
             </>
           )}
         </div>

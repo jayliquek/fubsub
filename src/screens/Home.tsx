@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { DestinationTab } from '../components/DestinationTab'
 import { FactCarousel } from '../components/FactCarousel'
+import { FlipText } from '../components/FlipText'
 import { Icon } from '../components/Icon'
 import { LineBullet } from '../components/LineBullet'
 import { ModeSwitch } from '../components/ModeSwitch'
@@ -45,6 +46,30 @@ export function Home() {
   // iOS-style large title: once the station card scrolls under the top
   // edge, a compact glass bar takes its place.
   const headRef = useRef<HTMLHeadingElement>(null)
+  const cardRef = useRef<HTMLElement>(null)
+  // As you scroll, the card shrinks and fades into the glass bar instead of
+  // sliding underneath it, and the page settles on the fact cards.
+  useEffect(() => {
+    const root = document.documentElement
+    root.classList.add('snap-home')
+    let frame = 0
+    const onScroll = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const el = cardRef.current
+        if (!el) return
+        const p = Math.min(1, Math.max(0, window.scrollY / Math.max(1, el.offsetHeight - 40)))
+        el.style.setProperty('--collapse', p.toFixed(3))
+      })
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      root.classList.remove('snap-home')
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
   const [compact, setCompact] = useState(false)
   useEffect(() => {
     const el = headRef.current
@@ -69,7 +94,9 @@ export function Home() {
         <LineBullet line={a.line} />
         <DirArrow dir={arrowFor(a.line, a.dir)} />
       </div>
-      <div className="arrival__min">{minsUntil(a.at, now) === 0 ? 'Now' : `${minsUntil(a.at, now)} min`}</div>
+      <div className="arrival__min">
+        <FlipText value={minsUntil(a.at, now) === 0 ? 'Now' : `${minsUntil(a.at, now)}m`} />
+      </div>
       <div className="arrival__to">{a.headsign}</div>
     </div>
   )
@@ -82,7 +109,7 @@ export function Home() {
         <span className="glass-bar__name">{station.name}</span>
         {next && (
           <span className="glass-bar__next">
-            <LineBullet line={next.line} size="sm" /> {minsUntil(next.at, now) === 0 ? 'Now' : `${minsUntil(next.at, now)} min`}
+            <LineBullet line={next.line} size="sm" /> {minsUntil(next.at, now) === 0 ? 'Now' : `${minsUntil(next.at, now)}m`}
           </span>
         )}
         <button type="button" className="icon-button icon-button--sm" aria-label="Change station" tabIndex={compact ? 0 : -1} onClick={() => setPicking('here')}>
@@ -90,7 +117,7 @@ export function Home() {
         </button>
       </div>
 
-      <section className="panel here-card" aria-label="Your station and next trains">
+      <section ref={cardRef} className="panel here-card" aria-label="Your station and next trains">
         <div className="here-card__head">
           <div className="here-card__top">
             <span className="here-card__label">{locationStatus === 'on' ? 'You’re at' : 'Your station'}</span>
