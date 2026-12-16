@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { BackButton, GoButton } from '../components/ActionBar'
 import { LineBullet } from '../components/LineBullet'
 import { Mosaic } from '../components/Mosaic'
-import type { FareCard } from '../data/types'
+import { SelfieCamera } from '../components/SelfieCamera'
+import type { FareCard, Tile } from '../data/types'
 import { progress, todayISO, useApp } from '../lib/store'
 
 const COLS = 16
@@ -43,11 +43,13 @@ function LedSign({ lines }: { lines: string[] }) {
 }
 
 export function CheckIn() {
-  const { station, addFind, finds } = useApp()
+  const { station, addFind, finds, addSelfie } = useApp()
   const stopId = station.stopIds[0]
   const [now, setNow] = useState(() => new Date())
-  const [collected, setCollected] = useState(false)
+  const [step, setStep] = useState<'ready' | 'camera' | 'done'>('ready')
+  const [selfie, setSelfie] = useState<Tile | null>(null)
   const [card, setCard] = useState<FareCard | null>(null)
+  const [showCard, setShowCard] = useState(false)
   const [flipped, setFlipped] = useState(false)
   const [visited, setVisited] = useState<ReturnType<typeof progress> | null>(null)
 
@@ -57,16 +59,21 @@ export function CheckIn() {
   }, [])
 
   const before = progress(finds)
-  const collect = () => {
-    if (collected) return
+  const checkIn = (tile: Tile | null) => {
+    if (step === 'done') return
+    const date = todayISO()
     // Fare cards are milestones: this visit earns one if it's the Nth new
     // station you've been to.
-    const after = progress([...finds, { id: stopId, kind: 'stop', date: todayISO() }])
+    const after = progress([...finds, { id: stopId, kind: 'stop', date }])
     addFind({ id: stopId, kind: 'stop' })
+    if (tile) addSelfie({ date, stationId: station.id, rows: tile.rows })
     if (after.earned.length > before.earned.length) setCard(after.earned[after.earned.length - 1].card)
+    setSelfie(tile)
     setVisited(after)
-    setCollected(true)
+    setStep('done')
   }
+
+  const count = visited?.stations.size ?? 0
 
   return (
     <main className="screen screen--checkin">
@@ -75,7 +82,7 @@ export function CheckIn() {
         <h1 className="top-bar__title">Check in</h1>
       </header>
 
-      <LedSign lines={[stamp(now), '', station.name, collected ? 'THANK YOU' : 'PLEASE CHECK IN']} />
+      <LedSign lines={[stamp(now), '', station.name, step === 'done' ? 'THANK YOU' : 'PLEASE CHECK IN']} />
 
       <section className="panel station-card">
         <div className="station-card__head">
@@ -83,8 +90,64 @@ export function CheckIn() {
           <LineBullet line={station.lines[0]} />
         </div>
 
-        {collected && card ? (
-          <button type="button" className={`flip ${flipped ? 'is-flipped' : ''}`} onClick={() => setFlipped((f) => !f)} aria-label={flipped ? 'Show card front' : 'Flip card for its story'}>
+        {step === 'camera' ? (
+          <SelfieCamera onCapture={(t) => checkIn(t)} onCancel={() => setStep('ready')} />
+        ) : step === 'done' && selfie ? (
+          <div className="station-card__wall">
+            <Mosaic data={selfie} label={`Your check-in selfie at ${station.name}, in tiles`} />
+          </div>
+        ) : (
+          <button type="button" className="station-card__wall" onClick={() => (step === 'ready' ? setStep('camera') : undefined)} aria-label="Take a check-in selfie">
+            <Mosaic tile="bare-wall" animate={false} />
+          </button>
+        )}
+
+        {step !== 'camera' && (
+          <div className="station-card__body">
+            {step === 'done' ? (
+              <>
+                <p className="station-card__title">
+                  Checked in. {count} station{count === 1 ? '' : 's'} so far.
+                </p>
+                <p className="station-card__hint">
+                  {selfie ? 'Your selfie is on today in your calendar.' : 'Today is marked in your calendar.'}{' '}
+                  {card ? 'You earned a fare card.' : visited?.next ? `${visited.toNext} more station${visited.toNext === 1 ? '' : 's'} for your next fare card.` : ''}
+                </p>
+                {card && (
+                  <button type="button" className="found-button checkin__card-button" onClick={() => setShowCard(true)}>
+                    See your fare card
+                  </button>
+                )}
+              </>
+            ) : (
+              <>
+                <p className="station-card__title">Leave your mark on this wall.</p>
+                <button type="button" className="text-link checkin__skip" onClick={() => checkIn(null)}>
+                  Check in without a photo
+                </button>
+              </>
+            )}
+          </div>
+        )}
+      </section>
+
+      {step !== 'camera' && (
+        <footer className="action-bar">
+          {step === 'done' ? <GoButton to="/collection">See your collection</GoButton> : <GoButton onClick={() => setStep('camera')}>Take a check-in selfie</GoButton>}
+        </footer>
+      )}
+
+      {showCard && card && (
+        <div className="sheet sheet--center" role="dialog" aria-modal="true" aria-label={card.name} onClick={() => setShowCard(false)}>
+          <button
+            type="button"
+            className={`flip flip--big ${flipped ? 'is-flipped' : ''}`}
+            onClick={(e) => {
+              e.stopPropagation()
+              setFlipped((f) => !f)
+            }}
+            aria-label={flipped ? 'Show card front' : 'Flip card for its story'}
+          >
             <span className="flip__inner">
               <span className="flip__face flip__front">
                 <Mosaic tile={card.tile} />
@@ -98,47 +161,8 @@ export function CheckIn() {
               </span>
             </span>
           </button>
-        ) : (
-          <button type="button" className="station-card__wall" onClick={collect} aria-label={`Collect ${station.name}`}>
-            <Mosaic tile="bare-wall" />
-          </button>
-        )}
-
-        <div className="station-card__body">
-          {collected ? (
-            card ? (
-              <>
-                <p className="station-card__title">
-                  {visited?.stations.size} station{visited?.stations.size === 1 ? '' : 's'}. You earned a fare card.
-                </p>
-                <p className="station-card__hint">
-                  Tap it to flip it for the story. It’s in your <Link to="/collection">collection</Link>.
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="station-card__title">Checked in.</p>
-                <p className="station-card__hint">
-                  {visited?.stations.size} station{visited?.stations.size === 1 ? '' : 's'} so far.
-                  {visited?.next ? ` ${visited.toNext} more for your next fare card.` : ' You’ve been to them all.'}
-                </p>
-              </>
-            )
-          ) : (
-            <>
-              <p className="station-card__title">This wall is bare.</p>
-              <p className="station-card__hint">
-                Check in to count this station.{' '}
-                {before.next ? `${before.toNext} more station${before.toNext === 1 ? '' : 's'} for your next fare card.` : ''}
-              </p>
-            </>
-          )}
         </div>
-      </section>
-
-      <footer className="action-bar">
-        {collected ? <GoButton to="/collection">See your collection</GoButton> : <GoButton onClick={collect}>I’m here</GoButton>}
-      </footer>
+      )}
     </main>
   )
 }

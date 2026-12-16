@@ -25,19 +25,22 @@ function shade(hex: string, amount: number) {
  */
 export function Mosaic({
   tile,
+  data: given,
   className,
   animate = true,
   label,
 }: {
-  tile: string
+  /** A picture from tiles.json, or pass `data` (e.g. a selfie) instead. */
+  tile?: string
+  data?: Tile
   className?: string
   animate?: boolean
   label?: string
 }) {
-  const data = table[tile]
+  const data = given ?? (tile ? table[tile] : undefined)
   const ref = useRef<HTMLCanvasElement>(null)
   const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  const [seed] = useState(() => tile.length)
+  const [seed] = useState(() => (tile ?? 'selfie').length)
 
   const cells = useMemo(() => {
     if (!data) return []

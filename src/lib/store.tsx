@@ -7,6 +7,7 @@ import setsData from '../data/sets.json'
 import cardsData from '../data/cards.json'
 import type { FactSet, FareCard, Fact, Find, LineId, Mode, Station } from '../data/types'
 import { distance, indexStations } from './transit'
+import type { Selfie } from './selfie'
 
 /**
  * Stations: the MTA station list (424 stations from 475 stops), plus any
@@ -196,12 +197,16 @@ interface AppState {
   locate: () => void
   finds: Find[]
   addFind: (f: Omit<Find, 'date'>) => void
+  /** Check-in selfies, as tile grids. */
+  selfies: Selfie[]
+  addSelfie: (s: Selfie) => void
   hasFound: (id: string) => boolean
 }
 
 const Ctx = createContext<AppState | null>(null)
 
 const STATION_KEY = 'funsub.station.v1'
+const SELFIES_KEY = 'funsub.selfies.v1'
 const LOC_KEY = 'funsub.location.v1'
 
 function load<T>(key: string, fallback: T): T {
@@ -225,6 +230,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [stationId, setStationIdRaw] = useState<string>(() => load(STATION_KEY, '602'))
   const [mode, setMode] = useState<Mode>('waiting')
   const [finds, setFinds] = useState<Find[]>(loadFinds)
+  const [selfies, setSelfies] = useState<Selfie[]>(() => load(SELFIES_KEY, []))
+  const addSelfie = useCallback((s: Selfie) => {
+    setSelfies((prev) => {
+      const next = [...prev, s]
+      save(SELFIES_KEY, next)
+      return next
+    })
+  }, [])
   const [fix, setFix] = useState<Fix | null>(null)
   const [locationStatus, setLocationStatus] = useState<LocationStatus>(() => (load(LOC_KEY, false) ? 'on' : 'unknown'))
   // Once the rider picks a station by hand, location stops overriding it for a while.
@@ -302,9 +315,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
       locate,
       finds,
       addFind,
+      selfies,
+      addSelfie,
       hasFound: (id: string) => finds.some((f) => f.id === id),
     }),
-    [station, setStationId, mode, fix, locationStatus, locate, finds, addFind],
+    [station, setStationId, mode, fix, locationStatus, locate, finds, addFind, selfies, addSelfie],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

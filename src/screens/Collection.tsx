@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { BackButton } from '../components/ActionBar'
 import { Mosaic } from '../components/Mosaic'
-import type { Fact, FareCard } from '../data/types'
+import type { Fact, FareCard, Tile } from '../data/types'
+import { selfieTile, type Selfie } from '../lib/selfie'
+import tilesJson from '../data/tiles.json'
+
+const tileData = (id: string) => (tilesJson as Record<string, Tile>)[id]
 import { cards, facts, firstUsed, progress, stationById, stations, todayISO, useApp } from '../lib/store'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -36,6 +40,7 @@ function CardFlip({ card, onClose }: { card: FareCard; onClose: () => void }) {
 }
 
 interface Day {
+  selfies: Selfie[]
   facts: Fact[]
   stations: string[]
   cards: FareCard[]
@@ -54,6 +59,16 @@ function DaySheet({ date, day, onClose, onCard }: { date: string; day: Day; onCl
             Done
           </button>
         </div>
+        {day.selfies.length > 0 && (
+          <div className="day-selfies">
+            {day.selfies.map((sf, i) => (
+              <figure key={i} className="day-selfie">
+                <Mosaic data={selfieTile(sf)} animate={false} label="Your check-in selfie" />
+                <figcaption>{stationById(sf.stationId)?.name}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
         {day.cards.map((c) => (
           <button key={c.id} type="button" className="day-row" onClick={() => onCard(c)}>
             <span className="day-row__art">
@@ -101,7 +116,7 @@ function monthsBetween(from: string, to: Date) {
 }
 
 export function Collection() {
-  const { finds } = useApp()
+  const { finds, selfies } = useApp()
   const [open, setOpen] = useState<FareCard | null>(null)
   const [dayOpen, setDayOpen] = useState<string | null>(null)
   const today = new Date()
@@ -113,7 +128,7 @@ export function Collection() {
   // Everything found or done, by day.
   const days = useMemo(() => {
     const map = new Map<string, Day>()
-    const get = (k: string) => map.get(k) ?? (map.set(k, { facts: [], stations: [], cards: [] }), map.get(k)!)
+    const get = (k: string) => map.get(k) ?? (map.set(k, { selfies: [], facts: [], stations: [], cards: [] }), map.get(k)!)
     for (const f of finds) {
       if (f.kind === 'fact') {
         const fact = facts.find((x) => x.id === f.id)
@@ -124,8 +139,9 @@ export function Collection() {
       }
     }
     for (const e of earned) get(e.date).cards.push(e.card)
+    for (const sf of selfies) get(sf.date).selfies.push(sf)
     return map
-  }, [finds, earned])
+  }, [finds, earned, selfies])
 
   const earliest = [firstUsed, ...finds.map((f) => f.date)].sort()[0]
   const months = monthsBetween(earliest, today)
@@ -219,11 +235,18 @@ export function Collection() {
                 const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
                 const day = days.get(key)
                 const future = key > todayKey
-                const found = day ? [...day.cards.map((c) => c.tile), ...day.facts.map((f) => f.tile ?? 'bare-wall')] : []
+                // Your selfie leads the day; then cards, then facts you found.
+                const found: Tile[] = day
+                  ? [
+                      ...day.selfies.slice().reverse().map(selfieTile),
+                      ...day.cards.map((c) => tileData(c.tile)),
+                      ...day.facts.map((f) => tileData(f.tile ?? 'bare-wall')),
+                    ].filter((t): t is Tile => !!t)
+                  : []
                 if (day && found.length) {
                   return (
                     <button key={i} type="button" className="calendar__cell has-card" onClick={() => setDayOpen(key)} aria-label={`${MONTHS[month]} ${d}: ${found.length} found`}>
-                      <Mosaic tile={found[0]} animate={false} />
+                      <Mosaic data={found[0]} animate={false} />
                       {found.length > 1 && <span className="calendar__badge">{found.length}</span>}
                     </button>
                   )
