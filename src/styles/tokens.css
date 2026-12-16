@@ -1,5 +1,5 @@
 /*
- * Headhouse design tokens.
+ * Funsub design tokens.
  * The spec asks for ONE style file holding colors, type sizes, spacing and
  * motion timings, so the iPhone app can read the same values. Keep every raw
  * value here and reference it with var(--…) everywhere else.

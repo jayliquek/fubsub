@@ -1,4 +1,6 @@
-# Headhouse
+# Funsub
+
+Formerly called Headhouse in the spec and mockups.
 
 A mobile web app that makes the NYC subway worth looking up for. Open it at any
 subway station to see the next trains and something to look for while you walk,
@@ -23,7 +25,7 @@ Screens: `/` Home, `/ride` Ride map, `/riding` Riding, `/check-in` Check in,
 
 Subway apps treat the ride as dead time. Art, sealed platforms and old tilework
 sit in plain view, and nothing points them out at the right moment. Citymapper
-already covers trip planning. Headhouse bets that timing and charm bring people
+already covers trip planning. Funsub bets that timing and charm bring people
 back.
 
 | It is | It isn't |
@@ -130,7 +132,7 @@ src/
   styles/tokens.css  The one style file: colors, type, spacing, motion
   components/    Mosaic (tile renderer), bullets, mode switch, buttons, cards
   screens/       Home, Ride, Riding, CheckIn, Collection
-  icons/         Headhouse icon set (SVG, currentColor)
+  icons/         Funsub icon set (SVG, currentColor)
   lib/store.tsx  App state, fact fallback, finds in localStorage
 ```
 
@@ -174,7 +176,7 @@ something they noticed, and every station opens to a card.
 - The countdown fires late. Time it on three rides; the app must stay on screen.
 - Browsers can clear saved finds. Ask friends to add it to their Home Screen.
 - A fact is wrong or gone. Fix it in the dataset when a friend reports it.
-- Branding. Headhouse needs a trademark check. MTA logos and maps need a license
+- Branding. Funsub needs a trademark check. MTA logos and maps need a license
   (the route bullets here use MTA colors and need checking before sharing).
 
 ## Later (P1)

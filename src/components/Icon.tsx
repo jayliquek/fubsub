@@ -1,4 +1,4 @@
-// The SVG icons from the Headhouse icon set. They draw with currentColor, so
+// The SVG icons from the Funsub icon set. They draw with currentColor, so
 // they take the text color of whatever holds them.
 const files = import.meta.glob('../icons/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 

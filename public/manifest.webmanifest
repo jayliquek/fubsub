@@ -1,6 +1,6 @@
 {
-  "name": "Headhouse",
-  "short_name": "Headhouse",
+  "name": "Funsub",
+  "short_name": "Funsub",
   "description": "Something to look for while you walk, wait or ride the NYC subway.",
   "start_url": "/",
   "display": "standalone",

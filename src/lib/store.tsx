@@ -69,7 +69,7 @@ export function factsForRide(line: LineId, stationIds: string[]): Fact[] {
   return [...onLine, ...ahead, ...any]
 }
 
-const FINDS_KEY = 'headhouse.finds.v1'
+const FINDS_KEY = 'funsub.finds.v1'
 
 function loadFinds(): Find[] {
   try {
