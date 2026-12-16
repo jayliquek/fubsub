@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { GoButton, GridButton } from '../components/ActionBar'
@@ -45,8 +46,8 @@ export function Home() {
               <LineBullet key={l} line={l} />
             ))}
           </div>
-          <button type="button" className="text-link" onClick={() => setPicking(true)}>
-            Change
+          <button type="button" className="icon-button" aria-label="Change station" onClick={() => setPicking(true)}>
+            <Icon name="find-station" size={24} />
           </button>
         </div>
       </header>

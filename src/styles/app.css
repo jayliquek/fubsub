@@ -935,3 +935,14 @@ p {
     animation: none !important;
   }
 }
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
