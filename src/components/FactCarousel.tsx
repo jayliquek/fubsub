@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { Fact } from '../data/types'
-import { markSeen, setOf, useApp } from '../lib/store'
+import { markSeen, useApp } from '../lib/store'
 import { Mosaic } from './Mosaic'
 import { factArt } from '../lib/factArt'
 
@@ -25,6 +25,13 @@ export function FactCarousel({ facts, tall = false }: { facts: Fact[]; tall?: bo
   const toggle = (card: HTMLElement, id: string) => {
     flip.current = { card, rects: new Map(parts(card).map((el) => [el, el.getBoundingClientRect()])) }
     setOpen((o) => (o === id ? null : id))
+    // Opening a card scrolls the tabs up to anchor under the top bar, so the
+    // open card gets the whole screen below them.
+    if (open !== id) {
+      const tabs = document.querySelector('.screen--home .mode-switch')
+      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches
+      tabs?.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' })
+    }
   }
   useLayoutEffect(() => {
     const f = flip.current
@@ -51,9 +58,7 @@ export function FactCarousel({ facts, tall = false }: { facts: Fact[]; tall?: bo
     <div className={`carousel ${tall ? 'carousel--tall' : ''}`} aria-roledescription="carousel">
       {facts.map((f, i) => {
         const expanded = open === f.id
-        const set = setOf(f)
         const found = hasFound(f.id)
-        const foundInSet = set ? set.factIds.filter((id) => hasFound(id)).length : 0
         return (
           <article key={f.id} className={`fact-card ${expanded ? 'is-open' : ''}`} aria-label={`Fact ${i + 1} of ${facts.length}`}>
             <div className="fact-card__inner">
@@ -80,11 +85,6 @@ export function FactCarousel({ facts, tall = false }: { facts: Fact[]; tall?: bo
                     <button type="button" className={`found-button ${found ? 'is-found' : ''}`} onClick={() => addFind({ id: f.id, kind: 'fact' })} disabled={found}>
                       {found ? 'Found ✓' : 'Found it'}
                     </button>
-                    {set && (
-                      <span className="fact-card__set">
-                        {foundInSet} of {set.factIds.length} found · {set.name}
-                      </span>
-                    )}
                   </div>
                   <p className="fact-card__source">
                     {f.sources.length ? 'Source: ' : 'Source needed'}

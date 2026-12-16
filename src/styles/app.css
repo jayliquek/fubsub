@@ -437,7 +437,10 @@ p {
   gap: var(--space-3);
 }
 .found-button {
-  min-height: 44px;
+  width: 100%; /* full card width, inside the card padding */
+  justify-content: center;
+  text-align: center;
+  min-height: 52px;
   padding: 0 var(--space-5);
   border-radius: var(--radius-pill);
   background: var(--color-pill);
@@ -470,7 +473,8 @@ p {
 /* Home scrolls like an iOS list: the station card collapses into the glass bar. */
 .screen--home .carousel {
   flex: none;
-  height: min(460px, 62svh);
+  /* screen minus top bar, tabs and the floating check-in tab */
+  height: max(320px, calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--bar-h) - 156px));
 }
 .screen--home {
   /* room for the floating tab */
@@ -1381,10 +1385,19 @@ p {
 html.snap-home {
   scroll-snap-type: y proximity;
 }
+.screen--home {
+  --bar-h: 61px; /* the compact glass bar */
+}
+/* Scrolled down, the tabs anchor under the glass bar and the fact cards
+   fill the rest of the screen, so an open card has room to read. */
 .screen--home .mode-switch {
+  position: sticky;
+  z-index: 15;
+  top: calc(env(safe-area-inset-top) + var(--bar-h) + var(--space-2));
   margin-top: var(--space-4); /* breathing room under the arrivals card */
   scroll-snap-align: start;
-  scroll-margin-top: calc(env(safe-area-inset-top) + 64px);
+  scroll-margin-top: calc(env(safe-area-inset-top) + var(--bar-h) + var(--space-2));
+  box-shadow: 0 6px 18px rgb(0 0 0 / 55%);
 }
 
 /* ---------- Split-flap minutes ---------- */
