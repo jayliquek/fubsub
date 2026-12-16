@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { GoButton, GridButton } from '../components/ActionBar'
+import { GridButton } from '../components/ActionBar'
 import { FactCarousel } from '../components/FactCarousel'
 import { LineBullet } from '../components/LineBullet'
 import { ModeSwitch } from '../components/ModeSwitch'
-import { StationPicker } from '../components/StationPicker'
+import { StationInput } from '../components/StationInput'
+import { StationSearch } from '../components/StationSearch'
 import type { Arrival } from '../data/types'
 import { factsFor, useApp } from '../lib/store'
 
@@ -24,9 +25,9 @@ function DirArrow({ dir }: { dir: Arrival['arrow'] }) {
 }
 
 export function Home() {
-  const { station, mode, setMode, arrivals, statuses } = useApp()
+  const { station, mode, setMode, arrivals, statuses, hasLiveTimes } = useApp()
   const navigate = useNavigate()
-  const [picking, setPicking] = useState(false)
+  const [searching, setSearching] = useState(false)
   const [allTrains, setAllTrains] = useState(false)
 
   const delays = statuses.filter((s) => s.level !== 'good' && station.lines.includes(s.line))
@@ -37,26 +38,19 @@ export function Home() {
 
   return (
     <main className="screen screen--home">
-      <header className="panel station-head">
-        <h1 className="station-head__name">{station.name}</h1>
-        <div className="station-head__row">
-          <div className="bullets">
-            {station.lines.map((l) => (
-              <LineBullet key={l} line={l} />
-            ))}
-          </div>
-          <button type="button" className="text-link" onClick={() => setPicking(true)}>
-            Change
-          </button>
-        </div>
-      </header>
-
       {serious && (
         <section className="panel alert alert--serious" role="alert">
           <LineBullet line={serious.line} size="sm" /> {serious.summary}
         </section>
       )}
 
+      <h1 className="visually-hidden">{station.name}</h1>
+
+      {!hasLiveTimes ? (
+        <section className="panel arrivals arrivals--empty" aria-label="Next trains">
+          <p>Train times for {station.name} arrive with the live MTA feed.</p>
+        </section>
+      ) : (
       <section className="panel arrivals" aria-label="Next trains">
         <button type="button" className={`arrivals__grid ${allTrains ? 'is-all' : ''}`} onClick={() => setAllTrains((v) => !v)} aria-expanded={allTrains}>
           {shown.map((a, i) => (
@@ -76,6 +70,7 @@ export function Home() {
           </p>
         ))}
       </section>
+      )}
 
       <ModeSwitch
         value={mode}
@@ -94,11 +89,11 @@ export function Home() {
       )}
 
       <footer className="action-bar">
-        <GoButton to="/ride">Where to?</GoButton>
+        <StationInput variant="station" onSearch={() => setSearching(true)} />
         <GridButton />
       </footer>
 
-      {picking && <StationPicker onClose={() => setPicking(false)} />}
+      {searching && <StationSearch onClose={() => setSearching(false)} />}
     </main>
   )
 }

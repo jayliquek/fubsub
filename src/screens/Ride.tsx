@@ -68,10 +68,16 @@ export function Ride() {
         <h1 className="top-bar__title">to {dest.name}</h1>
       </header>
 
-      <section className="panel ride-map">
-        <RideMap stopIds={ride.stops.map((s) => s.stationId)} />
-        <h2 className="ride-map__title">You’re here</h2>
-      </section>
+      {ride.stops.every((s) => POS[s.stationId]) ? (
+        <section className="panel ride-map">
+          <RideMap stopIds={ride.stops.map((s) => s.stationId)} />
+          <h2 className="ride-map__title">You’re here</h2>
+        </section>
+      ) : (
+        <section className="panel ride-note">
+          <p>The stops between load once the app has the MTA schedule. For now, here are both ends of your ride.</p>
+        </section>
+      )}
 
       <section className="panel stops" aria-label="Stops on this ride">
         <ol className="stops__list">
@@ -83,11 +89,11 @@ export function Ride() {
               <li key={s.stationId} className={`stop ${isDest ? 'is-dest' : ''} ${passed ? 'is-passed' : ''} ${i === current ? 'is-current' : ''}`}>
                 <button type="button" className="stop__button" onClick={() => setCurrent(i)} aria-label={`${st.name}. Tap if you are here.`}>
                   <span className="stop__thumb">
-                    <Mosaic tile={s.tile} animate={false} />
+                    <Mosaic tile={s.tile ?? 'bare-wall'} animate={false} />
                   </span>
                   <span className="stop__text">
                     <span className="stop__name">{st.name}</span>
-                    <span className="stop__time">{isDest ? 'Get off here' : i === current ? `You’re here · ${s.time}` : s.time}</span>
+                    <span className="stop__time">{isDest ? 'Get off here' : i === current ? `You’re here${s.time ? ` · ${s.time}` : ''}` : s.time}</span>
                   </span>
                 </button>
               </li>

@@ -39,6 +39,24 @@ export const setOf = (fact: Fact) => sets.find((s) => s.name === fact.set)
 /** The fare card earned by "Found it" at this station, if any. Newest card wins. */
 export const cardsAt = (station: Station) => cards.filter((c) => c.stopIds.some((id) => station.stopIds.includes(id)))
 
+/** Nearest station to a point, worked out on the phone. Location never leaves it. */
+export function nearestStation(lat: number, lon: number): Station | undefined {
+  const rad = Math.PI / 180
+  let best: Station | undefined
+  let bestD = Infinity
+  for (const s of stations) {
+    if (s.lat == null || s.lon == null) continue
+    const dLat = (s.lat - lat) * rad
+    const dLon = (s.lon - lon) * rad * Math.cos(lat * rad)
+    const d = dLat * dLat + dLon * dLon
+    if (d < bestD) {
+      bestD = d
+      best = s
+    }
+  }
+  return best
+}
+
 const PRIORITY = { high: 0, medium: 1, low: 2 } as const
 const rank = (f: Fact) => PRIORITY[f.priority] + (f.status === 'Needs checking' ? 3 : 0)
 
@@ -97,10 +115,44 @@ interface AppState {
   arrivals: Arrival[]
   statuses: LineStatus[]
   fetchedAt: Date
-  ride: typeof live.ride & { line: LineId }
+  /** Sample train times only exist for one station until the feed server is built. */
+  hasLiveTimes: boolean
+  ride: Ride
+  /** Pick where you're going. Returns false if no direct train goes there. */
+  setDestination: (toId: string) => boolean
   finds: Find[]
   addFind: (f: Omit<Find, 'date'>) => void
   hasFound: (id: string) => boolean
+}
+
+export interface RideStop {
+  stationId: string
+  time?: string
+  tile?: string
+}
+export interface Ride {
+  line: LineId
+  fromId: string
+  toId: string
+  stops: RideStop[]
+  currentIndex: number
+}
+
+const sampleRide = live.ride as Ride
+
+/** The first line that runs through both stations, if any. */
+export function directLine(a: Station, b: Station): LineId | undefined {
+  return a.lines.find((l) => b.lines.includes(l))
+}
+
+/**
+ * A ride from one station to another. Only the sample ride (L, Union Sq to
+ * Bedford Av) knows the stops between; others list just the two ends until
+ * stop order comes from the MTA's GTFS schedule.
+ */
+function makeRide(fromId: string, toId: string, line: LineId): Ride {
+  if (fromId === sampleRide.fromId && toId === sampleRide.toId && line === sampleRide.line) return sampleRide
+  return { line, fromId, toId, stops: [{ stationId: fromId }, { stationId: toId }], currentIndex: 0 }
 }
 
 const Ctx = createContext<AppState | null>(null)
@@ -109,6 +161,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [stationId, setStationId] = useState(live.stationId)
   const [mode, setMode] = useState<Mode>('waiting')
   const [finds, setFinds] = useState<Find[]>(loadFinds)
+  const [ride, setRide] = useState<Ride>(sampleRide)
+
+  const setDestination = useCallback(
+    (toId: string) => {
+      const from = stationById(stationId)
+      const to = stationById(toId)
+      if (!from || !to || from.id === to.id) return false
+      const line = directLine(from, to)
+      if (!line) return false
+      setRide(makeRide(from.id, to.id, line))
+      return true
+    },
+    [stationId],
+  )
 
   const addFind = useCallback((f: Omit<Find, 'date'>) => {
     setFinds((prev) => {
@@ -134,12 +200,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
       arrivals: live.arrivals as Arrival[],
       statuses: live.statuses as LineStatus[],
       fetchedAt: new Date(live.fetchedAt),
-      ride: live.ride as AppState['ride'],
+      hasLiveTimes: stationId === live.stationId,
+      ride,
+      setDestination,
       finds,
       addFind,
       hasFound: (id: string) => finds.some((f) => f.id === id),
     }),
-    [stationId, mode, finds, addFind],
+    [stationId, mode, finds, addFind, ride, setDestination],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

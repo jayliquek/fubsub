@@ -4,7 +4,7 @@ import type { LineId } from '../data/types'
 type LineInfo = { color: string; darkText: boolean; label?: string }
 const table = lines as Record<string, LineInfo>
 
-export function LineBullet({ line, size = 'md' }: { line: LineId; size?: 'sm' | 'md' | 'lg' }) {
+export function LineBullet({ line, size = 'md' }: { line: LineId; size?: 'xs' | 'sm' | 'md' | 'lg' }) {
   const info = table[line]
   return (
     <span
