@@ -114,7 +114,7 @@ p {
   border-top: 2px solid #3a3a3a;
 }
 .station-head__name {
-  font-size: var(--text-3xl);
+  font-size: var(--text-station);
   line-height: var(--leading-tight);
   font-weight: var(--weight-bold);
   letter-spacing: -0.01em;
@@ -147,10 +147,6 @@ p {
 }
 .arrival {
   padding: 0 var(--space-4);
-  border-left: 1px solid #3a3a3a;
-}
-.arrival:nth-child(3n + 1) {
-  border-left: 0;
 }
 .arrivals__grid.is-all .arrival:nth-child(n + 4) {
   margin-top: var(--space-4);
@@ -176,7 +172,7 @@ p {
   gap: var(--space-2);
   align-items: flex-start;
   padding: var(--space-3) var(--space-4);
-  border-top: 1px solid #333;
+  padding-top: 0;
   color: var(--color-alert);
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
@@ -731,7 +727,10 @@ p {
 }
 .collection-top {
   position: relative;
-  height: 540px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 540px;
   margin-top: calc((env(safe-area-inset-top) + var(--space-4)) * -1);
   padding-top: env(safe-area-inset-top);
   background-color: var(--color-bg);
@@ -749,30 +748,38 @@ p {
 }
 .cascade {
   position: absolute;
-  inset: 0;
+  inset: 0 0 150px; /* keep the cards clear of the month title below */
   perspective: 1000px;
 }
 .cascade__card {
   --depth: 0;
   position: absolute;
   left: 3%;
-  top: 270px;
-  width: 58%;
+  bottom: 0;
+  width: 54%;
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgb(0 0 0 / 55%);
   transform: translate(calc(var(--depth) * 13%), calc(var(--depth) * -32px)) rotateY(-24deg) rotateZ(-8deg) skewY(4deg);
   transform-origin: left bottom;
   transition: transform var(--motion-base) var(--ease-out);
+  /* Deal the cards in from the bottom right, back card first. */
+  animation: card-in var(--motion-deal) var(--ease-out) both;
+  animation-delay: calc((8 - var(--depth)) * var(--motion-deal-step));
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--depth) * 13% + 60%), calc(var(--depth) * -32px + 120px)) rotateY(-24deg) rotateZ(4deg) skewY(4deg);
+  }
 }
 .cascade__card .mosaic {
   aspect-ratio: 4 / 3 !important;
   object-fit: cover;
 }
 .collection-top__title {
-  position: absolute;
-  right: var(--space-4);
-  bottom: var(--space-4);
+  position: relative;
+  padding: var(--space-6) var(--space-4) var(--space-4);
   text-align: right;
   z-index: 40;
 }

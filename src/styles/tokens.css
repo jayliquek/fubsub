@@ -59,6 +59,7 @@
   --text-card: 26px; /* fact card line: dataset lines run longer than the mockup copy */
   --text-2xl: 44px;
   --text-3xl: 52px;
+  --text-station: 44px;
   --weight-regular: 400;
   --weight-bold: 700;
   --leading-tight: 1.02;
@@ -85,6 +86,8 @@
   --motion-fast: 120ms;
   --motion-base: 220ms;
   --motion-slow: 420ms;
+  --motion-deal: 520ms; /* collection cards dealing in */
+  --motion-deal-step: 70ms;
   --motion-tile-step: 18ms; /* per-tile delay when a photo fills in like a mosaic */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
