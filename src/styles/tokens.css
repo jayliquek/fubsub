@@ -92,4 +92,6 @@
   --motion-deal-step: 40ms;
   --motion-tile-step: 18ms; /* per-tile delay when a photo fills in like a mosaic */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* overshoots a little, then settles */
+  --motion-spring: 480ms;
 }
