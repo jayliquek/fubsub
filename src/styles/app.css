@@ -1778,3 +1778,10 @@ html.snap-home {
   line-clamp: 2;
   overflow: hidden;
 }
+
+/* Sheet "Done": a plain bold action, no underline. */
+.sheet__done {
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: var(--weight-bold);
+}

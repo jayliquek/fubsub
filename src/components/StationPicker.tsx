@@ -30,7 +30,7 @@ export function StationPicker({ onClose }: { onClose: () => void }) {
       <div className="sheet__panel" onClick={(e) => e.stopPropagation()}>
         <div className="sheet__head">
           <h2>Where are you?</h2>
-          <button type="button" className="text-link" onClick={onClose}>
+          <button type="button" className="text-link sheet__done" onClick={onClose}>
             Done
           </button>
         </div>
