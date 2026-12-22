@@ -61,8 +61,8 @@ function DaySheet({ date, day, onClose, onCard }: { date: string; day: Day; onCl
           <div className="day-selfies">
             {day.selfies.map((sf, i) => (
               <figure key={i} className="day-selfie">
-                <Mosaic data={selfieTile(sf)} animate={false} label={sf.kind === 'tablet' ? 'Station name tablet' : 'Your check-in selfie'} />
-                <figcaption>{stationById(sf.stationId)?.name}</figcaption>
+                <Mosaic data={selfieTile(sf)} animate={false} label={sf.kind === 'tablet' ? 'Station name tablet' : sf.factId ? 'You with your find' : 'Your check-in selfie'} />
+                <figcaption>{sf.factId ? `Find · ${stationById(sf.stationId)?.name}` : stationById(sf.stationId)?.name}</figcaption>
               </figure>
             ))}
           </div>

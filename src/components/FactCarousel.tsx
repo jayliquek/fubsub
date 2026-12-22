@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import type { Fact } from '../data/types'
 import { markSeen, useApp } from '../lib/store'
 import { Mosaic } from './Mosaic'
@@ -14,7 +15,8 @@ const host = (u: string) => {
 
 /** Photo cards swiped by hand, with the next card peeking in from the right. */
 export function FactCarousel({ facts, tall = false }: { facts: Fact[]; tall?: boolean }) {
-  const { addFind, hasFound } = useApp()
+  const { hasFound } = useApp()
+  const navigate = useNavigate()
   const [open, setOpen] = useState<string | null>(null)
 
   // FLIP: remember where the art and text were, then after the card opens
@@ -178,7 +180,7 @@ export function FactCarousel({ facts, tall = false }: { facts: Fact[]; tall?: bo
                     </p>
                   )}
                   <div className="fact-card__found">
-                    <button type="button" className={`found-button ${found ? 'is-found' : ''}`} onClick={() => addFind({ id: f.id, kind: 'fact' })} disabled={found}>
+                    <button type="button" className={`found-button ${found ? 'is-found' : ''}`} onClick={() => navigate(`/check-in?fact=${encodeURIComponent(f.id)}`)} disabled={found}>
                       {found ? 'Found ✓' : 'Found it'}
                     </button>
                   </div>

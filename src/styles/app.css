@@ -1753,3 +1753,12 @@ html.snap-home {
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
+
+/* The fact you're snapping, as a reminder under the title. */
+.checkin__fact {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}

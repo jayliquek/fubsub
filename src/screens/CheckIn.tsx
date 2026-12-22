@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { BackButton, GoButton } from '../components/ActionBar'
 import { LineBullet } from '../components/LineBullet'
 import { Mosaic } from '../components/Mosaic'
@@ -6,7 +7,8 @@ import { SelfieCamera } from '../components/SelfieCamera'
 import { SwipeBar } from '../components/SwipeBar'
 import { nameTablet } from '../lib/tablet'
 import type { FareCard, Tile } from '../data/types'
-import { progress, todayISO, useApp } from '../lib/store'
+import { facts, progress, todayISO, useApp } from '../lib/store'
+import { factArt } from '../lib/factArt'
 
 const COLS = 16
 
@@ -47,8 +49,12 @@ function LedSign({ lines, flash }: { lines: string[]; flash?: string }) {
 }
 
 export function CheckIn() {
-  const { station, addFind, finds, addSelfie } = useApp()
+  const { station, addFind, finds, addSelfie, hasFound } = useApp()
   const stopId = station.stopIds[0]
+  // Found it on a fact card lands here with ?fact=: the same photo moment,
+  // now of you with the thing you found.
+  const [params] = useSearchParams()
+  const fact = facts.find((f) => f.id === params.get('fact')) ?? null
   const [now, setNow] = useState(() => new Date())
   const [step, setStep] = useState<'ready' | 'camera' | 'done'>('ready')
   const [selfie, setSelfie] = useState<Tile | null>(null)
@@ -63,18 +69,30 @@ export function CheckIn() {
   }, [])
 
   const before = progress(finds)
+  const date = todayISO()
+  const inToday = finds.some((f) => f.kind === 'stop' && f.date === date && station.stopIds.includes(f.id))
+  const [newVisit, setNewVisit] = useState(false)
   const checkIn = (tile: Tile | null) => {
     if (step === 'done') return
-    const date = todayISO()
+    // A find checks you in too, unless you already have today here.
+    const visit = !fact || !inToday
     // Fare cards are milestones: this visit earns one if it's the Nth new
     // station you've been to.
-    const after = progress([...finds, { id: stopId, kind: 'stop', date }])
-    addFind({ id: stopId, kind: 'stop' })
-    // No photo: the station's name tablet stands in, so the day still gets a mosaic.
-    const art = tile ?? nameTablet(station.name, station.lines)
-    addSelfie({ kind: tile ? 'selfie' : 'tablet', date, stationId: station.id, rows: art.rows })
+    const after = visit ? progress([...finds, { id: stopId, kind: 'stop', date }]) : before
+    if (visit) addFind({ id: stopId, kind: 'stop' })
+    if (fact && !hasFound(fact.id)) addFind({ id: fact.id, kind: 'fact' })
+    if (fact) {
+      // Skipping the photo on a find: the fact's own picture marks the day.
+      if (tile) addSelfie({ kind: 'selfie', factId: fact.id, date, stationId: station.id, rows: tile.rows })
+      setSelfie(tile ?? factArt(fact))
+    } else {
+      // No photo: the station's name tablet stands in, so the day still gets a mosaic.
+      const art = tile ?? nameTablet(station.name, station.lines)
+      addSelfie({ kind: tile ? 'selfie' : 'tablet', date, stationId: station.id, rows: art.rows })
+      setSelfie(art)
+    }
     if (after.earned.length > before.earned.length) setCard(after.earned[after.earned.length - 1].card)
-    setSelfie(art)
+    setNewVisit(visit)
     setVisited(after)
     setStep('done')
   }
@@ -85,10 +103,13 @@ export function CheckIn() {
     <main className="screen screen--checkin">
       <header className="top-bar">
         <BackButton />
-        <h1 className="top-bar__title">Check in</h1>
+        <h1 className="top-bar__title">{fact ? 'Found it' : 'Check in'}</h1>
       </header>
 
-      <LedSign lines={[stamp(now), '', station.name, step === 'done' ? 'THANK YOU' : 'PLEASE CHECK IN']} flash={step === 'done' ? 'checked-in' : undefined} />
+      <LedSign
+        lines={[stamp(now), '', station.name, step === 'done' ? (fact ? 'NICE FIND' : 'THANK YOU') : fact ? 'SNAP YOUR FIND' : 'PLEASE CHECK IN']}
+        flash={step === 'done' ? 'checked-in' : undefined}
+      />
 
       <section className="panel station-card">
         <div className="station-card__head">
@@ -100,11 +121,11 @@ export function CheckIn() {
           <SelfieCamera onCapture={(t) => checkIn(t)} onCancel={() => setStep('ready')} />
         ) : step === 'done' && selfie ? (
           <div className="station-card__wall">
-            <Mosaic data={selfie} label={`Your check-in at ${station.name}, in tiles`} />
+            <Mosaic data={selfie} label={fact ? 'Your find, in tiles' : `Your check-in at ${station.name}, in tiles`} />
           </div>
         ) : (
-          <button type="button" className="station-card__wall" onClick={() => (step === 'ready' ? setStep('camera') : undefined)} aria-label="Open the camera to check in">
-            <Mosaic tile="bare-wall" animate={false} />
+          <button type="button" className="station-card__wall" onClick={() => (step === 'ready' ? setStep('camera') : undefined)} aria-label={fact ? 'Open the camera to snap your find' : 'Open the camera to check in'}>
+            {fact ? <Mosaic data={factArt(fact)} animate={false} /> : <Mosaic tile="bare-wall" animate={false} />}
           </button>
         )}
 
@@ -113,7 +134,7 @@ export function CheckIn() {
             {step === 'done' ? (
               <>
                 <p className="station-card__title">
-                  Checked in. {count} station{count === 1 ? '' : 's'} so far.
+                  {fact ? (newVisit ? `Found, and checked in. ${count} station${count === 1 ? '' : 's'} so far.` : 'Found. Nice eye.') : `Checked in. ${count} station${count === 1 ? '' : 's'} so far.`}
                 </p>
                 <p className="station-card__hint">
                   {'It’s on today in your calendar.'}{' '}
@@ -127,9 +148,16 @@ export function CheckIn() {
               </>
             ) : (
               <>
-                <p className="station-card__title">Leave your mark on this wall.</p>
+                {fact ? (
+                  <>
+                    <p className="station-card__title">Snap yourself with what you found.</p>
+                    <p className="station-card__hint checkin__fact">{fact.text}</p>
+                  </>
+                ) : (
+                  <p className="station-card__title">Leave your mark on this wall.</p>
+                )}
                 <button type="button" className="text-link checkin__skip" onClick={() => checkIn(null)}>
-                  Check in without a photo
+                  {fact ? 'Save it without a photo' : 'Check in without a photo'}
                 </button>
               </>
             )}
@@ -139,7 +167,7 @@ export function CheckIn() {
 
       {step !== 'camera' && (
         <footer className="action-bar">
-          {step === 'done' ? <GoButton to="/collection">See your collection</GoButton> : <SwipeBar label="Swipe to check in" onComplete={() => setStep('camera')} />}
+          {step === 'done' ? <GoButton to="/collection">See your collection</GoButton> : <SwipeBar label={fact ? 'Swipe to snap your find' : 'Swipe to check in'} onComplete={() => setStep('camera')} />}
         </footer>
       )}
 

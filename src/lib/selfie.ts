@@ -80,6 +80,8 @@ export function toTile(source: CanvasImageSource, width: number, height: number,
 export interface Selfie {
   /** A selfie, or the station name tablet used when you skip the photo. */
   kind?: 'selfie' | 'tablet'
+  /** Set when the photo was taken with a fact's find. */
+  factId?: string
   date: string
   stationId: string
   rows: string[]
