@@ -41,41 +41,70 @@ export function Home() {
   const live = useLiveTrains(station.lines)
   const now = useNow(5000)
 
-  // iOS-style large title: once the station card scrolls under the top
-  // edge, a compact glass bar takes its place.
+  // Fold into the bar: as you scroll, the train times fold up, the big
+  // name shrinks toward the bar's title spot and hands off to it, and the
+  // bar fills in behind. All of it follows the scroll position frame by
+  // frame and nothing changes size in the layout, so nothing jumps.
   const headRef = useRef<HTMLHeadingElement>(null)
   const cardRef = useRef<HTMLElement>(null)
-  // As you scroll, the card shrinks and fades into the glass bar instead of
-  // sliding underneath it, and the page settles on the fact cards.
+  const barRef = useRef<HTMLDivElement>(null)
+  const [compact, setCompact] = useState(false)
   useEffect(() => {
     const root = document.documentElement
     root.classList.add('snap-home')
     let frame = 0
+    const clamp = (v: number) => Math.min(1, Math.max(0, v))
+    const update = () => {
+      const card = cardRef.current
+      const name = headRef.current
+      const bar = barRef.current
+      const title = bar?.querySelector<HTMLElement>('.glass-bar__name')
+      if (!card || !name || !bar || !title) return
+      const y = window.scrollY
+      // The fold runs over the whole scroll it takes the tabs to reach their
+      // anchored spot under the bar, so it finishes exactly as they lock.
+      const tabs = document.querySelector<HTMLElement>('.screen--home .mode-switch')
+      const cardTop = card.getBoundingClientRect().top + y
+      const anchorAt = tabs ? Math.max(1, tabs.getBoundingClientRect().top + y - (parseFloat(getComputedStyle(tabs).top) || 0)) : card.offsetHeight
+      const t = clamp(y / anchorAt)
+      // Where the name sits on the page with no scroll, and where the bar's title is.
+      const nameTop = cardTop + (name.offsetTop - card.offsetTop)
+      // Shrinking finishes just before the handoff, so the two titles match.
+      const k = clamp(t / 0.82)
+      const scale = 1 - k * (1 - parseFloat(getComputedStyle(title).fontSize) / parseFloat(getComputedStyle(name).fontSize))
+      const tr = title.getBoundingClientRect()
+      // centre the shrinking name on the bar title's line
+      const target = tr.top + tr.height / 2 - (name.offsetHeight * scale) / 2
+      // The name rides up with the card until it reaches the title spot, then
+      // holds there, shrinking to the bar's size as the card folds away.
+      const hold = Math.max(0, y - (nameTop - target))
+      const nameLeft = card.getBoundingClientRect().left + (name.offsetLeft - card.offsetLeft)
+      const dx = k * (tr.left - nameLeft)
+      name.style.transform = `translate(${dx}px, ${hold}px) scale(${scale})`
+      // the last stretch is a crossfade: the name fades out as the bar's title fades in
+      const hand = clamp((t - 0.82) / 0.18)
+      name.style.opacity = String(1 - hand)
+      root.style.setProperty('--fold', clamp(t / 0.75).toFixed(3))
+      // the bar's glass fills as the card's top edge slides up under it
+      root.style.setProperty('--bar', clamp((y - cardTop) / Math.max(1, (anchorAt - cardTop) * 0.7)).toFixed(3))
+      root.style.setProperty('--bar-title', hand.toFixed(3))
+      setCompact(t >= 1)
+    }
     const onScroll = () => {
       cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        const el = cardRef.current
-        if (!el) return
-        const p = Math.min(1, Math.max(0, window.scrollY / Math.max(1, el.offsetHeight - 40)))
-        el.style.setProperty('--collapse', p.toFixed(3))
-      })
+      frame = requestAnimationFrame(update)
     }
-    onScroll()
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
     return () => {
       root.classList.remove('snap-home')
+      for (const v of ['--fold', '--bar', '--bar-title']) root.style.removeProperty(v)
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
     }
-  }, [])
-  const [compact, setCompact] = useState(false)
-  useEffect(() => {
-    const el = headRef.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => setCompact(!e.isIntersecting), { rootMargin: '-8px 0px 0px 0px' })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
+  }, [station.id])
 
   // Keep trains in the order they first appeared, so columns don't swap
   // places every time the times refresh. New trains join at the end.
@@ -103,7 +132,7 @@ export function Home() {
 
   return (
     <main className="screen screen--home">
-      <div className={`glass-bar ${compact ? 'is-on' : ''}`} aria-hidden={!compact}>
+      <div ref={barRef} className={`glass-bar ${compact ? 'is-on' : ''}`} aria-hidden={!compact}>
         <span className="glass-bar__name">{station.name}</span>
         {next && (
           <span className="glass-bar__next">
