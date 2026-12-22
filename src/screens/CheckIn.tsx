@@ -69,22 +69,24 @@ export function CheckIn() {
   }, [])
 
   const before = progress(finds)
-  const date = todayISO()
-  const inToday = finds.some((f) => f.kind === 'stop' && f.date === date && station.stopIds.includes(f.id))
+  const today = todayISO()
+  // Adding a photo to an earlier find from the calendar keeps it on that day.
+  const date = (fact && params.get('date')) || today
+  const inToday = finds.some((f) => f.kind === 'stop' && f.date === today && station.stopIds.includes(f.id))
   const [newVisit, setNewVisit] = useState(false)
   const checkIn = (tile: Tile | null) => {
     if (step === 'done') return
     // A find checks you in too, unless you already have today here.
-    const visit = !fact || !inToday
+    const visit = !fact || (!inToday && date === today)
     // Fare cards are milestones: this visit earns one if it's the Nth new
     // station you've been to.
-    const after = visit ? progress([...finds, { id: stopId, kind: 'stop', date }]) : before
+    const after = visit ? progress([...finds, { id: stopId, kind: 'stop', date: today }]) : before
     if (visit) addFind({ id: stopId, kind: 'stop' })
     if (fact && !hasFound(fact.id)) addFind({ id: fact.id, kind: 'fact' })
     if (fact) {
-      // Skipping the photo on a find: the fact's own picture marks the day.
+      // Skipping the photo on a find leaves the day for your own photo later.
       if (tile) addSelfie({ kind: 'selfie', factId: fact.id, date, stationId: station.id, rows: tile.rows })
-      setSelfie(tile ?? factArt(fact))
+      setSelfie(tile)
     } else {
       // No photo: the station's name tablet stands in, so the day still gets a mosaic.
       const art = tile ?? nameTablet(station.name, station.lines)
@@ -137,7 +139,7 @@ export function CheckIn() {
                   {fact ? (newVisit ? `Found, and checked in. ${count} station${count === 1 ? '' : 's'} so far.` : 'Found. Nice eye.') : `Checked in. ${count} station${count === 1 ? '' : 's'} so far.`}
                 </p>
                 <p className="station-card__hint">
-                  {'It’s on today in your calendar.'}{' '}
+                  {fact && !selfie ? 'Add a photo anytime from that day in your calendar.' : date === today ? 'It’s on today in your calendar.' : 'It’s on that day in your calendar.'}{' '}
                   {card ? 'You earned a fare card.' : visited?.next ? `${visited.toNext} more station${visited.toNext === 1 ? '' : 's'} for your next fare card.` : ''}
                 </p>
                 {card && (

@@ -1,12 +1,11 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { BackButton } from '../components/ActionBar'
 import { Mosaic } from '../components/Mosaic'
 import type { Fact, FareCard, Tile } from '../data/types'
 import { selfieTile, type Selfie } from '../lib/selfie'
 import { factArt } from '../lib/factArt'
-import tilesJson from '../data/tiles.json'
 
-const tileData = (id: string) => (tilesJson as Record<string, Tile>)[id]
 import { cards, facts, firstUsed, progress, stationById, stations, todayISO, useApp } from '../lib/store'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -78,17 +77,25 @@ function DaySheet({ date, day, onClose, onCard }: { date: string; day: Day; onCl
             </span>
           </button>
         ))}
-        {day.facts.map((f) => (
-          <div key={f.id} className="day-row">
-            <span className="day-row__art">
-              <Mosaic data={factArt(f)} animate={false} />
-            </span>
-            <span className="day-row__text">
-              <strong>{f.text}</strong>
-              {f.whereToLook && <span>{f.whereToLook}</span>}
-            </span>
-          </div>
-        ))}
+        {day.facts.map((f) => {
+          const photo = day.selfies.some((sf) => sf.factId === f.id)
+          return (
+            <div key={f.id} className="day-row">
+              <span className="day-row__art">
+                <Mosaic data={factArt(f)} animate={false} />
+              </span>
+              <span className="day-row__text">
+                <strong>{f.text}</strong>
+                {f.whereToLook && <span>{f.whereToLook}</span>}
+                {!photo && (
+                  <Link className="day-row__add" to={`/check-in?fact=${encodeURIComponent(f.id)}&date=${date}`}>
+                    Add a photo of your find
+                  </Link>
+                )}
+              </span>
+            </div>
+          )
+        })}
         {day.stations.length > 0 && (
           <p className="day-visits">
             Checked in at {day.stations.map((id) => stationById(id)?.name ?? id).join(', ')}
@@ -329,18 +336,25 @@ export function Collection() {
                 const day = days.get(key)
                 const future = key > todayKey
                 // Your selfie leads the day; then cards, then facts you found.
+                // Only your own pictures fill a day: your photos first, then
+                // name tablets. Stock art for cards and facts never does.
                 const found: Tile[] = day
-                  ? [
-                      ...day.selfies.slice().reverse().sort((a, b) => (a.kind === 'tablet' ? 1 : 0) - (b.kind === 'tablet' ? 1 : 0)).map(selfieTile),
-                      ...day.cards.map((c) => tileData(c.tile)),
-                      ...day.facts.map((f) => factArt(f)),
-                    ].filter((t): t is Tile => !!t)
+                  ? day.selfies.slice().reverse().sort((a, b) => (a.kind === 'tablet' ? 1 : 0) - (b.kind === 'tablet' ? 1 : 0)).map(selfieTile)
                   : []
+                const items = day ? day.selfies.length + day.cards.length + day.facts.length : 0
                 if (day && found.length) {
                   return (
-                    <button key={i} type="button" className="calendar__cell has-card" onClick={() => setDayOpen(key)} aria-label={`${MONTHS[month]} ${d}: ${found.length} found`}>
+                    <button key={i} type="button" className="calendar__cell has-card" onClick={() => setDayOpen(key)} aria-label={`${MONTHS[month]} ${d}: ${items} found`}>
                       <Mosaic data={found[0]} animate={false} />
-                      {found.length > 1 && <span className="calendar__badge">{found.length}</span>}
+                      {items > 1 && <span className="calendar__badge">{items}</span>}
+                    </button>
+                  )
+                }
+                if (day && items) {
+                  return (
+                    <button key={i} type="button" className="calendar__cell has-visit" onClick={() => setDayOpen(key)} aria-label={`${MONTHS[month]} ${d}: ${items} found, no photo yet`}>
+                      {d}
+                      {items > 1 && <span className="calendar__badge">{items}</span>}
                     </button>
                   )
                 }
