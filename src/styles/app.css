@@ -113,9 +113,6 @@ p {
   /* the panel itself dissolves as it folds, so no empty slab is left behind */
   background: rgb(27 27 27 / calc(1 - var(--fold, 0)));
   border-top-color: rgb(58 58 58 / calc(1 - var(--fold, 0))) !important;
-  scroll-snap-align: start;
-  /* snap to the very top of the page, keeping the top padding */
-  scroll-margin-top: calc(env(safe-area-inset-top) + var(--space-6));
   border-top: 2px solid #3a3a3a;
 }
 /* Fold into the bar (scroll-linked, see Home.tsx): the name shrinks toward
@@ -210,7 +207,10 @@ p {
   opacity: var(--bar, 0);
 }
 .glass-bar > * {
-  /* title, next train and button arrive together at the handoff */
+  /* next train and button fade in just ahead of the title handoff */
+  opacity: var(--bar-side, 0);
+}
+.glass-bar > .glass-bar__name {
   opacity: var(--bar-title, 0);
 }
 .glass-bar.is-on {
@@ -1481,10 +1481,8 @@ p {
   }
 }
 
-/* Home settles on either the full station card or the fact cards. */
-html.snap-home {
-  scroll-snap-type: y proximity;
-}
+/* Home settles on either the full station card or the fact cards: see
+   lib/homeSnap.ts. */
 .screen--home {
   --bar-h: 61px; /* the compact glass bar */
 }
@@ -1495,8 +1493,6 @@ html.snap-home {
   z-index: 15;
   top: calc(env(safe-area-inset-top) + var(--bar-h) + var(--space-2));
   margin-top: var(--space-4); /* breathing room under the arrivals card */
-  scroll-snap-align: start;
-  scroll-margin-top: calc(env(safe-area-inset-top) + var(--bar-h) + var(--space-2));
   box-shadow: 0 6px 18px rgb(0 0 0 / 55%);
 }
 
