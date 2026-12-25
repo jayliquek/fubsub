@@ -1713,6 +1713,13 @@ p {
     transform 260ms var(--ease-out),
     width 260ms var(--ease-out);
 }
+/* On Home the bar floats as glass, level with the collection button. */
+.swipe-bar.glass {
+  height: 60px;
+  padding: 1.5px;
+  border: 0.5px solid rgb(255 255 255 / 16%);
+  background: rgb(30 30 30 / 70%);
+}
 @keyframes swipe-shimmer {
   from {
     background-position: 100% 0;
@@ -1740,12 +1747,6 @@ p {
   .station-card__head { padding-block: var(--space-2); }
   .station-card__body { padding-block: var(--space-4); }
   .station-card__name { font-size: clamp(28px, 9vw, 36px); }
-}
-@media (max-width: 399px) {
-  .dest-pill__label .is-wide { display: none; }
-}
-@media (min-width: 400px) {
-  .dest-pill__label .is-narrow { display: none; }
 }
 
 /* Months sit side by side; swipe left and right between them. */

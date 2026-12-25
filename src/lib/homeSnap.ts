@@ -76,6 +76,7 @@ export function watchHomeSnap() {
   let touch: { x: number; y: number; scroll: number; anchor: number; mine: boolean | null; at: number; v: number } | null = null
   const onStart = (e: TouchEvent) => {
     if (e.touches.length > 1) return onEnd()
+    if ((e.target as Element).closest?.('.swipe-bar')) return // that finger is checking in
     const t = e.touches[0]
     touch = { x: t.clientX, y: t.clientY, scroll: window.scrollY, anchor: anchorY(), mine: null, at: e.timeStamp, v: 0 }
   }

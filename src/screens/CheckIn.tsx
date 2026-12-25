@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import { BackButton, GoButton } from '../components/ActionBar'
 import { LineBullet } from '../components/LineBullet'
 import { Mosaic } from '../components/Mosaic'
@@ -55,8 +55,10 @@ export function CheckIn() {
   // now of you with the thing you found.
   const [params] = useSearchParams()
   const fact = facts.find((f) => f.id === params.get('fact')) ?? null
+  // Slid the bar on Home already: go straight to the camera.
+  const slid = !!(useLocation().state as { slid?: boolean } | null)?.slid
   const [now, setNow] = useState(() => new Date())
-  const [step, setStep] = useState<'ready' | 'camera' | 'done'>('ready')
+  const [step, setStep] = useState<'ready' | 'camera' | 'done'>(slid ? 'camera' : 'ready')
   const [selfie, setSelfie] = useState<Tile | null>(null)
   const [card, setCard] = useState<FareCard | null>(null)
   const [showCard, setShowCard] = useState(false)
