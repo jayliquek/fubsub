@@ -6,6 +6,7 @@ import { Icon } from '../components/Icon'
 import { LineBullet } from '../components/LineBullet'
 import { ModeSwitch } from '../components/ModeSwitch'
 import { StationPicker } from '../components/StationPicker'
+import { watchHomeSnap } from '../lib/homeSnap'
 import { useLiveTrains, useNow } from '../lib/live'
 import { factsFor, useApp } from '../lib/store'
 import { arrivalsAt, type Dir } from '../lib/transit'
@@ -51,7 +52,7 @@ export function Home() {
   const [compact, setCompact] = useState(false)
   useEffect(() => {
     const root = document.documentElement
-    root.classList.add('snap-home')
+    const unsnap = watchHomeSnap()
     let frame = 0
     const clamp = (v: number) => Math.min(1, Math.max(0, v))
     const update = () => {
@@ -61,16 +62,16 @@ export function Home() {
       const title = bar?.querySelector<HTMLElement>('.glass-bar__name')
       if (!card || !name || !bar || !title) return
       const y = window.scrollY
-      // The fold runs over the whole scroll it takes the tabs to reach their
-      // anchored spot under the bar, so it finishes exactly as they lock.
+      // The fold is done early in the scroll it takes the tabs to reach their
+      // anchored spot under the bar, so nothing lingers while they lock.
       const tabs = document.querySelector<HTMLElement>('.screen--home .mode-switch')
       const cardTop = card.getBoundingClientRect().top + y
       const anchorAt = tabs ? Math.max(1, tabs.getBoundingClientRect().top + y - (parseFloat(getComputedStyle(tabs).top) || 0)) : card.offsetHeight
       const t = clamp(y / anchorAt)
       // Where the name sits on the page with no scroll, and where the bar's title is.
       const nameTop = cardTop + (name.offsetTop - card.offsetTop)
-      // Shrinking finishes just before the handoff, so the two titles match.
-      const k = clamp(t / 0.82)
+      // Shrinking finishes at the handoff, so the two titles match exactly.
+      const k = clamp(t / 0.7)
       const scale = 1 - k * (1 - parseFloat(getComputedStyle(title).fontSize) / parseFloat(getComputedStyle(name).fontSize))
       const tr = title.getBoundingClientRect()
       // centre the shrinking name on the bar title's line
@@ -81,14 +82,16 @@ export function Home() {
       const nameLeft = card.getBoundingClientRect().left + (name.offsetLeft - card.offsetLeft)
       const dx = k * (tr.left - nameLeft)
       name.style.transform = `translate(${dx}px, ${hold}px) scale(${scale})`
-      // the last stretch is a crossfade: the name fades out as the bar's title fades in
-      const hand = clamp((t - 0.82) / 0.18)
-      name.style.opacity = String(1 - hand)
-      root.style.setProperty('--fold', clamp(t / 0.75).toFixed(3))
+      // They sit on top of each other by then, so swap in one frame: a
+      // crossfade would show the name twice.
+      const swapped = k >= 1
+      name.style.opacity = swapped ? '0' : '1'
+      root.style.setProperty('--fold', clamp(t / 0.5).toFixed(3))
       // the bar's glass fills as the card's top edge slides up under it
-      root.style.setProperty('--bar', clamp((y - cardTop) / Math.max(1, (anchorAt - cardTop) * 0.7)).toFixed(3))
-      root.style.setProperty('--bar-title', hand.toFixed(3))
-      setCompact(t >= 1)
+      root.style.setProperty('--bar', clamp((y - cardTop) / Math.max(1, (anchorAt - cardTop) * 0.5)).toFixed(3))
+      root.style.setProperty('--bar-title', swapped ? '1' : '0')
+      root.style.setProperty('--bar-side', clamp((t - 0.45) / 0.25).toFixed(3))
+      setCompact(t >= 0.99) // the anchor can fall on a fraction of a pixel
     }
     const onScroll = () => {
       cancelAnimationFrame(frame)
@@ -98,8 +101,8 @@ export function Home() {
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {
-      root.classList.remove('snap-home')
-      for (const v of ['--fold', '--bar', '--bar-title']) root.style.removeProperty(v)
+      unsnap()
+      for (const v of ['--fold', '--bar', '--bar-title', '--bar-side']) root.style.removeProperty(v)
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
