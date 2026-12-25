@@ -3,10 +3,23 @@ import { useRef, useState } from 'react'
 /**
  * Swipe to act, like swiping a MetroCard: drag the arrow along the bar and
  * it fills green behind you. Let go near the end and it completes; earlier
- * and it slides back. Tapping (or Enter) also works, for people who can't
- * drag.
+ * and it slides back. Enter also works, for people who can't drag, and so does
+ * a tap unless `tapToFinish` is off: then a tap only nudges the arrow, to show
+ * that it slides.
  */
-export function SwipeBar({ label, onComplete }: { label: string; onComplete: () => void }) {
+export function SwipeBar({
+  label,
+  ariaLabel = label,
+  className = '',
+  tapToFinish = true,
+  onComplete,
+}: {
+  label: string
+  ariaLabel?: string
+  className?: string
+  tapToFinish?: boolean
+  onComplete: () => void
+}) {
   const track = useRef<HTMLDivElement>(null)
   const start = useRef<{ x: number; max: number; from: number; moved: number } | null>(null)
   const [x, setX] = useState(0)
@@ -24,7 +37,7 @@ export function SwipeBar({ label, onComplete }: { label: string; onComplete: () 
   return (
     <div
       ref={track}
-      className={`swipe-bar is-${state}`}
+      className={`swipe-bar is-${state} ${className}`}
       style={{ ['--fill' as string]: `${x + KNOB}px` }}
       onPointerDown={(e) => {
         if (state === 'done' || !track.current) return
@@ -42,13 +55,15 @@ export function SwipeBar({ label, onComplete }: { label: string; onComplete: () 
       onPointerUp={() => {
         if (!start.current) return
         const { max: m, moved } = start.current
-        // Past 80% completes; a plain tap (barely moved) completes too.
-        const done = x > m * 0.8 || moved < 6
+        const tapped = moved < 6
+        // Past 80% completes; a plain tap (barely moved) can complete too.
+        const done = x > m * 0.8 || (tapped && tapToFinish)
         start.current = null
         if (done) finish(m)
         else {
           setState('idle')
-          setX(0)
+          setX(tapped ? 30 : 0)
+          if (tapped) window.setTimeout(() => !start.current && setX((now) => (now === 30 ? 0 : now)), 180)
         }
       }}
       onPointerCancel={() => {
@@ -65,7 +80,7 @@ export function SwipeBar({ label, onComplete }: { label: string; onComplete: () 
         type="button"
         className="swipe-bar__knob"
         style={{ transform: `translateX(${x}px)` }}
-        aria-label={label}
+        aria-label={ariaLabel}
         onClick={(e) => {
           // Keyboard (Enter / Space) activation; pointer taps are handled above.
           if (e.detail === 0 && state === 'idle') finish((track.current?.clientWidth ?? KNOB) - KNOB - 4)
