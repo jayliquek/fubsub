@@ -21,13 +21,25 @@ export function SwipeBar({
   onComplete: () => void
 }) {
   const track = useRef<HTMLDivElement>(null)
+  const text = useRef<HTMLSpanElement>(null)
   const start = useRef<{ x: number; max: number; from: number; moved: number } | null>(null)
   const [x, setX] = useState(0)
   const [max, setMax] = useState(1)
   const [state, setState] = useState<'idle' | 'drag' | 'done'>('idle')
   const KNOB = 56
 
+  // Where the label starts and ends along the bar, so it fades exactly while
+  // the arrow is passing over it (see .swipe-bar__label).
+  const [span, setSpan] = useState({ from: 9998, to: 9999 })
+  const measure = () => {
+    if (!track.current || !text.current) return
+    const bar = track.current.getBoundingClientRect()
+    const word = text.current.getBoundingClientRect()
+    setSpan({ from: word.left - bar.left, to: word.right - bar.left })
+  }
+
   const finish = (to = max) => {
+    measure()
     setState('done')
     setX(to)
     // Let the fill land before the camera opens.
@@ -38,11 +50,12 @@ export function SwipeBar({
     <div
       ref={track}
       className={`swipe-bar is-${state} ${className}`}
-      style={{ ['--fill' as string]: `${x + KNOB}px` }}
+      style={{ ['--x' as string]: x, ['--text-from' as string]: span.from, ['--text-to' as string]: span.to }}
       onPointerDown={(e) => {
         if (state === 'done' || !track.current) return
         const m = track.current.clientWidth - KNOB - 4
         setMax(m)
+        measure()
         start.current = { x: e.clientX - x, max: m, from: e.clientX, moved: 0 }
         setState('drag')
         ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
@@ -52,12 +65,14 @@ export function SwipeBar({
         start.current.moved = Math.max(start.current.moved, Math.abs(e.clientX - start.current.from))
         setX(Math.max(0, Math.min(start.current.max, e.clientX - start.current.x)))
       }}
-      onPointerUp={() => {
+      onPointerUp={(e) => {
         if (!start.current) return
         const { max: m, moved } = start.current
+        // Where the finger let go, which can be newer than the last render.
+        const at = Math.max(0, Math.min(m, e.clientX - start.current.x))
         const tapped = moved < 6
         // Past 80% completes; a plain tap (barely moved) can complete too.
-        const done = x > m * 0.8 || (tapped && tapToFinish)
+        const done = at > m * 0.8 || (tapped && tapToFinish)
         start.current = null
         if (done) finish(m)
         else {
@@ -74,12 +89,11 @@ export function SwipeBar({
     >
       <span className="swipe-bar__fill" aria-hidden="true" />
       <span className="swipe-bar__label" aria-hidden="true">
-        {label}
+        <span ref={text}>{label}</span>
       </span>
       <button
         type="button"
         className="swipe-bar__knob"
-        style={{ transform: `translateX(${x}px)` }}
         aria-label={ariaLabel}
         onClick={(e) => {
           // Keyboard (Enter / Space) activation; pointer taps are handled above.

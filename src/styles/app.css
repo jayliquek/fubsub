@@ -1653,12 +1653,20 @@ html.snap-home {
 
 /* ---------- Swipe to check in ---------- */
 
+/* How far the arrow has moved, in px. Registered so it can ease back. */
+@property --x {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
 .swipe-bar {
-  --fill: 56px;
+  --knob: 56px;
+  --pad: 2px;
+  --edge: calc(var(--pad) + var(--knob) + var(--x) * 1px); /* the arrow's right side */
   position: relative;
   flex: 1;
   height: 64px;
-  padding: 2px;
+  padding: var(--pad);
   border: 2px solid var(--color-action-border);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
@@ -1670,16 +1678,20 @@ html.snap-home {
 .swipe-bar__fill {
   position: absolute;
   inset: 0 auto 0 0;
-  width: calc(var(--fill) + 4px);
+  width: calc(var(--edge) + var(--pad));
   border-radius: var(--radius-pill);
   background: var(--color-action);
 }
 .swipe-bar__label {
   position: absolute;
-  inset: 0;
+  /* centred between the arrow's right side and the end of the bar */
+  inset: 0 0 0 calc(var(--pad) + var(--knob));
   display: grid;
   place-items: center;
-  padding-left: 56px;
+  /* fades only while the arrow passes over the words, first letter to last */
+  opacity: clamp(0, (var(--text-to) - 58 - var(--x)) / (var(--text-to) - var(--text-from)), 1);
+  -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--x) * 1px - 28px), #000 calc(var(--x) * 1px));
+  mask-image: linear-gradient(90deg, transparent calc(var(--x) * 1px - 28px), #000 calc(var(--x) * 1px));
   font-weight: var(--weight-bold);
   font-size: var(--text-md);
   color: var(--color-text);
@@ -1692,35 +1704,27 @@ html.snap-home {
   animation: swipe-shimmer 2.4s linear infinite;
   pointer-events: none;
 }
-.swipe-bar.is-drag .swipe-bar__label,
-.swipe-bar.is-done .swipe-bar__label {
-  opacity: 0;
-  transition: opacity 160ms ease-out;
-}
 .swipe-bar__knob {
   position: relative;
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: var(--knob);
+  height: var(--knob);
   border-radius: 50%;
+  transform: translateX(calc(var(--x) * 1px));
   background: var(--color-action);
   color: #fff;
   box-shadow: 0 2px 10px rgb(0 0 0 / 40%);
 }
-.swipe-bar.is-idle .swipe-bar__knob,
-.swipe-bar.is-idle .swipe-bar__fill,
-.swipe-bar.is-done .swipe-bar__knob,
-.swipe-bar.is-done .swipe-bar__fill {
-  transition:
-    transform 260ms var(--ease-out),
-    width 260ms var(--ease-out);
+.swipe-bar.is-idle,
+.swipe-bar.is-done {
+  transition: --x 260ms var(--ease-out);
 }
 /* On Home the bar floats as glass, level with the collection button. */
 .swipe-bar.glass {
+  --pad: 1.5px;
   height: 60px;
-  padding: 1.5px;
   border: 0.5px solid rgb(255 255 255 / 16%);
   background: rgb(30 30 30 / 70%);
 }
