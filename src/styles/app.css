@@ -1564,6 +1564,14 @@ p {
   color: var(--color-text-muted);
   text-align: center;
 }
+/* Camera off: just the words on the card, no tile behind them. Full width so
+   they fit a small phone, and as tall as the camera view so nothing moves. */
+.selfie__view.selfie__view--bare {
+  max-width: none;
+  min-height: max(160px, min(100svh - 480px, 100vw - 2 * var(--gutter)));
+  aspect-ratio: auto;
+  background: none;
+}
 .selfie__controls {
   display: grid;
   grid-template-columns: 1fr auto 1fr;

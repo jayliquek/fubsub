@@ -121,8 +121,8 @@ export function SelfieCamera({ onCapture, onCancel }: { onCapture: (t: Tile) => 
           </button>
         </div>
       ) : state === 'denied' ? (
-        <div className="selfie__view selfie__view--empty selfie__ask">
-          <strong>Camera is off for Funsub</strong>
+        <div className="selfie__view selfie__view--empty selfie__view--bare selfie__ask">
+          <strong>Camera is off</strong>
           <p>
             In Safari, tap <b>aA</b> in the address bar › <b>Website Settings</b> › <b>Camera</b> › <b>Allow</b>. Then try again.
           </p>
@@ -132,9 +132,6 @@ export function SelfieCamera({ onCapture, onCancel }: { onCapture: (t: Tile) => 
             onClick={open}
           >
             Try again
-          </button>
-          <button type="button" className="text-link" onClick={() => file.current?.click()}>
-            Use the camera app instead
           </button>
         </div>
       ) : (
