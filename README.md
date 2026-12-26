@@ -37,12 +37,13 @@ back.
 
 ## MVP (P0)
 
-Home shows your station, a row of arrival times, then one large card. Two
-buttons sit below: "Where to?" and a grid icon for your collection.
+Home opens on every arrival time, in blocks sorted by train color: uptown on
+the left, downtown on the right. Fun facts sit below. One bar at the bottom
+names your station: slide it to check in, or tap search to change station.
 
 1. **Find my station.** "Show me what's here" opens the nearest station. One tap
    fixes a wrong guess, or pick from a list. Location stays on the phone.
-2. **Next trains.** A row above the card shows three. Tap it for every line.
+2. **Next trains.** Every line and direction shows on open, with no tap.
 3. **Delays on every line.** Delays at your station show next to its trains, in
    plain words. One tap opens the status of all 22 lines and 3 shuttles. In a
    serious delay the alert takes the top spot and the fact card moves down.

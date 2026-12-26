@@ -38,9 +38,17 @@ export interface LiveTrip {
   stops: [string, number][]
 }
 
+export interface Arrival {
+  line: LineId
+  dir: Dir
+  stopId: string
+  at: number
+  headsign: string
+}
+
 /** Next trains at a station: one per line and direction, soonest first. */
-export function arrivalsAt(station: Station, trips: LiveTrip[], nowSec: number) {
-  const seen = new Map<string, { line: LineId; dir: Dir; stopId: string; at: number; headsign: string }>()
+export function arrivalsAt(station: Station, trips: LiveTrip[], nowSec: number): Arrival[] {
+  const seen = new Map<string, Arrival>()
   for (const t of trips) {
     const hit = t.stops.find(([s, at]) => station.stopIds.includes(s) && at >= nowSec - 20)
     if (!hit) continue
