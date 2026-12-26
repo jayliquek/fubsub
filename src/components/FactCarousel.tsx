@@ -31,7 +31,7 @@ export function FactCarousel({ facts, tall = false }: { facts: Fact[]; tall?: bo
     // Opening a card scrolls the tabs up to anchor under the top bar, so the
     // open card gets the whole screen below them.
     if (id) {
-      const tabs = document.querySelector('.screen--home .mode-switch')
+      const tabs = document.querySelector('.home-tabs')
       const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches
       tabs?.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' })
     }
@@ -62,7 +62,7 @@ export function FactCarousel({ facts, tall = false }: { facts: Fact[]; tall?: bo
     const settled = () => Math.abs(window.scrollY - restY) < 2
     let touchOk = true
     const anchored = () => {
-      const tabs = document.querySelector('.screen--home .mode-switch')
+      const tabs = document.querySelector('.home-tabs')
       if (!tabs) return false
       const top = parseFloat(getComputedStyle(tabs).top) || 0
       return tabs.getBoundingClientRect().top <= top + 1

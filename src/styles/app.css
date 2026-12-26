@@ -109,56 +109,95 @@ p {
 
 /* ---------- Home ---------- */
 
-.here-card {
-  /* the panel itself dissolves as it folds, so no empty slab is left behind */
-  background: rgb(27 27 27 / calc(1 - var(--fold, 0)));
-  border-top-color: rgb(58 58 58 / calc(1 - var(--fold, 0))) !important;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Next trains: one block per train color. The blocks share the space above
+   the tabs, so two trains get big blocks and sixteen get small ones. */
+.trains {
+  /* what the tabs, a peek of the fact card and the check-in bar need */
+  --room: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 236px);
+  opacity: calc(1 - var(--fold, 0));
   scroll-snap-align: start;
   /* snap to the very top of the page, keeping the top padding */
   scroll-margin-top: calc(env(safe-area-inset-top) + var(--space-6));
-  border-top: 2px solid #3a3a3a;
 }
-/* Fold into the bar (scroll-linked, see Home.tsx): the name shrinks toward
-   the bar title while everything below it folds up and fades. */
-.here-card__name {
+.trains__empty {
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+}
+.blocks {
+  --gap: 2px;
+  --h: clamp(46px, calc((var(--room) - var(--groups) * var(--space-2)) / var(--rows) - var(--gap)), 104px);
   position: relative;
-  z-index: 25; /* stays above the bar's glass while it shrinks into place */
-  transform-origin: left top;
-  will-change: transform, opacity;
+  display: grid;
+  gap: var(--space-2);
 }
-.here-card__top,
-.here-card > :not(.here-card__head) {
-  opacity: calc(1 - var(--fold, 0));
-  transform: scaleY(calc(1 - 0.35 * var(--fold, 0)));
-  transform-origin: center top;
-}
-.here-card__head {
-  padding: var(--space-3) var(--space-4) 0;
-}
-.here-card__top {
+.block {
   display: flex;
-  align-items: center;
+  gap: var(--gap);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+.block__side {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Hairlines in the page's black, like the gaps between tiles. */
+.block__side + .block__side {
+  box-shadow: calc(-1 * var(--gap)) 0 0 var(--color-bg);
+}
+.block__train {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  min-height: 36px;
-}
-.here-card__label {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  height: var(--h);
+  padding: calc(var(--h) * 0.08) var(--space-3);
   font-weight: var(--weight-bold);
+  line-height: 1;
 }
-.here-card__name {
-  font-size: var(--text-station);
-  line-height: var(--leading-tight);
-  font-weight: var(--weight-bold);
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+.block__train + .block__train {
+  height: calc(var(--h) + var(--gap));
+  border-top: var(--gap) solid var(--color-bg);
 }
-.arrivals__empty,
-.locate-note {
-  padding: var(--space-4);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
+.block__min {
+  font-size: calc(var(--h) * 0.48);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
+.block__to {
+  overflow: hidden;
+  padding-right: calc(var(--h) * 0.18 + 22px);
+  font-size: clamp(13px, calc(var(--h) * 0.19), 19px);
+  line-height: 1.25; /* room for the p in Uptown */
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.block__bullet {
+  position: absolute;
+  right: var(--space-3);
+  bottom: calc(var(--h) * 0.1);
+  display: grid;
+  place-items: center;
+  width: clamp(24px, calc(var(--h) * 0.3), 30px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 15px;
+}
+
 .locate-ask {
   display: flex;
   align-items: flex-start;
@@ -181,55 +220,35 @@ p {
   margin: 0 0 var(--space-3);
 }
 
-/* Compact glass bar: the station card's collapsed state (iOS large title →
-   inline title). Translucent material over the content, hairline edge. */
+/* Glass bar: the soonest trains, once the blocks have scrolled away. */
 .glass-bar {
   position: fixed;
   z-index: 20;
   top: 0;
   left: 50%;
   display: flex;
-  align-items: center;
-  gap: var(--space-3);
+  gap: 6px;
   width: 100%;
   max-width: var(--screen-max);
-  padding: calc(env(safe-area-inset-top) + var(--space-2)) var(--gutter) var(--space-2);
+  height: calc(env(safe-area-inset-top) + var(--bar-h));
+  padding: calc(env(safe-area-inset-top) + var(--space-3)) var(--gutter) var(--space-3);
   transform: translateX(-50%);
-  pointer-events: none;
-}
-/* The bar's glass fills in with the scroll (--bar from Home.tsx). */
-.glass-bar::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
   background: rgb(22 22 22 / 88%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%);
   border-bottom: 0.5px solid rgb(255 255 255 / 14%);
   opacity: var(--bar, 0);
+  pointer-events: none;
 }
-.glass-bar > * {
-  /* title, next train and button arrive together at the handoff */
-  opacity: var(--bar-title, 0);
-}
-.glass-bar.is-on {
-  pointer-events: auto;
-}
-.glass-bar__name {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  font-size: 17px;
-  font-weight: var(--weight-bold);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.glass-bar__next {
-  display: inline-flex;
+.next-chip {
+  flex: 1 1 0;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: var(--text-sm);
+  justify-content: center;
+  gap: 5px;
+  max-width: 50%;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-md);
   font-weight: var(--weight-bold);
   white-space: nowrap;
 }
@@ -258,66 +277,6 @@ p {
 }
 .station-row:disabled {
   opacity: 0.4;
-}
-
-.arrivals__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  width: 100%;
-  padding: var(--space-4) 0;
-}
-.arrival {
-  min-width: 0;
-  padding: 0 clamp(10px, 4vw, var(--space-4));
-}
-.arrivals {
-  display: block;
-  width: 100%;
-  text-align: left;
-}
-/* More trains open smoothly in place; nothing above them moves. */
-.arrivals__more {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--motion-base) var(--ease-out);
-}
-.arrivals.is-all .arrivals__more {
-  grid-template-rows: 1fr;
-}
-.arrivals__grid--more {
-  min-height: 0;
-  overflow: hidden;
-  padding: 0;
-  row-gap: var(--space-4);
-}
-.arrivals.is-all .arrivals__grid--more {
-  padding-bottom: var(--space-4);
-}
-.arrival__top {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-.arrival__min {
-  margin-top: var(--space-3);
-  font-size: var(--text-xl);
-  font-weight: var(--weight-bold);
-  white-space: nowrap;
-}
-.arrival__to {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  margin-top: 2px;
-}
-.arrivals__delay {
-  display: flex;
-  gap: var(--space-2);
-  align-items: flex-start;
-  padding: var(--space-3) var(--space-4);
-  padding-top: 0;
-  color: var(--color-alert);
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
 }
 
 .alert {
@@ -520,7 +479,7 @@ p {
   height: 100dvh;
   min-height: 640px;
 }
-/* Home scrolls like an iOS list: the station card collapses into the glass bar. */
+/* Home scrolls like an iOS list: the train blocks fold into the glass bar. */
 .screen--home .carousel {
   flex: none;
   /* screen minus top bar, tabs and the floating check-in tab */
@@ -1481,7 +1440,7 @@ p {
   }
 }
 
-/* Home settles on either the full station card or the fact cards. */
+/* Home settles on either the train blocks or the fact cards. */
 html.snap-home {
   scroll-snap-type: y proximity;
 }
@@ -1490,13 +1449,23 @@ html.snap-home {
 }
 /* Scrolled down, the tabs anchor under the glass bar and the fact cards
    fill the rest of the screen, so an open card has room to read. */
-.screen--home .mode-switch {
+.home-tabs {
   position: sticky;
   z-index: 15;
   top: calc(env(safe-area-inset-top) + var(--bar-h) + var(--space-2));
-  margin-top: var(--space-4); /* breathing room under the arrivals card */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
   scroll-snap-align: start;
   scroll-margin-top: calc(env(safe-area-inset-top) + var(--bar-h) + var(--space-2));
+}
+.home-tabs .mode-switch {
+  flex: 0 1 260px;
+}
+.home-tabs .mode-switch,
+.home-tabs .round-button {
   box-shadow: 0 6px 18px rgb(0 0 0 / 55%);
 }
 
@@ -1703,6 +1672,33 @@ html.snap-home {
   -webkit-text-fill-color: transparent;
   animation: swipe-shimmer 2.4s linear infinite;
   pointer-events: none;
+}
+/* The fact art scrolls behind this bar, so it needs a darker glass. */
+.dest-tab .swipe-bar--station.glass,
+.dest-tab .round-button.glass {
+  background: rgb(30 30 30 / 90%);
+}
+/* On Home the label is the station you're checking in at. */
+.swipe-bar--station .swipe-bar__label {
+  justify-items: start;
+  padding: 0 var(--space-4) 0 var(--space-3);
+}
+.swipe-bar--station .swipe-bar__label > span {
+  display: grid;
+  gap: 2px;
+  line-height: 1.05;
+}
+.swipe-bar__kicker {
+  font-size: var(--text-xs);
+}
+.swipe-bar__station {
+  font-size: clamp(15px, 4.4vw, var(--text-md));
+  -webkit-text-fill-color: var(--color-text); /* no shimmer: always readable */
+  /* the longest names wrap to a second line instead of being cut off */
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 .swipe-bar__knob {
   position: relative;

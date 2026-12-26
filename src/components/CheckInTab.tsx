@@ -1,9 +1,9 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useApp } from '../lib/store'
 import { SwipeBar } from './SwipeBar'
 
-/** Floating glass tab: slide to check in, like unlocking an old iPhone, or open your collection. */
-export function CheckInTab() {
+/** The one bar: the station you're at, slide to check in there, or search for another. */
+export function CheckInTab({ onSearch }: { onSearch: () => void }) {
   const { station } = useApp()
   const navigate = useNavigate()
   // The slide is the check-in, so the next screen opens on the camera
@@ -12,12 +12,23 @@ export function CheckInTab() {
   return (
     <div className="dest-tab">
       <div className="dest-tab__row">
-        <SwipeBar className="glass" label="Check in" ariaLabel={`Check in at ${station.name}`} tapToFinish={false} onComplete={go} />
-        <Link to="/collection" className="round-button glass" aria-label="Your collection">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-            <path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z" fill="currentColor" />
+        <SwipeBar
+          className="glass swipe-bar--station"
+          label={
+            <>
+              <span className="swipe-bar__kicker">Check in at</span>
+              <span className="swipe-bar__station">{station.name}</span>
+            </>
+          }
+          ariaLabel={`Check in at ${station.name}`}
+          tapToFinish={false}
+          onComplete={go}
+        />
+        <button type="button" className="round-button glass" aria-label="Search for another station" onClick={onSearch}>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM15.5 15.5 21 21" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
           </svg>
-        </Link>
+        </button>
       </div>
     </div>
   )

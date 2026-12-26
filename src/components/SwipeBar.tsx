@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 
 /**
  * Swipe to act, like swiping a MetroCard: drag the arrow along the bar and
@@ -9,12 +9,12 @@ import { useRef, useState } from 'react'
  */
 export function SwipeBar({
   label,
-  ariaLabel = label,
+  ariaLabel = typeof label === 'string' ? label : undefined,
   className = '',
   tapToFinish = true,
   onComplete,
 }: {
-  label: string
+  label: ReactNode
   ariaLabel?: string
   className?: string
   tapToFinish?: boolean
