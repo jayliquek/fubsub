@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Tile } from '../data/types'
-import { GRID, toTile } from '../lib/selfie'
+import { GRID, toHueTile } from '../lib/selfie'
 
 const CELL = 12
 const GAP = 1.4
@@ -31,7 +31,7 @@ function draw(canvas: HTMLCanvasElement, tile: Tile) {
  * If the browser won't open the camera, falls back to the phone's own
  * camera sheet. Nothing leaves the phone; only the tile grid is returned.
  */
-export function SelfieCamera({ onCapture, onCancel }: { onCapture: (t: Tile) => void; onCancel: () => void }) {
+export function SelfieCamera({ hue, onCapture, onCancel }: { hue: string; onCapture: (t: Tile) => void; onCancel: () => void }) {
   const video = useRef<HTMLVideoElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const file = useRef<HTMLInputElement>(null)
@@ -71,7 +71,7 @@ export function SelfieCamera({ onCapture, onCancel }: { onCapture: (t: Tile) => 
         const tick = () => {
           if (stopped) return
           if (v.videoWidth && canvas.current) {
-            last.current = toTile(v, v.videoWidth, v.videoHeight)
+            last.current = toHueTile(v, v.videoWidth, v.videoHeight, hue)
             draw(canvas.current, last.current)
           }
           timer = window.setTimeout(tick, 90)
@@ -95,7 +95,7 @@ export function SelfieCamera({ onCapture, onCancel }: { onCapture: (t: Tile) => 
     const img = new Image()
     const url = URL.createObjectURL(f)
     img.onload = () => {
-      onCapture(toTile(img, img.naturalWidth, img.naturalHeight, false))
+      onCapture(toHueTile(img, img.naturalWidth, img.naturalHeight, hue, false))
       URL.revokeObjectURL(url)
     }
     img.src = url
@@ -159,7 +159,7 @@ export function SelfieCamera({ onCapture, onCancel }: { onCapture: (t: Tile) => 
         }}
       />
       <div className="selfie__controls">
-        <button type="button" className="text-link" onClick={onCancel}>
+        <button type="button" className="text-link text-link--plain" onClick={onCancel}>
           Cancel
         </button>
         <button

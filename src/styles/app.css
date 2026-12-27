@@ -1543,6 +1543,10 @@ html.snap-home {
   align-items: center;
   padding: var(--space-4);
 }
+.text-link--plain {
+  text-decoration: none;
+  font-weight: var(--weight-bold);
+}
 .selfie__controls .text-link {
   justify-self: start;
   display: grid;
@@ -1690,6 +1694,13 @@ html.snap-home {
 }
 .swipe-bar__kicker {
   font-size: var(--text-xs);
+  animation: kicker-in 220ms var(--ease-out, ease-out);
+}
+@keyframes kicker-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }
 .swipe-bar__station {
   font-size: clamp(15px, 4.4vw, var(--text-md));

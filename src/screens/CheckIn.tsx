@@ -4,6 +4,7 @@ import { BackButton, GoButton } from '../components/ActionBar'
 import { LineBullet } from '../components/LineBullet'
 import { Mosaic } from '../components/Mosaic'
 import { SelfieCamera } from '../components/SelfieCamera'
+import { nextHue } from '../lib/selfie'
 import { SwipeBar } from '../components/SwipeBar'
 import { nameTablet } from '../lib/tablet'
 import type { FareCard, Tile } from '../data/types'
@@ -49,7 +50,9 @@ function LedSign({ lines, flash }: { lines: string[]; flash?: string }) {
 }
 
 export function CheckIn() {
-  const { station, addFind, finds, addSelfie, hasFound } = useApp()
+  const { station, addFind, finds, addSelfie, hasFound, selfies } = useApp()
+  // Every photo is drawn in a line color of this station, taking turns where several stop.
+  const [hue] = useState(() => nextHue(station.lines, selfies, station.id))
   const stopId = station.stopIds[0]
   // Found it on a fact card lands here with ?fact=: the same photo moment,
   // now of you with the thing you found.
@@ -87,12 +90,12 @@ export function CheckIn() {
     if (fact && !hasFound(fact.id)) addFind({ id: fact.id, kind: 'fact' })
     if (fact) {
       // Skipping the photo on a find leaves the day for your own photo later.
-      if (tile) addSelfie({ kind: 'selfie', factId: fact.id, date, stationId: station.id, rows: tile.rows })
+      if (tile) addSelfie({ kind: 'selfie', factId: fact.id, date, stationId: station.id, rows: tile.rows, hue })
       setSelfie(tile)
     } else {
       // No photo: the station's name tablet stands in, so the day still gets a mosaic.
       const art = tile ?? nameTablet(station.name, station.lines)
-      addSelfie({ kind: tile ? 'selfie' : 'tablet', date, stationId: station.id, rows: art.rows })
+      addSelfie({ kind: tile ? 'selfie' : 'tablet', date, stationId: station.id, rows: art.rows, ...(tile ? { hue } : {}) })
       setSelfie(art)
     }
     if (after.earned.length > before.earned.length) setCard(after.earned[after.earned.length - 1].card)
@@ -122,7 +125,7 @@ export function CheckIn() {
         </div>
 
         {step === 'camera' ? (
-          <SelfieCamera onCapture={(t) => checkIn(t)} onCancel={() => setStep('ready')} />
+          <SelfieCamera hue={hue} onCapture={(t) => checkIn(t)} onCancel={() => setStep('ready')} />
         ) : step === 'done' && selfie ? (
           <div className="station-card__wall">
             <Mosaic data={selfie} label={fact ? 'Your find, in tiles' : `Your check-in at ${station.name}, in tiles`} />

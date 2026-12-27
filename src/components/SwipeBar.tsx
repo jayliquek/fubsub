@@ -12,12 +12,15 @@ export function SwipeBar({
   ariaLabel = typeof label === 'string' ? label : undefined,
   className = '',
   tapToFinish = true,
+  onTap,
   onComplete,
 }: {
   label: ReactNode
   ariaLabel?: string
   className?: string
   tapToFinish?: boolean
+  /** A tap that didn't finish (tapToFinish off), e.g. to show a hint. */
+  onTap?: () => void
   onComplete: () => void
 }) {
   const track = useRef<HTMLDivElement>(null)
@@ -78,6 +81,7 @@ export function SwipeBar({
         else {
           setState('idle')
           setX(tapped ? 30 : 0)
+          if (tapped) onTap?.()
           if (tapped) window.setTimeout(() => !start.current && setX((now) => (now === 30 ? 0 : now)), 180)
         }
       }}

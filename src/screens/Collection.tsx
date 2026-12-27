@@ -60,7 +60,7 @@ function DaySheet({ date, day, onClose, onCard }: { date: string; day: Day; onCl
           <div className="day-selfies">
             {day.selfies.map((sf, i) => (
               <figure key={i} className="day-selfie">
-                <Mosaic data={selfieTile(sf)} animate={false} label={sf.kind === 'tablet' ? 'Station name tablet' : sf.factId ? 'You with your find' : 'Your check-in selfie'} />
+                <Mosaic data={selfieTile(sf, stationById(sf.stationId)?.lines)} animate={false} label={sf.kind === 'tablet' ? 'Station name tablet' : sf.factId ? 'You with your find' : 'Your check-in selfie'} />
                 <figcaption>{sf.factId ? `Find · ${stationById(sf.stationId)?.name}` : stationById(sf.stationId)?.name}</figcaption>
               </figure>
             ))}
@@ -339,7 +339,7 @@ export function Collection() {
                 // Only your own pictures fill a day: your photos first, then
                 // name tablets. Stock art for cards and facts never does.
                 const found: Tile[] = day
-                  ? day.selfies.slice().reverse().sort((a, b) => (a.kind === 'tablet' ? 1 : 0) - (b.kind === 'tablet' ? 1 : 0)).map(selfieTile)
+                  ? day.selfies.slice().reverse().sort((a, b) => (a.kind === 'tablet' ? 1 : 0) - (b.kind === 'tablet' ? 1 : 0)).map((sf) => selfieTile(sf, stationById(sf.stationId)?.lines))
                   : []
                 const items = day ? day.selfies.length + day.cards.length + day.facts.length : 0
                 if (day && found.length) {

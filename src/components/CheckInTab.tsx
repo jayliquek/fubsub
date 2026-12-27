@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../lib/store'
 import { SwipeBar } from './SwipeBar'
@@ -9,6 +10,15 @@ export function CheckInTab({ onSearch }: { onSearch: () => void }) {
   // The slide is the check-in, so the next screen opens on the camera
   // instead of asking for a second one.
   const go = () => navigate('/check-in', { state: { slid: true } })
+  // A tap only nudges the arrow, so say how it works for a moment.
+  const [hint, setHint] = useState(false)
+  const timer = useRef(0)
+  const tap = () => {
+    setHint(true)
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setHint(false), 2400)
+  }
+  useEffect(() => () => window.clearTimeout(timer.current), [])
   return (
     <div className="dest-tab">
       <div className="dest-tab__row">
@@ -16,12 +26,15 @@ export function CheckInTab({ onSearch }: { onSearch: () => void }) {
           className="glass swipe-bar--station"
           label={
             <>
-              <span className="swipe-bar__kicker">Check in at</span>
+              <span key={hint ? 'hint' : 'at'} className="swipe-bar__kicker">
+                {hint ? 'Slide to check in' : 'Check in at'}
+              </span>
               <span className="swipe-bar__station">{station.name}</span>
             </>
           }
           ariaLabel={`Check in at ${station.name}`}
           tapToFinish={false}
+          onTap={tap}
           onComplete={go}
         />
         <button type="button" className="round-button glass" aria-label="Search for another station" onClick={onSearch}>
