@@ -61,6 +61,15 @@ export function Home() {
         ))}
       </div>
 
+      <header className="home-header">
+        <span className="home-header__name">Funsub</span>
+        <Link to="/collection" className="round-button" aria-label="Your collection">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z" fill="currentColor" />
+          </svg>
+        </Link>
+      </header>
+
       <section className="trains" aria-label="Next trains">
         {arrivals.length > 0 ? (
           <TrainBlocks key={station.id} arrivals={arrivals} now={now} />
@@ -73,11 +82,6 @@ export function Home() {
 
       <div className="home-tabs">
         <ModeSwitch value={mode} onChange={setMode} />
-        <Link to="/collection" className="round-button" aria-label="Your collection">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-            <path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z" fill="currentColor" />
-          </svg>
-        </Link>
       </div>
 
       {/* Every mode uses the same cards, so switching never moves the page. */}

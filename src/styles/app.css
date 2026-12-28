@@ -118,15 +118,38 @@ p {
   white-space: nowrap;
 }
 
-/* Next trains: one block per train color. The blocks share the space above
-   the tabs, so two trains get big blocks and sixteen get small ones. */
-.trains {
-  /* what the tabs, a peek of the fact card and the check-in bar need */
-  --room: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 236px);
+/* The app's name and the way to your collection. Scrolls away with the blocks. */
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
   opacity: calc(1 - var(--fold, 0));
   scroll-snap-align: start;
   /* snap to the very top of the page, keeping the top padding */
-  scroll-margin-top: calc(env(safe-area-inset-top) + var(--space-6));
+  scroll-margin-top: calc(env(safe-area-inset-top) + var(--home-top));
+}
+.home-header__name {
+  font-size: 32px;
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.home-header .round-button {
+  width: var(--header-h);
+  height: var(--header-h);
+}
+
+/* Next trains: one block per train color. The blocks share the space above
+   the tabs, so two trains get big blocks and sixteen get small ones. */
+.trains {
+  /* from the top of the blocks to the bottom of the screen */
+  --below: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--home-top) - var(--header-h) - var(--space-2));
+  /* less what the tabs, a peek of the fact card and the check-in bar need */
+  --room: calc(var(--below) - 212px);
+  /* less the check-in bar alone, for the busiest stations */
+  --most: calc(var(--below) - 80px);
+  opacity: calc(1 - var(--fold, 0));
 }
 .trains__empty {
   padding: var(--space-6) var(--space-4);
@@ -137,7 +160,10 @@ p {
 }
 .blocks {
   --gap: 2px;
-  --h: clamp(46px, calc((var(--room) - var(--groups) * var(--space-2)) / var(--rows) - var(--gap)), 104px);
+  --h-room: calc((var(--room) - var(--groups) * var(--space-2)) / var(--rows) - var(--gap));
+  --h-most: calc((var(--most) - var(--groups) * var(--space-2)) / var(--rows) - var(--gap));
+  /* 46px or more, unless that would hide the last row behind the check-in bar */
+  --h: clamp(34px, max(var(--h-room), min(46px, var(--h-most))), 104px);
   position: relative;
   display: grid;
   gap: var(--space-2);
@@ -182,7 +208,7 @@ p {
   overflow: hidden;
   padding-right: calc(var(--h) * 0.18 + 22px);
   font-size: clamp(13px, calc(var(--h) * 0.19), 19px);
-  line-height: 1.25; /* room for the p in Uptown */
+  line-height: min(1.25em, calc(var(--h) * 0.35)); /* room for the p in Uptown */
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -1446,6 +1472,9 @@ html.snap-home {
 }
 .screen--home {
   --bar-h: 61px; /* the compact glass bar */
+  --header-h: 44px;
+  --home-top: 10px;
+  padding-top: calc(env(safe-area-inset-top) + var(--home-top));
 }
 /* Scrolled down, the tabs anchor under the glass bar and the fact cards
    fill the rest of the screen, so an open card has room to read. */
@@ -1462,10 +1491,9 @@ html.snap-home {
   scroll-margin-top: calc(env(safe-area-inset-top) + var(--bar-h) + var(--space-2));
 }
 .home-tabs .mode-switch {
-  flex: 0 1 260px;
+  flex: 1;
 }
-.home-tabs .mode-switch,
-.home-tabs .round-button {
+.home-tabs .mode-switch {
   box-shadow: 0 6px 18px rgb(0 0 0 / 55%);
 }
 
@@ -1728,7 +1756,7 @@ html.snap-home {
 .swipe-bar.is-done {
   transition: --x 260ms var(--ease-out);
 }
-/* On Home the bar floats as glass, level with the collection button. */
+/* On Home the bar floats as glass, level with the search button. */
 .swipe-bar.glass {
   --pad: 1.5px;
   height: 60px;
